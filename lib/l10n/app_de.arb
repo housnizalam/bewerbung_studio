@@ -1,0 +1,16 @@
+{
+  "@@locale": "de",
+  "appTitle": "Bewerbung Studio",
+  "dashboard": "Übersicht",
+  "myData": "Meine Daten",
+  "application": "Bewerbung",
+  "design": "Design",
+  "exportPdf": "PDF exportieren",
+  "settings": "Einstellungen",
+  "save": "Speichern",
+  "cancel": "Abbrechen",
+  "add": "Hinzufügen",
+  "edit": "Bearbeiten",
+  "delete": "Löschen",
+  "language": "Sprache"
+}
