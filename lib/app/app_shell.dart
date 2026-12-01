@@ -4,6 +4,7 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_dimensions.dart';
 import '../l10n/app_localizations.dart';
 import 'navigation/app_destination.dart';
+import 'widgets/app_header.dart';
 import 'widgets/app_sidebar.dart';
 
 // ==================================================
@@ -11,7 +12,14 @@ import 'widgets/app_sidebar.dart';
 // ==================================================
 
 class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+  final Locale currentLocale;
+  final ValueChanged<Locale> onLocaleChanged;
+
+  const AppShell({
+    super.key,
+    required this.currentLocale,
+    required this.onLocaleChanged,
+  });
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -51,33 +59,17 @@ class _AppShellState extends State<AppShell> {
           Expanded(
             child: Column(
               children: [
-                _buildHeader(context),
+                AppHeader(
+                  destination: _selectedDestination,
+                  currentLocale: widget.currentLocale,
+                  onLocaleChanged: widget.onLocaleChanged,
+                ),
 
                 Expanded(child: _buildPageContent(context)),
               ],
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  // ==================================================
-  // SECTION: Temporary Page Header
-  // ==================================================
-
-  Widget _buildHeader(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    return Container(
-      height: AppDimensions.headerHeight,
-      width: double.infinity,
-      color: AppColors.surface,
-      alignment: Alignment.centerLeft,
-      padding: const EdgeInsets.symmetric(horizontal: AppDimensions.spacingLg),
-      child: Text(
-        _selectedDestination.label(l10n),
-        style: Theme.of(context).textTheme.headlineMedium,
       ),
     );
   }

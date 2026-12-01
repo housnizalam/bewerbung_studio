@@ -8,8 +8,33 @@ import 'app_shell.dart';
 // SECTION: Root Application
 // ==================================================
 
-class BewerbungStudioApp extends StatelessWidget {
+class BewerbungStudioApp extends StatefulWidget {
   const BewerbungStudioApp({super.key});
+
+  @override
+  State<BewerbungStudioApp> createState() => _BewerbungStudioAppState();
+}
+
+class _BewerbungStudioAppState extends State<BewerbungStudioApp> {
+  // ==================================================
+  // SECTION: Application Locale State
+  // ==================================================
+
+  Locale _currentLocale = const Locale('de');
+
+  void _changeLocale(Locale locale) {
+    if (_currentLocale == locale) {
+      return;
+    }
+
+    setState(() {
+      _currentLocale = locale;
+    });
+  }
+
+  // ==================================================
+  // SECTION: Material Application
+  // ==================================================
 
   @override
   Widget build(BuildContext context) {
@@ -30,12 +55,15 @@ class BewerbungStudioApp extends StatelessWidget {
 
       supportedLocales: AppLocalizations.supportedLocales,
 
-      locale: const Locale('de'),
+      locale: _currentLocale,
 
       // ==================================================
       // SECTION: Home
       // ==================================================
-      home: const AppShell(),
+      home: AppShell(
+        currentLocale: _currentLocale,
+        onLocaleChanged: _changeLocale,
+      ),
     );
   }
 }
