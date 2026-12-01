@@ -6,6 +6,7 @@ import '../l10n/app_localizations.dart';
 import 'navigation/app_destination.dart';
 import 'widgets/app_header.dart';
 import 'widgets/app_sidebar.dart';
+import '../features/pdf_export/pages/pdf_export_page.dart';
 
 // ==================================================
 // SECTION: Application Shell
@@ -75,10 +76,14 @@ class _AppShellState extends State<AppShell> {
   }
 
   // ==================================================
-  // SECTION: Page Content Placeholder
+  // SECTION: Page Content
   // ==================================================
 
   Widget _buildPageContent(BuildContext context) {
+    if (_selectedDestination == AppDestination.exportPdf) {
+      return const PdfExportPage();
+    }
+
     final l10n = AppLocalizations.of(context)!;
 
     return Center(
