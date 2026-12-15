@@ -6,6 +6,10 @@ import 'core/storage/json_storage_service.dart';
 import 'features/settings/models/app_settings.dart';
 import 'features/settings/repositories/settings_repository.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'core/providers/storage_providers.dart';
+
 // ==================================================
 // SECTION: Application Entry Point
 // ==================================================
@@ -49,9 +53,12 @@ Future<void> main() async {
   // ==================================================
 
   runApp(
-    BewerbungStudioApp(
-      initialSettings: settings,
-      settingsRepository: writableSettingsRepository,
+    ProviderScope(
+      overrides: [storagePathsProvider.overrideWithValue(storage)],
+      child: BewerbungStudioApp(
+        initialSettings: settings,
+        settingsRepository: writableSettingsRepository,
+      ),
     ),
   );
 }
