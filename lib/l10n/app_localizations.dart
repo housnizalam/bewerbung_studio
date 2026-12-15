@@ -175,6 +175,36 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Sprache'**
   String get language;
+
+  /// No description provided for @savePdf.
+  ///
+  /// In de, this message translates to:
+  /// **'PDF speichern'**
+  String get savePdf;
+
+  /// No description provided for @pdfSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'PDF erfolgreich gespeichert.'**
+  String get pdfSaved;
+
+  /// No description provided for @pdfSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die PDF-Datei konnte nicht gespeichert werden.'**
+  String get pdfSaveError;
+
+  /// No description provided for @pdfLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die PDF-Datei konnte nicht erstellt werden.'**
+  String get pdfLoadError;
+
+  /// No description provided for @pdfLoading.
+  ///
+  /// In de, this message translates to:
+  /// **'PDF wird erstellt...'**
+  String get pdfLoading;
 }
 
 class _AppLocalizationsDelegate

@@ -12,5 +12,10 @@
   "add": "Hinzufügen",
   "edit": "Bearbeiten",
   "delete": "Löschen",
-  "language": "Sprache"
+  "language": "Sprache",
+  "savePdf": "PDF speichern",
+"pdfSaved": "PDF erfolgreich gespeichert.",
+"pdfSaveError": "Die PDF-Datei konnte nicht gespeichert werden.",
+"pdfLoadError": "Die PDF-Datei konnte nicht erstellt werden.",
+"pdfLoading": "PDF wird erstellt..."
 }

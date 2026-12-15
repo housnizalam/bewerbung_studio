@@ -47,4 +47,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get language => 'Language';
+
+  @override
+  String get savePdf => 'Save PDF';
+
+  @override
+  String get pdfSaved => 'PDF saved successfully.';
+
+  @override
+  String get pdfSaveError => 'The PDF file could not be saved.';
+
+  @override
+  String get pdfLoadError => 'The PDF file could not be created.';
+
+  @override
+  String get pdfLoading => 'Generating PDF...';
 }

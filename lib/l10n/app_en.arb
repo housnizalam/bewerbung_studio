@@ -12,5 +12,10 @@
   "add": "Add",
   "edit": "Edit",
   "delete": "Delete",
-  "language": "Language"
+  "language": "Language",
+  "savePdf": "Save PDF",
+"pdfSaved": "PDF saved successfully.",
+"pdfSaveError": "The PDF file could not be saved.",
+"pdfLoadError": "The PDF file could not be created.",
+"pdfLoading": "Generating PDF..."
 }
