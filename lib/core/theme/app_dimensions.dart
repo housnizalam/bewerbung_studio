@@ -31,4 +31,24 @@ abstract final class AppDimensions {
 
   static const double sidebarWidth = 240;
   static const double headerHeight = 64;
+
+  // ==================================================
+  // SECTION: Responsive Form Layout
+  // ==================================================
+
+  static const double formTwoColumnBreakpoint = 600;
+
+  // ==================================================
+  // SECTION: Profile Photo Layout
+  // ==================================================
+
+  static const double profilePhotoWidth = 144;
+  static const double profilePhotoHeight = 192;
+  static const double profilePhotoBreakpoint = 760;
+
+  // ==================================================
+  // SECTION: Form Content Constraints
+  // ==================================================
+
+  static const double formMaxWidth = 1100;
 }

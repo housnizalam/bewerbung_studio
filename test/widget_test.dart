@@ -3,6 +3,36 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:bewerbung_studio/app/app.dart';
 import 'package:bewerbung_studio/features/personal_data/pages/my_data_page.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:bewerbung_studio/features/personal_data/models/personal_data.dart';
+import 'package:bewerbung_studio/features/personal_data/providers/personal_data_provider.dart';
+
+// ==================================================
+// SECTION: Test Environment
+// ==================================================
+
+class TestPersonalDataNotifier extends PersonalDataNotifier {
+  @override
+  Future<PersonalData> build() async {
+    return const PersonalData();
+  }
+
+  @override
+  Future<void> save(PersonalData personalData) async {
+    state = AsyncData(personalData);
+  }
+}
+
+Widget createTestApp() {
+  return ProviderScope(
+    overrides: [
+      personalDataProvider.overrideWith(TestPersonalDataNotifier.new),
+    ],
+
+    child: const BewerbungStudioApp(),
+  );
+}
 
 // ==================================================
 // SECTION: Application Smoke Test
@@ -10,7 +40,7 @@ import 'package:bewerbung_studio/features/personal_data/pages/my_data_page.dart'
 
 void main() {
   testWidgets('Application starts successfully', (tester) async {
-    await tester.pumpWidget(const BewerbungStudioApp());
+    await tester.pumpWidget(createTestApp());
 
     await tester.pumpAndSettle();
 
@@ -22,7 +52,7 @@ void main() {
   // ==================================================
 
   testWidgets('Sidebar changes the selected destination', (tester) async {
-    await tester.pumpWidget(const BewerbungStudioApp());
+    await tester.pumpWidget(createTestApp());
 
     await tester.pumpAndSettle();
 
@@ -40,7 +70,7 @@ void main() {
   // ==================================================
 
   testWidgets('Language switch preserves the selected page', (tester) async {
-    await tester.pumpWidget(const BewerbungStudioApp());
+    await tester.pumpWidget(createTestApp());
 
     await tester.pumpAndSettle();
 
@@ -74,7 +104,7 @@ void main() {
   testWidgets('Internal navigation changes the selected section', (
     tester,
   ) async {
-    await tester.pumpWidget(const BewerbungStudioApp());
+    await tester.pumpWidget(createTestApp());
 
     await tester.pumpAndSettle();
 
@@ -102,7 +132,7 @@ void main() {
   // ==================================================
 
   testWidgets('Language switch preserves the internal section', (tester) async {
-    await tester.pumpWidget(const BewerbungStudioApp());
+    await tester.pumpWidget(createTestApp());
 
     await tester.pumpAndSettle();
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../l10n/app_localizations.dart';
 import '../navigation/personal_data_section.dart';
+import '../../../core/theme/app_colors.dart';
 
 // ==================================================
 // SECTION: Personal Data Navigation
@@ -27,6 +28,7 @@ class PersonalDataNavigation extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.zero,
+      color: AppColors.sectionHeader,
       child: Padding(
         padding: const EdgeInsets.all(AppDimensions.spacingSm),
         child: Wrap(
@@ -55,10 +57,12 @@ class PersonalDataNavigation extends StatelessWidget {
 
     final isSelected = selectedSection == section;
 
-    final foregroundColor = isSelected ? colors.onPrimary : colors.onSurface;
+    final foregroundColor = isSelected
+        ? colors.onPrimary
+        : AppColors.textOnDark;
 
     return Material(
-      color: isSelected ? colors.primary : colors.surfaceContainerLow,
+      color: isSelected ? colors.primary : AppColors.navigationSurface,
       borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
       child: InkWell(
         borderRadius: BorderRadius.circular(AppDimensions.radiusMd),

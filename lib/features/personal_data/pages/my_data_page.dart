@@ -4,6 +4,7 @@ import '../../../core/theme/app_dimensions.dart';
 import '../../../l10n/app_localizations.dart';
 import '../navigation/personal_data_section.dart';
 import '../widgets/personal_data_navigation.dart';
+import '../widgets/personal_data_content.dart';
 
 // ==================================================
 // SECTION: My Data Page
@@ -39,18 +40,28 @@ class _MyDataPageState extends State<MyDataPage> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(AppDimensions.spacingLg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          PersonalDataNavigation(
-            selectedSection: _selectedSection,
-            onSectionChanged: _changeSection,
+
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            maxWidth: AppDimensions.formMaxWidth,
           ),
 
-          const SizedBox(height: AppDimensions.spacingLg),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
 
-          Expanded(child: _buildSectionContent(context)),
-        ],
+            children: [
+              PersonalDataNavigation(
+                selectedSection: _selectedSection,
+                onSectionChanged: _changeSection,
+              ),
+
+              const SizedBox(height: AppDimensions.spacingLg),
+
+              Expanded(child: _buildSectionContent(context)),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -62,13 +73,13 @@ class _MyDataPageState extends State<MyDataPage> {
   Widget _buildSectionContent(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    final title = _selectedSection == PersonalDataSection.personal
-        ? l10n.personalInformation
-        : _selectedSection.label(l10n);
+    if (_selectedSection == PersonalDataSection.personal) {
+      return const PersonalDataContent();
+    }
 
     return _buildPlaceholder(
       context,
-      title: title,
+      title: _selectedSection.label(l10n),
       icon: _selectedSection.icon,
     );
   }

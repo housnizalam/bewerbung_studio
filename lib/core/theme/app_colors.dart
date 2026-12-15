@@ -32,4 +32,15 @@ abstract final class AppColors {
   static const Color success = Color(0xFF16A34A);
   static const Color warning = Color(0xFFD97706);
   static const Color error = Color(0xFFDC2626);
+
+  // ==================================================
+  // SECTION: Enhanced Form Colors
+  // ==================================================
+
+  static const Color sectionHeader = Color(0xFF172334);
+  static const Color navigationSurface = Color(0xFF243449);
+  static const Color formBackground = Color(0xFFE2E8F0);
+  static const Color fieldBorder = Color(0xFF94A3B8);
+  static const Color fieldSurface = Color(0xFFF8FAFC);
+  static const Color sectionIcon = Color(0xFF93C5FD);
 }

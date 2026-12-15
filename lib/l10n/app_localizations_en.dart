@@ -101,4 +101,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comingSoon => 'This section is under development.';
+
+  @override
+  String get firstName => 'First Name';
+
+  @override
+  String get lastName => 'Last Name';
+
+  @override
+  String get jobTitle => 'Job Title';
+
+  @override
+  String get birthDate => 'Date of Birth';
+
+  @override
+  String get street => 'Street and House Number';
+
+  @override
+  String get postalCode => 'Postal Code';
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get country => 'Country';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get linkedIn => 'LinkedIn';
+
+  @override
+  String get github => 'GitHub';
+
+  @override
+  String get profilePhoto => 'Application Photo';
+
+  @override
+  String get selectPhoto => 'Select Photo';
+
+  @override
+  String get selectDate => 'Select Date';
+
+  @override
+  String get clearDate => 'Clear Date';
+
+  @override
+  String get personalDataSaved => 'Personal data saved successfully.';
+
+  @override
+  String get personalDataSaveError => 'Personal data could not be saved.';
+
+  @override
+  String get personalDataLoadError => 'Personal data could not be loaded.';
+
+  @override
+  String get saving => 'Saving...';
+
+  @override
+  String get retry => 'Try again';
 }

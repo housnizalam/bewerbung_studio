@@ -101,4 +101,72 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get comingSoon => 'Dieser Bereich befindet sich in Entwicklung.';
+
+  @override
+  String get firstName => 'Vorname';
+
+  @override
+  String get lastName => 'Nachname';
+
+  @override
+  String get jobTitle => 'Berufsbezeichnung';
+
+  @override
+  String get birthDate => 'Geburtsdatum';
+
+  @override
+  String get street => 'Straße und Hausnummer';
+
+  @override
+  String get postalCode => 'Postleitzahl';
+
+  @override
+  String get city => 'Wohnort';
+
+  @override
+  String get country => 'Land';
+
+  @override
+  String get phone => 'Telefon';
+
+  @override
+  String get email => 'E-Mail';
+
+  @override
+  String get website => 'Webseite';
+
+  @override
+  String get linkedIn => 'LinkedIn';
+
+  @override
+  String get github => 'GitHub';
+
+  @override
+  String get profilePhoto => 'Bewerbungsfoto';
+
+  @override
+  String get selectPhoto => 'Foto auswählen';
+
+  @override
+  String get selectDate => 'Datum auswählen';
+
+  @override
+  String get clearDate => 'Datum entfernen';
+
+  @override
+  String get personalDataSaved => 'Persönliche Daten erfolgreich gespeichert.';
+
+  @override
+  String get personalDataSaveError =>
+      'Die persönlichen Daten konnten nicht gespeichert werden.';
+
+  @override
+  String get personalDataLoadError =>
+      'Die persönlichen Daten konnten nicht geladen werden.';
+
+  @override
+  String get saving => 'Wird gespeichert...';
+
+  @override
+  String get retry => 'Erneut versuchen';
 }

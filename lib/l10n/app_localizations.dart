@@ -283,6 +283,138 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Dieser Bereich befindet sich in Entwicklung.'**
   String get comingSoon;
+
+  /// No description provided for @firstName.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorname'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In de, this message translates to:
+  /// **'Nachname'**
+  String get lastName;
+
+  /// No description provided for @jobTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Berufsbezeichnung'**
+  String get jobTitle;
+
+  /// No description provided for @birthDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Geburtsdatum'**
+  String get birthDate;
+
+  /// No description provided for @street.
+  ///
+  /// In de, this message translates to:
+  /// **'Straße und Hausnummer'**
+  String get street;
+
+  /// No description provided for @postalCode.
+  ///
+  /// In de, this message translates to:
+  /// **'Postleitzahl'**
+  String get postalCode;
+
+  /// No description provided for @city.
+  ///
+  /// In de, this message translates to:
+  /// **'Wohnort'**
+  String get city;
+
+  /// No description provided for @country.
+  ///
+  /// In de, this message translates to:
+  /// **'Land'**
+  String get country;
+
+  /// No description provided for @phone.
+  ///
+  /// In de, this message translates to:
+  /// **'Telefon'**
+  String get phone;
+
+  /// No description provided for @email.
+  ///
+  /// In de, this message translates to:
+  /// **'E-Mail'**
+  String get email;
+
+  /// No description provided for @website.
+  ///
+  /// In de, this message translates to:
+  /// **'Webseite'**
+  String get website;
+
+  /// No description provided for @linkedIn.
+  ///
+  /// In de, this message translates to:
+  /// **'LinkedIn'**
+  String get linkedIn;
+
+  /// No description provided for @github.
+  ///
+  /// In de, this message translates to:
+  /// **'GitHub'**
+  String get github;
+
+  /// No description provided for @profilePhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Bewerbungsfoto'**
+  String get profilePhoto;
+
+  /// No description provided for @selectPhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto auswählen'**
+  String get selectPhoto;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Datum auswählen'**
+  String get selectDate;
+
+  /// No description provided for @clearDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Datum entfernen'**
+  String get clearDate;
+
+  /// No description provided for @personalDataSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Persönliche Daten erfolgreich gespeichert.'**
+  String get personalDataSaved;
+
+  /// No description provided for @personalDataSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die persönlichen Daten konnten nicht gespeichert werden.'**
+  String get personalDataSaveError;
+
+  /// No description provided for @personalDataLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die persönlichen Daten konnten nicht geladen werden.'**
+  String get personalDataLoadError;
+
+  /// No description provided for @saving.
+  ///
+  /// In de, this message translates to:
+  /// **'Wird gespeichert...'**
+  String get saving;
+
+  /// No description provided for @retry.
+  ///
+  /// In de, this message translates to:
+  /// **'Erneut versuchen'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate
