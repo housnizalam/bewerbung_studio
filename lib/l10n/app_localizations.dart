@@ -205,6 +205,84 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'PDF wird erstellt...'**
   String get pdfLoading;
+
+  /// No description provided for @personalDetails.
+  ///
+  /// In de, this message translates to:
+  /// **'Persönlich'**
+  String get personalDetails;
+
+  /// No description provided for @personalInformation.
+  ///
+  /// In de, this message translates to:
+  /// **'Persönliche Daten'**
+  String get personalInformation;
+
+  /// No description provided for @workExperience.
+  ///
+  /// In de, this message translates to:
+  /// **'Berufserfahrung'**
+  String get workExperience;
+
+  /// No description provided for @education.
+  ///
+  /// In de, this message translates to:
+  /// **'Bildung'**
+  String get education;
+
+  /// No description provided for @skills.
+  ///
+  /// In de, this message translates to:
+  /// **'Kenntnisse'**
+  String get skills;
+
+  /// No description provided for @languages.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprachen'**
+  String get languages;
+
+  /// No description provided for @projects.
+  ///
+  /// In de, this message translates to:
+  /// **'Projekte'**
+  String get projects;
+
+  /// No description provided for @certificates.
+  ///
+  /// In de, this message translates to:
+  /// **'Zertifikate'**
+  String get certificates;
+
+  /// No description provided for @customSections.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitere'**
+  String get customSections;
+
+  /// No description provided for @contactDetails.
+  ///
+  /// In de, this message translates to:
+  /// **'Kontaktdaten'**
+  String get contactDetails;
+
+  /// No description provided for @onlineProfiles.
+  ///
+  /// In de, this message translates to:
+  /// **'Online-Profile'**
+  String get onlineProfiles;
+
+  /// No description provided for @profileSummary.
+  ///
+  /// In de, this message translates to:
+  /// **'Kurzprofil'**
+  String get profileSummary;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In de, this message translates to:
+  /// **'Dieser Bereich befindet sich in Entwicklung.'**
+  String get comingSoon;
 }
 
 class _AppLocalizationsDelegate

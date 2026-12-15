@@ -17,5 +17,18 @@
 "pdfSaved": "PDF saved successfully.",
 "pdfSaveError": "The PDF file could not be saved.",
 "pdfLoadError": "The PDF file could not be created.",
-"pdfLoading": "Generating PDF..."
+"pdfLoading": "Generating PDF...",
+"personalDetails": "Personal",
+"personalInformation": "Personal Information",
+"workExperience": "Work Experience",
+"education": "Education",
+"skills": "Skills",
+"languages": "Languages",
+"projects": "Projects",
+"certificates": "Certificates",
+"customSections": "Other",
+"contactDetails": "Contact Details",
+"onlineProfiles": "Online Profiles",
+"profileSummary": "Profile Summary",
+"comingSoon": "This section is under development."
 }

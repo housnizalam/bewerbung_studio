@@ -62,4 +62,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pdfLoading => 'Generating PDF...';
+
+  @override
+  String get personalDetails => 'Personal';
+
+  @override
+  String get personalInformation => 'Personal Information';
+
+  @override
+  String get workExperience => 'Work Experience';
+
+  @override
+  String get education => 'Education';
+
+  @override
+  String get skills => 'Skills';
+
+  @override
+  String get languages => 'Languages';
+
+  @override
+  String get projects => 'Projects';
+
+  @override
+  String get certificates => 'Certificates';
+
+  @override
+  String get customSections => 'Other';
+
+  @override
+  String get contactDetails => 'Contact Details';
+
+  @override
+  String get onlineProfiles => 'Online Profiles';
+
+  @override
+  String get profileSummary => 'Profile Summary';
+
+  @override
+  String get comingSoon => 'This section is under development.';
 }

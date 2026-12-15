@@ -7,6 +7,7 @@ import 'navigation/app_destination.dart';
 import 'widgets/app_header.dart';
 import 'widgets/app_sidebar.dart';
 import '../features/pdf_export/pages/pdf_export_page.dart';
+import '../features/personal_data/pages/my_data_page.dart';
 
 // ==================================================
 // SECTION: Application Shell
@@ -82,6 +83,10 @@ class _AppShellState extends State<AppShell> {
   Widget _buildPageContent(BuildContext context) {
     if (_selectedDestination == AppDestination.exportPdf) {
       return const PdfExportPage();
+    }
+
+    if (_selectedDestination == AppDestination.myData) {
+      return const MyDataPage();
     }
 
     final l10n = AppLocalizations.of(context)!;

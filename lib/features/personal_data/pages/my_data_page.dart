@@ -1,0 +1,119 @@
+import 'package:flutter/material.dart';
+
+import '../../../core/theme/app_dimensions.dart';
+import '../../../l10n/app_localizations.dart';
+import '../navigation/personal_data_section.dart';
+import '../widgets/personal_data_navigation.dart';
+
+// ==================================================
+// SECTION: My Data Page
+// ==================================================
+
+class MyDataPage extends StatefulWidget {
+  const MyDataPage({super.key});
+
+  @override
+  State<MyDataPage> createState() => _MyDataPageState();
+}
+
+class _MyDataPageState extends State<MyDataPage> {
+  PersonalDataSection _selectedSection = PersonalDataSection.personal;
+
+  // ==================================================
+  // SECTION: Internal Navigation
+  // ==================================================
+
+  void _changeSection(PersonalDataSection section) {
+    if (_selectedSection == section) return;
+
+    setState(() {
+      _selectedSection = section;
+    });
+  }
+
+  // ==================================================
+  // SECTION: Page Layout
+  // ==================================================
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.all(AppDimensions.spacingLg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          PersonalDataNavigation(
+            selectedSection: _selectedSection,
+            onSectionChanged: _changeSection,
+          ),
+
+          const SizedBox(height: AppDimensions.spacingLg),
+
+          Expanded(child: _buildSectionContent(context)),
+        ],
+      ),
+    );
+  }
+
+  // ==================================================
+  // SECTION: Section Content
+  // ==================================================
+
+  Widget _buildSectionContent(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    final title = _selectedSection == PersonalDataSection.personal
+        ? l10n.personalInformation
+        : _selectedSection.label(l10n);
+
+    return _buildPlaceholder(
+      context,
+      title: title,
+      icon: _selectedSection.icon,
+    );
+  }
+
+  // ==================================================
+  // SECTION: Temporary Section Placeholder
+  // ==================================================
+
+  Widget _buildPlaceholder(
+    BuildContext context, {
+    required String title,
+    required IconData icon,
+  }) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(AppDimensions.spacingLg),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                icon,
+                size: AppDimensions.spacingXl * 2,
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(height: AppDimensions.spacingMd),
+              Text(
+                title,
+                style: theme.textTheme.headlineSmall,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: AppDimensions.spacingSm),
+              Text(
+                l10n.comingSoon,
+                style: theme.textTheme.bodyMedium,
+                textAlign: TextAlign.center,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

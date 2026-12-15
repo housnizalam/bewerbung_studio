@@ -17,5 +17,18 @@
 "pdfSaved": "PDF erfolgreich gespeichert.",
 "pdfSaveError": "Die PDF-Datei konnte nicht gespeichert werden.",
 "pdfLoadError": "Die PDF-Datei konnte nicht erstellt werden.",
-"pdfLoading": "PDF wird erstellt..."
+"pdfLoading": "PDF wird erstellt...",
+"personalDetails": "Persönlich",
+"personalInformation": "Persönliche Daten",
+"workExperience": "Berufserfahrung",
+"education": "Bildung",
+"skills": "Kenntnisse",
+"languages": "Sprachen",
+"projects": "Projekte",
+"certificates": "Zertifikate",
+"customSections": "Weitere",
+"contactDetails": "Kontaktdaten",
+"onlineProfiles": "Online-Profile",
+"profileSummary": "Kurzprofil",
+"comingSoon": "Dieser Bereich befindet sich in Entwicklung."
 }
