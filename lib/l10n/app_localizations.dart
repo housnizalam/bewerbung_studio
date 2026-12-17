@@ -439,6 +439,36 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Bitte überprüfen Sie Ihre Eingaben.'**
   String get validationError;
+
+  /// No description provided for @changePhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto ändern'**
+  String get changePhoto;
+
+  /// No description provided for @removePhoto.
+  ///
+  /// In de, this message translates to:
+  /// **'Foto entfernen'**
+  String get removePhoto;
+
+  /// No description provided for @photoLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Foto konnte nicht geladen werden.'**
+  String get photoLoadError;
+
+  /// No description provided for @photoSelectionError.
+  ///
+  /// In de, this message translates to:
+  /// **'Das ausgewählte Bild konnte nicht geöffnet werden.'**
+  String get photoSelectionError;
+
+  /// No description provided for @photoTooLarge.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild darf maximal 20 MB groß sein.'**
+  String get photoTooLarge;
 }
 
 class _AppLocalizationsDelegate

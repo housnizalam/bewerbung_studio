@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/providers/storage_providers.dart';
 import '../models/personal_data.dart';
 import '../repositories/personal_data_repository.dart';
+import '../services/profile_photo_service.dart';
 
 // ==================================================
 // SECTION: Personal Data Repository Provider
@@ -13,6 +14,14 @@ final personalDataRepositoryProvider = Provider<PersonalDataRepository>((ref) {
     storagePaths: ref.watch(storagePathsProvider),
     jsonStorage: ref.watch(jsonStorageProvider),
   );
+});
+
+// ==================================================
+// SECTION: Profile Photo Service Provider
+// ==================================================
+
+final profilePhotoServiceProvider = Provider<ProfilePhotoService>((ref) {
+  return ProfilePhotoService(storagePaths: ref.watch(storagePathsProvider));
 });
 
 // ==================================================

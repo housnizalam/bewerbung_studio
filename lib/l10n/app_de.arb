@@ -56,5 +56,10 @@
 "invalidEmail": "Bitte eine gültige E-Mail-Adresse eingeben.",
 "invalidPhone": "Bitte eine gültige Telefonnummer eingeben.",
 "invalidUrl": "Bitte einen gültigen Link eingeben.",
-"validationError": "Bitte überprüfen Sie Ihre Eingaben."
+"validationError": "Bitte überprüfen Sie Ihre Eingaben.",
+"changePhoto": "Foto ändern",
+"removePhoto": "Foto entfernen",
+"photoLoadError": "Das Foto konnte nicht geladen werden.",
+"photoSelectionError": "Das ausgewählte Bild konnte nicht geöffnet werden.",
+"photoTooLarge": "Das Bild darf maximal 20 MB groß sein."
 }

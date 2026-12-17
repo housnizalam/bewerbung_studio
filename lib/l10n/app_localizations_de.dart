@@ -181,4 +181,20 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get validationError => 'Bitte überprüfen Sie Ihre Eingaben.';
+
+  @override
+  String get changePhoto => 'Foto ändern';
+
+  @override
+  String get removePhoto => 'Foto entfernen';
+
+  @override
+  String get photoLoadError => 'Das Foto konnte nicht geladen werden.';
+
+  @override
+  String get photoSelectionError =>
+      'Das ausgewählte Bild konnte nicht geöffnet werden.';
+
+  @override
+  String get photoTooLarge => 'Das Bild darf maximal 20 MB groß sein.';
 }

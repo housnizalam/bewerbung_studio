@@ -8,21 +8,44 @@ import '../../../../shared/widgets/app_text_field.dart';
 
 import 'personal_form_controllers.dart';
 import 'profile_photo_section.dart';
+import '../../models/profile_photo_draft.dart';
+import '../../services/profile_photo_service.dart';
 
 // ==================================================
 // SECTION: Personal Information Section
 // ==================================================
 
 class PersonalInformationSection extends StatelessWidget {
+  // SECTION: Personal Information Properties
+
   final PersonalFormControllers controllers;
+
   final VoidCallback onSelectBirthDate;
   final VoidCallback onClearBirthDate;
 
+  // SECTION: Profile Photo Properties
+
+  final ProfilePhotoDraft photoDraft;
+  final ProfilePhotoService? photoService;
+
+  final VoidCallback onSelectPhoto;
+  final VoidCallback onRemovePhoto;
+
+  // ==================================================
+  // SECTION: Constructor
+  // ==================================================
+
   const PersonalInformationSection({
     super.key,
+
     required this.controllers,
     required this.onSelectBirthDate,
     required this.onClearBirthDate,
+
+    required this.photoDraft,
+    required this.photoService,
+    required this.onSelectPhoto,
+    required this.onRemovePhoto,
   });
 
   // ==================================================
@@ -50,7 +73,12 @@ class PersonalInformationSection extends StatelessWidget {
 
                 const SizedBox(width: AppDimensions.spacingLg),
 
-                const ProfilePhotoSection(),
+                ProfilePhotoSection(
+                  draft: photoDraft,
+                  photoService: photoService,
+                  onSelectPhoto: onSelectPhoto,
+                  onRemovePhoto: onRemovePhoto,
+                ),
               ],
             );
           }
@@ -58,7 +86,12 @@ class PersonalInformationSection extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const ProfilePhotoSection(),
+              ProfilePhotoSection(
+                draft: photoDraft,
+                photoService: photoService,
+                onSelectPhoto: onSelectPhoto,
+                onRemovePhoto: onRemovePhoto,
+              ),
 
               const SizedBox(height: AppDimensions.spacingLg),
 

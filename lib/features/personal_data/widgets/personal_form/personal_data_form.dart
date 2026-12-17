@@ -12,6 +12,9 @@ import 'personal_information_section.dart';
 import 'contact_details_section.dart';
 import 'online_profiles_section.dart';
 import 'profile_summary_section.dart';
+import '../../models/profile_photo_draft.dart';
+import '../../services/profile_photo_picker.dart';
+import '../../services/profile_photo_service.dart';
 
 // ==================================================
 // SECTION: Personal Data Form
@@ -34,6 +37,11 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
   DateTime? _birthDate;
   bool _isSaving = false;
   Locale? _previousLocale;
+  late ProfilePhotoDraft _photoDraft;
+
+  final _photoPicker = const ProfilePhotoPicker();
+
+  bool _isSelectingPhoto = false;
 
   // ==================================================
   // SECTION: Lifecycle
@@ -46,6 +54,7 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
     _controllers.loadFrom(widget.initialData);
 
     _birthDate = widget.initialData.birthDate;
+    _photoDraft = ProfilePhotoDraft(savedPath: widget.initialData.photoPath);
   }
 
   @override
@@ -117,11 +126,64 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
   }
 
   // ==================================================
+  // SECTION: Profile Photo Actions
+  // ==================================================
+
+  Future<void> _selectPhoto() async {
+    if (_isSelectingPhoto || _isSaving) return;
+
+    setState(() {
+      _isSelectingPhoto = true;
+    });
+
+    try {
+      final selectedPhoto = await _photoPicker.pick();
+
+      if (!mounted || selectedPhoto == null) return;
+
+      setState(() {
+        _photoDraft = _photoDraft.select(
+          bytes: selectedPhoto.bytes,
+          fileName: selectedPhoto.fileName,
+        );
+      });
+    } catch (error) {
+      if (!mounted) return;
+
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error is PhotoTooLargeException
+                ? l10n.photoTooLarge
+                : l10n.photoSelectionError,
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSelectingPhoto = false;
+        });
+      }
+    }
+  }
+
+  void _removePhoto() {
+    if (_isSaving || _isSelectingPhoto) return;
+
+    setState(() {
+      _photoDraft = _photoDraft.remove();
+    });
+  }
+
+  // ==================================================
   // SECTION: Save Personal Data
   // ==================================================
 
   Future<void> _savePersonalData() async {
-    if (_isSaving) return;
+    if (_isSaving || _isSelectingPhoto) return;
 
     if (!(_formKey.currentState?.validate() ?? false)) {
       final l10n = AppLocalizations.of(context)!;
@@ -134,17 +196,71 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
 
     FocusScope.of(context).unfocus();
 
-    final data = _controllers.toPersonalData(
-      birthDate: _birthDate,
-      photoPath: widget.initialData.photoPath,
-    );
+    final draft = _photoDraft;
+
+    final oldPhotoPath = draft.savedPath;
+
+    String newPhotoPath = oldPhotoPath;
+    String? createdPhotoPath;
+
+    ProfilePhotoService? photoService;
+
+    final notifier = ref.read(personalDataProvider.notifier);
+
+    bool dataSaved = false;
 
     setState(() {
       _isSaving = true;
     });
 
     try {
-      await ref.read(personalDataProvider.notifier).save(data);
+      // SECTION: Prepare Photo Storage
+
+      if (draft.hasNewPhoto || oldPhotoPath.isNotEmpty) {
+        photoService = ref.read(profilePhotoServiceProvider);
+      }
+
+      // SECTION: Prepare New Photo
+
+      if (draft.isRemoved) {
+        newPhotoPath = '';
+      } else if (draft.hasNewPhoto) {
+        createdPhotoPath = await photoService!.savePhoto(
+          bytes: draft.newBytes!,
+          fileName: draft.newFileName!,
+        );
+
+        newPhotoPath = createdPhotoPath;
+      }
+
+      if (!mounted) return;
+
+      // SECTION: Save Personal Data
+
+      final data = _controllers.toPersonalData(
+        birthDate: _birthDate,
+        photoPath: newPhotoPath,
+      );
+
+      await notifier.save(data);
+
+      dataSaved = true;
+
+      if (mounted) {
+        setState(() {
+          _photoDraft = ProfilePhotoDraft(savedPath: newPhotoPath);
+        });
+      }
+
+      // SECTION: Remove Previous Photo
+
+      if (oldPhotoPath.isNotEmpty && oldPhotoPath != newPhotoPath) {
+        try {
+          await photoService!.deletePhoto(oldPhotoPath);
+        } catch (error) {
+          debugPrint('Old photo cleanup failed: $error');
+        }
+      }
 
       if (!mounted) return;
 
@@ -162,6 +278,16 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(l10n.personalDataSaveError)));
     } finally {
+      // SECTION: Rollback Unsaved Photo
+
+      if (!dataSaved && createdPhotoPath != null) {
+        try {
+          await photoService?.deletePhoto(createdPhotoPath);
+        } catch (error) {
+          debugPrint('New photo cleanup failed: $error');
+        }
+      }
+
       if (mounted) {
         setState(() {
           _isSaving = false;
@@ -182,7 +308,7 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
         Expanded(
           child: SingleChildScrollView(
             child: AbsorbPointer(
-              absorbing: _isSaving,
+              absorbing: _isSaving || _isSelectingPhoto,
 
               child: Form(
                 key: _formKey,
@@ -193,8 +319,18 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
                   children: [
                     PersonalInformationSection(
                       controllers: _controllers,
+
                       onSelectBirthDate: _selectBirthDate,
                       onClearBirthDate: _clearBirthDate,
+
+                      photoDraft: _photoDraft,
+
+                      photoService: _photoDraft.savedPath.isNotEmpty
+                          ? ref.read(profilePhotoServiceProvider)
+                          : null,
+
+                      onSelectPhoto: _selectPhoto,
+                      onRemovePhoto: _removePhoto,
                     ),
 
                     const SizedBox(height: AppDimensions.spacingMd),
@@ -240,7 +376,9 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
 
           children: [
             ElevatedButton.icon(
-              onPressed: _isSaving ? null : _savePersonalData,
+              onPressed: (_isSaving || _isSelectingPhoto)
+                  ? null
+                  : _savePersonalData,
 
               icon: _isSaving
                   ? const SizedBox(

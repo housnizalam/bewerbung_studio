@@ -179,4 +179,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationError => 'Please check your entries.';
+
+  @override
+  String get changePhoto => 'Change Photo';
+
+  @override
+  String get removePhoto => 'Remove Photo';
+
+  @override
+  String get photoLoadError => 'The photo could not be loaded.';
+
+  @override
+  String get photoSelectionError => 'The selected image could not be opened.';
+
+  @override
+  String get photoTooLarge => 'The image must not exceed 20 MB.';
 }
