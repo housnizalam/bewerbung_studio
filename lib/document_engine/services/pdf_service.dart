@@ -10,6 +10,8 @@ import '../components/document_footer.dart';
 import '../components/experience_entry.dart';
 import '../theme/document_theme.dart';
 import '../components/profile_summary_block.dart';
+import '../../features/skills/models/skill.dart';
+import '../components/skills_block.dart';
 
 // ==================================================
 // SECTION: PDF Generation Service
@@ -22,6 +24,7 @@ class PdfService {
 
   Future<Uint8List> generatePrototype({
     required PersonalData personalData,
+    required List<Skill> skills,
     Uint8List? photoBytes,
   }) async {
     final theme = await DocumentTheme.create();
@@ -66,9 +69,7 @@ class PdfService {
           // ==================================================
           // SECTION: Technical Skills
           // ==================================================
-          _buildSkills(),
-
-          pw.SizedBox(height: 24),
+          ...SkillsBlock.build(skills: skills),
 
           _buildSectionTitle('Berufserfahrung'),
 
@@ -118,26 +119,6 @@ class PdfService {
         pw.SizedBox(height: 12),
 
         pw.Divider(color: PdfColors.blue800),
-      ],
-    );
-  }
-
-  // ==================================================
-  // SECTION: Technical Skills
-  // ==================================================
-
-  pw.Widget _buildSkills() {
-    return pw.Column(
-      crossAxisAlignment: pw.CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle('Technische Kenntnisse'),
-
-        pw.SizedBox(height: 12),
-
-        pw.Bullet(text: 'Flutter & Dart'),
-        pw.Bullet(text: 'JavaScript'),
-        pw.Bullet(text: 'PHP & Laravel'),
-        pw.Bullet(text: 'SQL'),
       ],
     );
   }

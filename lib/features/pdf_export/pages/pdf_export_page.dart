@@ -15,6 +15,7 @@ import '../../../l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../personal_data/providers/personal_data_provider.dart';
+import '../../skills/providers/skills_provider.dart';
 
 // ==================================================
 // SECTION: PDF Export Page
@@ -78,11 +79,24 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     }
 
     // ==================================================
+    // SECTION: Load Saved Skills
+    // ==================================================
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    final skillsState = await ref.read(skillsProvider.future);
+
+    final activeSkills = skillsState.activeSavedSkills;
+
+    // ==================================================
     // SECTION: Generate Main Document
     // ==================================================
 
     final mainDocument = await pdfService.generatePrototype(
       personalData: personalData,
+      skills: activeSkills,
       photoBytes: photoBytes,
     );
 
