@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/json_storage_service.dart';
 import '../storage/storage_paths.dart';
+import '../storage/profile_storage_service.dart';
 
 // ==================================================
 // SECTION: Storage Paths Provider
@@ -17,4 +18,15 @@ final storagePathsProvider = Provider<StoragePaths>((ref) {
 
 final jsonStorageProvider = Provider<JsonStorageService>((ref) {
   return const JsonStorageService();
+});
+
+// ==================================================
+// SECTION: Shared Profile Storage Provider
+// ==================================================
+
+final profileStorageProvider = Provider<ProfileStorageService>((ref) {
+  return ProfileStorageService(
+    storagePaths: ref.watch(storagePathsProvider),
+    jsonStorage: ref.watch(jsonStorageProvider),
+  );
 });
