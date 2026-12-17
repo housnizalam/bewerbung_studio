@@ -6,6 +6,7 @@ import 'package:bewerbung_studio/core/storage/json_storage_service.dart';
 import 'package:bewerbung_studio/core/storage/storage_paths.dart';
 import 'package:bewerbung_studio/features/personal_data/models/personal_data.dart';
 import 'package:bewerbung_studio/features/personal_data/repositories/personal_data_repository.dart';
+import 'package:bewerbung_studio/core/storage/profile_storage_service.dart';
 
 // ==================================================
 // SECTION: Personal Data Repository Tests
@@ -30,8 +31,10 @@ void main() {
     await storagePaths.createDirectories();
 
     repository = PersonalDataRepository(
-      storagePaths: storagePaths,
-      jsonStorage: jsonStorage,
+      profileStorage: ProfileStorageService(
+        storagePaths: storagePaths,
+        jsonStorage: jsonStorage,
+      ),
     );
   });
 
@@ -137,5 +140,39 @@ void main() {
     });
 
     await expectLater(repository.load(), throwsA(isA<FormatException>()));
+  });
+
+  // ==================================================
+  // SECTION: Shared Profile Storage Integration Test
+  // ==================================================
+
+  test('Preserves sections during concurrent repository writes', () async {
+    final profileStorage = ProfileStorageService(
+      storagePaths: storagePaths,
+      jsonStorage: jsonStorage,
+    );
+
+    final sharedRepository = PersonalDataRepository(
+      profileStorage: profileStorage,
+    );
+
+    final skills = [
+      {'id': 'skill-001', 'name': 'Flutter', 'isActive': true},
+    ];
+
+    await Future.wait([
+      sharedRepository.save(
+        const PersonalData(firstName: 'Max', lastName: 'Müller'),
+      ),
+
+      profileStorage.writeSection(section: 'skills', value: skills),
+    ]);
+
+    final restored = await sharedRepository.load();
+
+    expect(restored.firstName, 'Max');
+    expect(restored.lastName, 'Müller');
+
+    expect(await profileStorage.readSection('skills'), equals(skills));
   });
 }

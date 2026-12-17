@@ -1,5 +1,4 @@
-import '../../../core/storage/json_storage_service.dart';
-import '../../../core/storage/storage_paths.dart';
+import '../../../core/storage/profile_storage_service.dart';
 import '../models/personal_data.dart';
 
 // ==================================================
@@ -7,24 +6,18 @@ import '../models/personal_data.dart';
 // ==================================================
 
 class PersonalDataRepository {
-  final StoragePaths storagePaths;
-  final JsonStorageService jsonStorage;
+  final ProfileStorageService profileStorage;
 
-  static const int schemaVersion = 1;
+  static const String sectionName = 'personalData';
 
-  const PersonalDataRepository({
-    required this.storagePaths,
-    required this.jsonStorage,
-  });
+  const PersonalDataRepository({required this.profileStorage});
 
   // ==================================================
   // SECTION: Load Personal Data
   // ==================================================
 
   Future<PersonalData> load() async {
-    final profile = await _readProfile();
-
-    final personalData = profile['personalData'];
+    final personalData = await profileStorage.readSection(sectionName);
 
     if (personalData == null) {
       return const PersonalData();
@@ -41,30 +34,10 @@ class PersonalDataRepository {
   // SECTION: Save Personal Data
   // ==================================================
 
-  Future<void> save(PersonalData personalData) async {
-    final profile = await _readProfile();
-
-    profile['schemaVersion'] = schemaVersion;
-    profile['personalData'] = personalData.toJson();
-
-    await jsonStorage.write(storagePaths.profileFile, profile);
-  }
-
-  // ==================================================
-  // SECTION: Read Profile Document
-  // ==================================================
-
-  Future<Map<String, dynamic>> _readProfile() async {
-    final profile = await jsonStorage.read(storagePaths.profileFile);
-
-    if (profile == null) {
-      return {'schemaVersion': schemaVersion};
-    }
-
-    if (profile['schemaVersion'] != schemaVersion) {
-      throw const FormatException('Unsupported profile schema version.');
-    }
-
-    return profile;
+  Future<void> save(PersonalData personalData) {
+    return profileStorage.writeSection(
+      section: sectionName,
+      value: personalData.toJson(),
+    );
   }
 }

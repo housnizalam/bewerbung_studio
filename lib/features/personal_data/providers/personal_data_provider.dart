@@ -11,8 +11,7 @@ import '../services/profile_photo_service.dart';
 
 final personalDataRepositoryProvider = Provider<PersonalDataRepository>((ref) {
   return PersonalDataRepository(
-    storagePaths: ref.watch(storagePathsProvider),
-    jsonStorage: ref.watch(jsonStorageProvider),
+    profileStorage: ref.watch(profileStorageProvider),
   );
 });
 
