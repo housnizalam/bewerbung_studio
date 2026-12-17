@@ -9,6 +9,8 @@ import 'package:bewerbung_studio/features/personal_data/models/personal_data.dar
 import 'package:bewerbung_studio/features/personal_data/providers/personal_data_provider.dart';
 
 import 'package:bewerbung_studio/shared/widgets/app_text_field.dart';
+import 'package:bewerbung_studio/features/skills/models/skills_state.dart';
+import 'package:bewerbung_studio/features/skills/providers/skills_provider.dart';
 
 // ==================================================
 // SECTION: Test Environment
@@ -26,10 +28,22 @@ class TestPersonalDataNotifier extends PersonalDataNotifier {
   }
 }
 
+// ==================================================
+// SECTION: Test Skills Notifier
+// ==================================================
+
+class TestSkillsNotifier extends SkillsNotifier {
+  @override
+  Future<SkillsState> build() async {
+    return SkillsState.initial([]);
+  }
+}
+
 Widget createTestApp() {
   return ProviderScope(
     overrides: [
       personalDataProvider.overrideWith(TestPersonalDataNotifier.new),
+      skillsProvider.overrideWith(TestSkillsNotifier.new),
     ],
 
     child: const BewerbungStudioApp(),

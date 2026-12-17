@@ -61,5 +61,33 @@
 "removePhoto": "Foto entfernen",
 "photoLoadError": "Das Foto konnte nicht geladen werden.",
 "photoSelectionError": "Das ausgewählte Bild konnte nicht geöffnet werden.",
-"photoTooLarge": "Das Bild darf maximal 20 MB groß sein."
+"photoTooLarge": "Das Bild darf maximal 20 MB groß sein.",
+"skillsAdd": "Hinzufügen",
+"skillsEdit": "Bearbeiten",
+"skillsDelete": "Löschen",
+"skillsActivate": "Aktivieren",
+"skillsDeactivate": "Deaktivieren",
+"skillsTotal": "Gesamt",
+"skillsActive": "Aktiv",
+"skillsInactive": "Inaktiv",
+"skillsEmpty": "Noch keine Kenntnisse vorhanden.",
+"skillsLoadError": "Die Kenntnisse konnten nicht geladen werden.",
+"skillsUnsavedChanges": "Nicht gespeicherte Änderungen",
+"skillsPageTitle": "Kenntnisse",
+"skillsAddTitle": "Kenntnis hinzufügen",
+"skillsEditTitle": "Kenntnis bearbeiten",
+"skillName": "Bezeichnung",
+"skillNameRequired": "Bitte eine Bezeichnung eingeben.",
+"skillsDeleteTitle": "Kenntnis löschen?",
+"skillsDeleteMessage": "Möchten Sie „{name}“ wirklich löschen?",
+"@skillsDeleteMessage": {
+  "placeholders": {
+    "name": {
+      "type": "String"
+    }
+  }
+},
+"dialogCancel": "Abbrechen",
+"dialogApply": "Übernehmen",
+"dialogDelete": "Löschen"
 }

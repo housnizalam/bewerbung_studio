@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimensions.dart';
+import 'app_list_header.dart';
 
 // ==================================================
 // SECTION: Shared Form Section
@@ -25,8 +25,6 @@ class AppFormSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
@@ -39,38 +37,7 @@ class AppFormSection extends StatelessWidget {
           // SECTION: Section Header
           // ==================================================
 
-          Container(
-            color: AppColors.sectionHeader,
-
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppDimensions.spacingLg,
-              vertical: AppDimensions.spacingMd,
-            ),
-
-            child: Row(
-              children: [
-                if (icon != null) ...[
-                  Icon(
-                    icon,
-                    size: AppDimensions.iconSize,
-                    color: AppColors.sectionIcon,
-                  ),
-
-                  const SizedBox(width: AppDimensions.spacingSm),
-                ],
-
-                Expanded(
-                  child: Text(
-                    title,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      color: AppColors.surface,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          AppListHeader(title: title, icon: icon),
 
           // ==================================================
           // SECTION: Section Content

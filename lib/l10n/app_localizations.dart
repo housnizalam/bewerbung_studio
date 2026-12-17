@@ -469,6 +469,132 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Das Bild darf maximal 20 MB groß sein.'**
   String get photoTooLarge;
+
+  /// No description provided for @skillsAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinzufügen'**
+  String get skillsAdd;
+
+  /// No description provided for @skillsEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Bearbeiten'**
+  String get skillsEdit;
+
+  /// No description provided for @skillsDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get skillsDelete;
+
+  /// No description provided for @skillsActivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktivieren'**
+  String get skillsActivate;
+
+  /// No description provided for @skillsDeactivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Deaktivieren'**
+  String get skillsDeactivate;
+
+  /// No description provided for @skillsTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get skillsTotal;
+
+  /// No description provided for @skillsActive.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktiv'**
+  String get skillsActive;
+
+  /// No description provided for @skillsInactive.
+  ///
+  /// In de, this message translates to:
+  /// **'Inaktiv'**
+  String get skillsInactive;
+
+  /// No description provided for @skillsEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Kenntnisse vorhanden.'**
+  String get skillsEmpty;
+
+  /// No description provided for @skillsLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Kenntnisse konnten nicht geladen werden.'**
+  String get skillsLoadError;
+
+  /// No description provided for @skillsUnsavedChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get skillsUnsavedChanges;
+
+  /// No description provided for @skillsPageTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kenntnisse'**
+  String get skillsPageTitle;
+
+  /// No description provided for @skillsAddTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kenntnis hinzufügen'**
+  String get skillsAddTitle;
+
+  /// No description provided for @skillsEditTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kenntnis bearbeiten'**
+  String get skillsEditTitle;
+
+  /// No description provided for @skillName.
+  ///
+  /// In de, this message translates to:
+  /// **'Bezeichnung'**
+  String get skillName;
+
+  /// No description provided for @skillNameRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte eine Bezeichnung eingeben.'**
+  String get skillNameRequired;
+
+  /// No description provided for @skillsDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kenntnis löschen?'**
+  String get skillsDeleteTitle;
+
+  /// No description provided for @skillsDeleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Möchten Sie „{name}“ wirklich löschen?'**
+  String skillsDeleteMessage(String name);
+
+  /// No description provided for @dialogCancel.
+  ///
+  /// In de, this message translates to:
+  /// **'Abbrechen'**
+  String get dialogCancel;
+
+  /// No description provided for @dialogApply.
+  ///
+  /// In de, this message translates to:
+  /// **'Übernehmen'**
+  String get dialogApply;
+
+  /// No description provided for @dialogDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get dialogDelete;
 }
 
 class _AppLocalizationsDelegate

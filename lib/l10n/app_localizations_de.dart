@@ -197,4 +197,69 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get photoTooLarge => 'Das Bild darf maximal 20 MB groß sein.';
+
+  @override
+  String get skillsAdd => 'Hinzufügen';
+
+  @override
+  String get skillsEdit => 'Bearbeiten';
+
+  @override
+  String get skillsDelete => 'Löschen';
+
+  @override
+  String get skillsActivate => 'Aktivieren';
+
+  @override
+  String get skillsDeactivate => 'Deaktivieren';
+
+  @override
+  String get skillsTotal => 'Gesamt';
+
+  @override
+  String get skillsActive => 'Aktiv';
+
+  @override
+  String get skillsInactive => 'Inaktiv';
+
+  @override
+  String get skillsEmpty => 'Noch keine Kenntnisse vorhanden.';
+
+  @override
+  String get skillsLoadError => 'Die Kenntnisse konnten nicht geladen werden.';
+
+  @override
+  String get skillsUnsavedChanges => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get skillsPageTitle => 'Kenntnisse';
+
+  @override
+  String get skillsAddTitle => 'Kenntnis hinzufügen';
+
+  @override
+  String get skillsEditTitle => 'Kenntnis bearbeiten';
+
+  @override
+  String get skillName => 'Bezeichnung';
+
+  @override
+  String get skillNameRequired => 'Bitte eine Bezeichnung eingeben.';
+
+  @override
+  String get skillsDeleteTitle => 'Kenntnis löschen?';
+
+  @override
+  String skillsDeleteMessage(String name) {
+    return 'Möchten Sie „$name“ wirklich löschen?';
+  }
+
+  @override
+  String get dialogCancel => 'Abbrechen';
+
+  @override
+  String get dialogApply => 'Übernehmen';
+
+  @override
+  String get dialogDelete => 'Löschen';
 }

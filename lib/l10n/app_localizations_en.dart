@@ -194,4 +194,69 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoTooLarge => 'The image must not exceed 20 MB.';
+
+  @override
+  String get skillsAdd => 'Add';
+
+  @override
+  String get skillsEdit => 'Edit';
+
+  @override
+  String get skillsDelete => 'Delete';
+
+  @override
+  String get skillsActivate => 'Activate';
+
+  @override
+  String get skillsDeactivate => 'Deactivate';
+
+  @override
+  String get skillsTotal => 'Total';
+
+  @override
+  String get skillsActive => 'Active';
+
+  @override
+  String get skillsInactive => 'Inactive';
+
+  @override
+  String get skillsEmpty => 'No skills added yet.';
+
+  @override
+  String get skillsLoadError => 'The skills could not be loaded.';
+
+  @override
+  String get skillsUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get skillsPageTitle => 'Skills';
+
+  @override
+  String get skillsAddTitle => 'Add Skill';
+
+  @override
+  String get skillsEditTitle => 'Edit Skill';
+
+  @override
+  String get skillName => 'Name';
+
+  @override
+  String get skillNameRequired => 'Please enter a name.';
+
+  @override
+  String get skillsDeleteTitle => 'Delete Skill?';
+
+  @override
+  String skillsDeleteMessage(String name) {
+    return 'Do you really want to delete \"$name\"?';
+  }
+
+  @override
+  String get dialogCancel => 'Cancel';
+
+  @override
+  String get dialogApply => 'Apply';
+
+  @override
+  String get dialogDelete => 'Delete';
 }

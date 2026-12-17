@@ -5,6 +5,7 @@ import '../../../l10n/app_localizations.dart';
 import '../navigation/personal_data_section.dart';
 import '../widgets/personal_data_navigation.dart';
 import '../widgets/personal_data_content.dart';
+import '../../skills/pages/skills_page.dart';
 
 // ==================================================
 // SECTION: My Data Page
@@ -75,6 +76,10 @@ class _MyDataPageState extends State<MyDataPage> {
 
     if (_selectedSection == PersonalDataSection.personal) {
       return const PersonalDataContent();
+    }
+
+    if (_selectedSection == PersonalDataSection.skills) {
+      return const SkillsPage();
     }
 
     return _buildPlaceholder(
