@@ -2,6 +2,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../features/personal_data/models/personal_data.dart';
+import 'contact_information_block.dart';
 
 // ==================================================
 // SECTION: PDF Personal Information Block
@@ -45,6 +46,24 @@ abstract final class PersonalInformationBlock {
                     color: PdfColors.grey700,
                   ),
                 ),
+
+              // SECTION: Contact Information
+              if (data.birthDate != null ||
+                  [
+                    data.street,
+                    data.postalCode,
+                    data.city,
+                    data.country,
+                    data.phone,
+                    data.email,
+                    data.website,
+                    data.linkedIn,
+                    data.github,
+                  ].any((value) => value.trim().isNotEmpty)) ...[
+                pw.SizedBox(height: 16),
+
+                ContactInformationBlock.build(data: data),
+              ],
             ],
           ),
         ),

@@ -9,6 +9,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../components/document_footer.dart';
 import '../components/experience_entry.dart';
 import '../theme/document_theme.dart';
+import '../components/profile_summary_block.dart';
 
 // ==================================================
 // SECTION: PDF Generation Service
@@ -57,6 +58,14 @@ class PdfService {
 
           pw.SizedBox(height: 24),
 
+          // ==================================================
+          // SECTION: Profile Summary
+          // ==================================================
+          ...ProfileSummaryBlock.build(summary: personalData.summary),
+
+          // ==================================================
+          // SECTION: Technical Skills
+          // ==================================================
           _buildSkills(),
 
           pw.SizedBox(height: 24),
