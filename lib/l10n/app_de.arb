@@ -52,5 +52,9 @@
 "personalDataSaveError": "Die persönlichen Daten konnten nicht gespeichert werden.",
 "personalDataLoadError": "Die persönlichen Daten konnten nicht geladen werden.",
 "saving": "Wird gespeichert...",
-"retry": "Erneut versuchen"
+"retry": "Erneut versuchen",
+"invalidEmail": "Bitte eine gültige E-Mail-Adresse eingeben.",
+"invalidPhone": "Bitte eine gültige Telefonnummer eingeben.",
+"invalidUrl": "Bitte einen gültigen Link eingeben.",
+"validationError": "Bitte überprüfen Sie Ihre Eingaben."
 }

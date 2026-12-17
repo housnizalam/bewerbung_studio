@@ -169,4 +169,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get retry => 'Erneut versuchen';
+
+  @override
+  String get invalidEmail => 'Bitte eine gültige E-Mail-Adresse eingeben.';
+
+  @override
+  String get invalidPhone => 'Bitte eine gültige Telefonnummer eingeben.';
+
+  @override
+  String get invalidUrl => 'Bitte einen gültigen Link eingeben.';
+
+  @override
+  String get validationError => 'Bitte überprüfen Sie Ihre Eingaben.';
 }

@@ -33,6 +33,7 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
 
   DateTime? _birthDate;
   bool _isSaving = false;
+  Locale? _previousLocale;
 
   // ==================================================
   // SECTION: Lifecycle
@@ -52,6 +53,23 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
     super.didChangeDependencies();
 
     _updateBirthDateText();
+
+    // SECTION: Refresh Validation Language
+
+    final currentLocale = Localizations.localeOf(context);
+
+    final languageChanged =
+        _previousLocale != null && _previousLocale != currentLocale;
+
+    _previousLocale = currentLocale;
+
+    if (languageChanged) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+
+        _formKey.currentState?.validate();
+      });
+    }
   }
 
   @override
@@ -106,6 +124,11 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
     if (_isSaving) return;
 
     if (!(_formKey.currentState?.validate() ?? false)) {
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.validationError)));
+
       return;
     }
 
@@ -163,7 +186,7 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
 
               child: Form(
                 key: _formKey,
-
+                autovalidateMode: AutovalidateMode.onUserInteraction,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
 

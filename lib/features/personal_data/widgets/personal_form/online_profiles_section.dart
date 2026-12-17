@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_dimensions.dart';
+import '../../../../core/validation/app_validators.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/app_form_section.dart';
 import '../../../../shared/widgets/app_text_field.dart';
@@ -20,6 +21,12 @@ class OnlineProfilesSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    // SECTION: Shared URL Validator
+
+    String? validateUrl(String? value) {
+      return AppValidators.isValidUrl(value) ? null : l10n.invalidUrl;
+    }
+
     return AppFormSection(
       title: l10n.onlineProfiles,
       icon: Icons.language,
@@ -31,6 +38,7 @@ class OnlineProfilesSection extends StatelessWidget {
             controller: controllers.website,
             prefixIcon: Icons.language,
             keyboardType: TextInputType.url,
+            validator: validateUrl,
           ),
 
           const SizedBox(height: AppDimensions.spacingMd),
@@ -40,6 +48,7 @@ class OnlineProfilesSection extends StatelessWidget {
             controller: controllers.linkedIn,
             prefixIcon: Icons.business_outlined,
             keyboardType: TextInputType.url,
+            validator: validateUrl,
           ),
 
           const SizedBox(height: AppDimensions.spacingMd),
@@ -49,6 +58,7 @@ class OnlineProfilesSection extends StatelessWidget {
             controller: controllers.github,
             prefixIcon: Icons.code,
             keyboardType: TextInputType.url,
+            validator: validateUrl,
           ),
         ],
       ),

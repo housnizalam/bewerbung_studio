@@ -415,6 +415,30 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Erneut versuchen'**
   String get retry;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte eine gültige E-Mail-Adresse eingeben.'**
+  String get invalidEmail;
+
+  /// No description provided for @invalidPhone.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte eine gültige Telefonnummer eingeben.'**
+  String get invalidPhone;
+
+  /// No description provided for @invalidUrl.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen gültigen Link eingeben.'**
+  String get invalidUrl;
+
+  /// No description provided for @validationError.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte überprüfen Sie Ihre Eingaben.'**
+  String get validationError;
 }
 
 class _AppLocalizationsDelegate
