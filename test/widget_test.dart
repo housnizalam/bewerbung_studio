@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:bewerbung_studio/features/personal_data/models/personal_data.dart';
 import 'package:bewerbung_studio/features/personal_data/providers/personal_data_provider.dart';
 
+import 'package:bewerbung_studio/shared/widgets/app_text_field.dart';
+
 // ==================================================
 // SECTION: Test Environment
 // ==================================================
@@ -32,6 +34,46 @@ Widget createTestApp() {
 
     child: const BewerbungStudioApp(),
   );
+}
+
+// ==================================================
+// SECTION: Personal Data Test Helpers
+// ==================================================
+
+Future<void> openPersonalData(WidgetTester tester) async {
+  tester.view.devicePixelRatio = 1.0;
+  tester.view.physicalSize = const Size(1600, 1000);
+
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+
+  await tester.pumpWidget(createTestApp());
+  await tester.pumpAndSettle();
+
+  await tester.tap(find.widgetWithText(ListTile, 'Meine Daten'));
+
+  await tester.pumpAndSettle();
+}
+
+Finder findPersonalField(String label) {
+  return find.descendant(
+    of: find.byWidgetPredicate(
+      (widget) => widget is AppTextField && widget.label == label,
+    ),
+    matching: find.byType(TextFormField),
+  );
+}
+
+Future<void> enterPersonalField(
+  WidgetTester tester,
+  String label,
+  String value,
+) async {
+  final field = findPersonalField(label);
+
+  await tester.ensureVisible(field);
+  await tester.enterText(field, value);
+  await tester.pumpAndSettle();
 }
 
 // ==================================================
@@ -157,5 +199,148 @@ void main() {
 
     expect(find.text('Kenntnisse'), findsNWidgets(2));
     expect(find.text('Skills'), findsNothing);
+  });
+
+  // ==================================================
+  // SECTION: Personal Data Save Test
+  // ==================================================
+
+  testWidgets('Saves personal data through the form', (tester) async {
+    await openPersonalData(tester);
+
+    await enterPersonalField(tester, 'Vorname', 'Max');
+
+    await enterPersonalField(tester, 'Nachname', 'Müller');
+
+    await enterPersonalField(tester, 'E-Mail', 'max@example.com');
+
+    await tester.tap(find.text('Speichern'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Persönliche Daten erfolgreich gespeichert.'),
+      findsOneWidget,
+    );
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(MyDataPage)),
+    );
+
+    final savedData = container.read(personalDataProvider).asData?.value;
+
+    expect(savedData?.firstName, 'Max');
+    expect(savedData?.lastName, 'Müller');
+    expect(savedData?.email, 'max@example.com');
+  });
+
+  // ==================================================
+  // SECTION: Invalid Personal Data Test
+  // ==================================================
+
+  testWidgets('Prevents saving invalid personal data', (tester) async {
+    await openPersonalData(tester);
+
+    await enterPersonalField(tester, 'E-Mail', 'invalid-email');
+
+    await tester.tap(find.text('Speichern'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Bitte eine gültige E-Mail-Adresse eingeben.'),
+      findsOneWidget,
+    );
+
+    expect(
+      find.text('Persönliche Daten erfolgreich gespeichert.'),
+      findsNothing,
+    );
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(MyDataPage)),
+    );
+
+    final savedData = container.read(personalDataProvider).asData?.value;
+
+    expect(savedData?.email, isEmpty);
+  });
+
+  // ==================================================
+  // SECTION: Validation Localization Regression Test
+  // ==================================================
+
+  testWidgets('Updates validation errors when language changes', (
+    tester,
+  ) async {
+    await openPersonalData(tester);
+
+    await enterPersonalField(tester, 'E-Mail', 'invalid-email');
+
+    expect(
+      find.text('Bitte eine gültige E-Mail-Adresse eingeben.'),
+      findsOneWidget,
+    );
+
+    // SECTION: Switch to English
+
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Please enter a valid email address.'), findsOneWidget);
+
+    expect(
+      find.text('Bitte eine gültige E-Mail-Adresse eingeben.'),
+      findsNothing,
+    );
+
+    // SECTION: Switch back to German
+
+    await tester.tap(find.text('DE'));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('Bitte eine gültige E-Mail-Adresse eingeben.'),
+      findsOneWidget,
+    );
+
+    expect(find.text('Please enter a valid email address.'), findsNothing);
+  });
+
+  // ==================================================
+  // SECTION: Unsaved Form State Test
+  // ==================================================
+
+  testWidgets('Preserves unsaved form data when language changes', (
+    tester,
+  ) async {
+    await openPersonalData(tester);
+
+    await enterPersonalField(tester, 'Vorname', 'Max');
+
+    await enterPersonalField(tester, 'Nachname', 'Mustermann');
+
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+
+    final firstNameField = tester.widget<TextFormField>(
+      findPersonalField('First Name'),
+    );
+
+    final lastNameField = tester.widget<TextFormField>(
+      findPersonalField('Last Name'),
+    );
+
+    expect(firstNameField.controller?.text, 'Max');
+    expect(lastNameField.controller?.text, 'Mustermann');
+
+    // Verify that the data has not been saved.
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(MyDataPage)),
+    );
+
+    final savedData = container.read(personalDataProvider).asData?.value;
+
+    expect(savedData?.firstName, isEmpty);
+    expect(savedData?.lastName, isEmpty);
   });
 }
