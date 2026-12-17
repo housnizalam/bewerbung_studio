@@ -262,4 +262,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dialogDelete => 'Löschen';
+
+  @override
+  String get skillsSaved => 'Kenntnisse erfolgreich gespeichert.';
+
+  @override
+  String get skillsSaveError =>
+      'Die Kenntnisse konnten nicht gespeichert werden.';
+
+  @override
+  String get discardChanges => 'Verwerfen';
+
+  @override
+  String get discardChangesTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get discardChangesMessage =>
+      'Alle nicht gespeicherten Änderungen gehen verloren.';
 }

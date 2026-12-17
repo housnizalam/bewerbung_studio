@@ -185,4 +185,61 @@ void main() {
 
     expect(saveCalled, isTrue);
   });
+
+  // ==================================================
+  // SECTION: Discard Changes Tests
+  // ==================================================
+
+  testWidgets('Displays discard button when callback is provided', (
+    tester,
+  ) async {
+    bool discardCalled = false;
+
+    await tester.pumpWidget(
+      createTestWidget(
+        AppSaveToolbar(
+          hasUnsavedChanges: true,
+          isSaving: false,
+
+          unsavedChangesLabel: 'Nicht gespeicherte Änderungen',
+
+          onSave: () {},
+
+          onDiscard: () {
+            discardCalled = true;
+          },
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    expect(find.text('Verwerfen'), findsOneWidget);
+
+    await tester.tap(find.text('Verwerfen'));
+
+    expect(discardCalled, isTrue);
+  });
+
+  testWidgets('Disables discard button when no changes exist', (tester) async {
+    await tester.pumpWidget(
+      createTestWidget(
+        AppSaveToolbar(
+          hasUnsavedChanges: false,
+          isSaving: false,
+
+          unsavedChangesLabel: 'Nicht gespeicherte Änderungen',
+
+          onSave: () {},
+          onDiscard: () {},
+        ),
+      ),
+    );
+
+    await tester.pumpAndSettle();
+
+    final button = tester.widget<OutlinedButton>(find.byType(OutlinedButton));
+
+    expect(button.onPressed, isNull);
+  });
 }

@@ -117,17 +117,21 @@ class AppListItem extends StatelessWidget {
   // ==================================================
 
   Widget _buildDragHandle() {
-    return ReorderableDragStartListener(
-      index: reorderIndex!,
-      enabled: enabled,
+    return MouseRegion(
+      cursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
 
-      child: const MouseRegion(
-        cursor: SystemMouseCursors.grab,
+      child: ReorderableDragStartListener(
+        index: reorderIndex!,
+        enabled: enabled,
 
-        child: Icon(
-          Icons.drag_indicator,
-          size: AppDimensions.iconSize,
-          color: AppColors.fieldBorder,
+        child: const Padding(
+          padding: EdgeInsets.all(AppDimensions.spacingSm),
+
+          child: Icon(
+            Icons.drag_indicator,
+            size: AppDimensions.iconSize,
+            color: AppColors.fieldBorder,
+          ),
         ),
       ),
     );

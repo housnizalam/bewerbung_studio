@@ -595,6 +595,36 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Löschen'**
   String get dialogDelete;
+
+  /// No description provided for @skillsSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Kenntnisse erfolgreich gespeichert.'**
+  String get skillsSaved;
+
+  /// No description provided for @skillsSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Kenntnisse konnten nicht gespeichert werden.'**
+  String get skillsSaveError;
+
+  /// No description provided for @discardChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwerfen'**
+  String get discardChanges;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Änderungen verwerfen?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardChangesMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Alle nicht gespeicherten Änderungen gehen verloren.'**
+  String get discardChangesMessage;
 }
 
 class _AppLocalizationsDelegate

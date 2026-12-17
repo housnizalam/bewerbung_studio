@@ -15,6 +15,7 @@ class AppSaveToolbar extends StatelessWidget {
   final String unsavedChangesLabel;
 
   final VoidCallback? onSave;
+  final VoidCallback? onDiscard;
 
   const AppSaveToolbar({
     super.key,
@@ -22,6 +23,7 @@ class AppSaveToolbar extends StatelessWidget {
     required this.isSaving,
     required this.unsavedChangesLabel,
     required this.onSave,
+    this.onDiscard,
   });
 
   // ==================================================
@@ -65,6 +67,21 @@ class AppSaveToolbar extends StatelessWidget {
             ),
 
             const SizedBox(width: AppDimensions.spacingMd),
+
+            // ==================================================
+            // SECTION: Discard Changes Button
+            // ==================================================
+            if (onDiscard != null) ...[
+              OutlinedButton.icon(
+                onPressed: isSaving || !hasUnsavedChanges ? null : onDiscard,
+
+                icon: const Icon(Icons.undo),
+
+                label: Text(l10n.discardChanges),
+              ),
+
+              const SizedBox(width: AppDimensions.spacingSm),
+            ],
 
             // SECTION: Save Button
             ElevatedButton.icon(

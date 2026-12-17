@@ -57,6 +57,19 @@ class SkillsList extends StatelessWidget {
     return ReorderableListView.builder(
       buildDefaultDragHandles: false,
 
+      // SECTION: Dragging Mouse Cursor
+      proxyDecorator: (child, index, animation) {
+        return MouseRegion(
+          cursor: SystemMouseCursors.grabbing,
+
+          child: Material(
+            color: Colors.transparent,
+            elevation: 6,
+            child: child,
+          ),
+        );
+      },
+
       // SECTION: Scrollable Statistics Header
       header: Padding(
         padding: const EdgeInsets.only(bottom: AppDimensions.spacingLg),

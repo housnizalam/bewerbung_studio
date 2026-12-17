@@ -89,5 +89,10 @@
 },
 "dialogCancel": "Abbrechen",
 "dialogApply": "Übernehmen",
-"dialogDelete": "Löschen"
+"dialogDelete": "Löschen",
+"skillsSaved": "Kenntnisse erfolgreich gespeichert.",
+"skillsSaveError": "Die Kenntnisse konnten nicht gespeichert werden.",
+"discardChanges": "Verwerfen",
+"discardChangesTitle": "Änderungen verwerfen?",
+"discardChangesMessage": "Alle nicht gespeicherten Änderungen gehen verloren."
 }

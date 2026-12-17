@@ -82,5 +82,10 @@
 "skillsDeleteMessage": "Do you really want to delete \"{name}\"?",
 "dialogCancel": "Cancel",
 "dialogApply": "Apply",
-"dialogDelete": "Delete"
+"dialogDelete": "Delete",
+"skillsSaved": "Skills saved successfully.",
+"skillsSaveError": "The skills could not be saved.",
+"discardChanges": "Discard",
+"discardChangesTitle": "Discard changes?",
+"discardChangesMessage": "All unsaved changes will be lost."
 }

@@ -121,7 +121,9 @@ class SkillsPage extends ConsumerWidget {
 
           unsavedChangesLabel: l10n.skillsUnsavedChanges,
 
-          onSave: null,
+          onSave: () => _saveSkills(context, ref),
+
+          onDiscard: () => _discardChanges(context, ref),
         ),
       ],
     );
@@ -195,6 +197,60 @@ class SkillsPage extends ConsumerWidget {
     }
 
     ref.read(skillsProvider.notifier).deleteSkill(skill.id);
+  }
+
+  // ==================================================
+  // SECTION: Save Skills
+  // ==================================================
+
+  Future<void> _saveSkills(BuildContext context, WidgetRef ref) async {
+    try {
+      await ref.read(skillsProvider.notifier).save();
+
+      if (!context.mounted) return;
+
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.skillsSaved)));
+    } catch (error) {
+      debugPrint('Skills save failed: $error');
+
+      if (!context.mounted) return;
+
+      final l10n = AppLocalizations.of(context)!;
+
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l10n.skillsSaveError)));
+    }
+  }
+
+  // ==================================================
+  // SECTION: Discard Unsaved Changes
+  // ==================================================
+
+  Future<void> _discardChanges(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+
+      builder: (context) {
+        return AppDeleteDialog(
+          title: l10n.discardChangesTitle,
+          message: l10n.discardChangesMessage,
+
+          confirmLabel: l10n.discardChanges,
+          confirmationIcon: Icons.undo,
+        );
+      },
+    );
+
+    if (!context.mounted || confirmed != true) {
+      return;
+    }
+
+    ref.read(skillsProvider.notifier).discardChanges();
   }
 
   // ==================================================

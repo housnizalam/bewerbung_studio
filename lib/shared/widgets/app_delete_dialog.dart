@@ -10,11 +10,15 @@ import '../../l10n/app_localizations.dart';
 class AppDeleteDialog extends StatelessWidget {
   final String title;
   final String message;
+  final String? confirmLabel;
+  final IconData confirmationIcon;
 
   const AppDeleteDialog({
     super.key,
     required this.title,
     required this.message,
+    this.confirmLabel,
+    this.confirmationIcon = Icons.delete_outline,
   });
 
   // ==================================================
@@ -26,7 +30,7 @@ class AppDeleteDialog extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return AlertDialog(
-      icon: const Icon(Icons.delete_outline, color: AppColors.error),
+      icon: Icon(confirmationIcon, color: AppColors.error),
 
       title: Text(title),
 
@@ -52,7 +56,7 @@ class AppDeleteDialog extends StatelessWidget {
             Navigator.of(context).pop(true);
           },
 
-          child: Text(l10n.dialogDelete),
+          child: Text(confirmLabel ?? l10n.dialogDelete),
         ),
       ],
     );

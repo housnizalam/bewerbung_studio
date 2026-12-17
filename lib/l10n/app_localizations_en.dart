@@ -259,4 +259,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dialogDelete => 'Delete';
+
+  @override
+  String get skillsSaved => 'Skills saved successfully.';
+
+  @override
+  String get skillsSaveError => 'The skills could not be saved.';
+
+  @override
+  String get discardChanges => 'Discard';
+
+  @override
+  String get discardChangesTitle => 'Discard changes?';
+
+  @override
+  String get discardChangesMessage => 'All unsaved changes will be lost.';
 }
