@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 
-import 'package:flutter/services.dart' show rootBundle;
+import '../../features/personal_data/models/personal_data.dart';
+import '../components/personal_information_block.dart';
+
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -17,19 +19,15 @@ class PdfService {
   // SECTION: Technical Prototype
   // ==================================================
 
-  Future<Uint8List> generatePrototype() async {
+  Future<Uint8List> generatePrototype({
+    required PersonalData personalData,
+    Uint8List? photoBytes,
+  }) async {
     final theme = await DocumentTheme.create();
 
-    final photoData = await rootBundle.load(
-      'assets/images/prototype_photo.jpg',
-    );
+    // SECTION: Optional Profile Photo
 
-    final photo = pw.MemoryImage(
-      photoData.buffer.asUint8List(
-        photoData.offsetInBytes,
-        photoData.lengthInBytes,
-      ),
-    );
+    final photo = photoBytes == null ? null : pw.MemoryImage(photoBytes);
 
     final document = pw.Document();
 
@@ -55,7 +53,7 @@ class PdfService {
 
           pw.SizedBox(height: 24),
 
-          _buildPersonalInformation(photo),
+          PersonalInformationBlock.build(data: personalData, photo: photo),
 
           pw.SizedBox(height: 24),
 
@@ -111,46 +109,6 @@ class PdfService {
         pw.SizedBox(height: 12),
 
         pw.Divider(color: PdfColors.blue800),
-      ],
-    );
-  }
-
-  // ==================================================
-  // SECTION: Personal Information
-  // ==================================================
-
-  pw.Widget _buildPersonalInformation(pw.ImageProvider photo) {
-    return pw.Row(
-      crossAxisAlignment: pw.CrossAxisAlignment.start,
-      children: [
-        pw.Expanded(
-          child: pw.Column(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              pw.Text(
-                'Max Mustermann',
-                style: pw.TextStyle(
-                  fontSize: 24,
-                  fontWeight: pw.FontWeight.bold,
-                ),
-              ),
-
-              pw.SizedBox(height: 8),
-
-              pw.Text(
-                'Softwareentwickler',
-                style: const pw.TextStyle(
-                  fontSize: 16,
-                  color: PdfColors.grey700,
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        pw.SizedBox(width: 20),
-
-        pw.Image(photo, width: 110, height: 140, fit: pw.BoxFit.contain),
       ],
     );
   }

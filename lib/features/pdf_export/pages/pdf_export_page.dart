@@ -12,18 +12,22 @@ import '../../../document_engine/services/pdf_merge_service.dart';
 import '../../../document_engine/services/pdf_export_service.dart';
 import '../../../l10n/app_localizations.dart';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../personal_data/providers/personal_data_provider.dart';
+
 // ==================================================
 // SECTION: PDF Export Page
 // ==================================================
 
-class PdfExportPage extends StatefulWidget {
+class PdfExportPage extends ConsumerStatefulWidget {
   const PdfExportPage({super.key});
 
   @override
-  State<PdfExportPage> createState() => _PdfExportPageState();
+  ConsumerState<PdfExportPage> createState() => _PdfExportPageState();
 }
 
-class _PdfExportPageState extends State<PdfExportPage> {
+class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   final _exportService = PdfExportService();
 
   late final Future<Uint8List> _documentFuture;
@@ -49,7 +53,42 @@ class _PdfExportPageState extends State<PdfExportPage> {
     final pdfService = PdfService();
     final mergeService = PdfMergeService();
 
-    final mainDocument = await pdfService.generatePrototype();
+    // ==================================================
+    // SECTION: Load Saved Personal Data
+    // ==================================================
+
+    final personalData = await ref.read(personalDataProvider.future);
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    // ==================================================
+    // SECTION: Load Saved Profile Photo
+    // ==================================================
+
+    Uint8List? photoBytes;
+
+    if (personalData.photoPath.isNotEmpty) {
+      final photoService = ref.read(profilePhotoServiceProvider);
+
+      final photoFile = photoService.resolvePhoto(personalData.photoPath);
+
+      photoBytes = await photoFile.readAsBytes();
+    }
+
+    // ==================================================
+    // SECTION: Generate Main Document
+    // ==================================================
+
+    final mainDocument = await pdfService.generatePrototype(
+      personalData: personalData,
+      photoBytes: photoBytes,
+    );
+
+    // ==================================================
+    // SECTION: Load Prototype Attachments
+    // ==================================================
 
     final attachments = <Uint8List>[];
 
@@ -65,6 +104,10 @@ class _PdfExportPageState extends State<PdfExportPage> {
         data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
       );
     }
+
+    // ==================================================
+    // SECTION: Merge Final Document
+    // ==================================================
 
     return mergeService.merge(
       mainDocument: mainDocument,
