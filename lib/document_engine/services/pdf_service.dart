@@ -12,6 +12,8 @@ import '../theme/document_theme.dart';
 import '../components/profile_summary_block.dart';
 import '../../features/skills/models/skill.dart';
 import '../components/skills_block.dart';
+import '../../features/languages/models/language.dart';
+import '../components/languages_block.dart';
 
 // ==================================================
 // SECTION: PDF Generation Service
@@ -25,6 +27,7 @@ class PdfService {
   Future<Uint8List> generatePrototype({
     required PersonalData personalData,
     required List<Skill> skills,
+    List<Language> languages = const [],
     Uint8List? photoBytes,
   }) async {
     final theme = await DocumentTheme.create();
@@ -70,6 +73,11 @@ class PdfService {
           // SECTION: Technical Skills
           // ==================================================
           ...SkillsBlock.build(skills: skills),
+
+          // ==================================================
+          // SECTION: Language Skills
+          // ==================================================
+          ...LanguagesBlock.build(languages: languages),
 
           _buildSectionTitle('Berufserfahrung'),
 

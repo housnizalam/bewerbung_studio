@@ -87,5 +87,32 @@
 "skillsSaveError": "The skills could not be saved.",
 "discardChanges": "Discard",
 "discardChangesTitle": "Discard changes?",
-"discardChangesMessage": "All unsaved changes will be lost."
+"discardChangesMessage": "All unsaved changes will be lost.",
+"languagesAddTitle": "Add Language",
+"languagesEditTitle": "Edit Language",
+"languageNameRequired": "Please enter a language.",
+"languageLevel": "Proficiency level",
+"languageLevelRequired": "Please select a proficiency level.",
+"languageLevelNative": "Native speaker",
+"languagesTotal": "Total",
+"languagesActive": "Active",
+"languagesInactive": "Inactive",
+"languagesActivate": "Activate",
+"languagesDeactivate": "Deactivate",
+"languagesDelete": "Delete",
+"languagesEmpty": "No languages added yet.",
+"languagesPageTitle": "Language Skills",
+"languagesLoadError": "The languages could not be loaded.",
+"languagesUnsavedChanges": "Unsaved changes",
+"languagesSaved": "Languages saved successfully.",
+"languagesSaveError": "The languages could not be saved.",
+"languagesDeleteTitle": "Delete Language?",
+"languagesDeleteMessage": "Do you really want to delete \"{name}\"?",
+"@languagesDeleteMessage": {
+  "placeholders": {
+    "name": {
+      "type": "String"
+    }
+  }
+}
 }

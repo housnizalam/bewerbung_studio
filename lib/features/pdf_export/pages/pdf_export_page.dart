@@ -16,6 +16,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../personal_data/providers/personal_data_provider.dart';
 import '../../skills/providers/skills_provider.dart';
+import '../../languages/providers/languages_provider.dart';
 
 // ==================================================
 // SECTION: PDF Export Page
@@ -91,12 +92,25 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     final activeSkills = skillsState.activeSavedSkills;
 
     // ==================================================
+    // SECTION: Load Saved Languages
+    // ==================================================
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    final languagesState = await ref.read(languagesProvider.future);
+
+    final activeLanguages = languagesState.activeSavedLanguages;
+
+    // ==================================================
     // SECTION: Generate Main Document
     // ==================================================
 
     final mainDocument = await pdfService.generatePrototype(
       personalData: personalData,
       skills: activeSkills,
+      languages: activeLanguages,
       photoBytes: photoBytes,
     );
 

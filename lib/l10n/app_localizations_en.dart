@@ -274,4 +274,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get discardChangesMessage => 'All unsaved changes will be lost.';
+
+  @override
+  String get languagesAddTitle => 'Add Language';
+
+  @override
+  String get languagesEditTitle => 'Edit Language';
+
+  @override
+  String get languageNameRequired => 'Please enter a language.';
+
+  @override
+  String get languageLevel => 'Proficiency level';
+
+  @override
+  String get languageLevelRequired => 'Please select a proficiency level.';
+
+  @override
+  String get languageLevelNative => 'Native speaker';
+
+  @override
+  String get languagesTotal => 'Total';
+
+  @override
+  String get languagesActive => 'Active';
+
+  @override
+  String get languagesInactive => 'Inactive';
+
+  @override
+  String get languagesActivate => 'Activate';
+
+  @override
+  String get languagesDeactivate => 'Deactivate';
+
+  @override
+  String get languagesDelete => 'Delete';
+
+  @override
+  String get languagesEmpty => 'No languages added yet.';
+
+  @override
+  String get languagesPageTitle => 'Language Skills';
+
+  @override
+  String get languagesLoadError => 'The languages could not be loaded.';
+
+  @override
+  String get languagesUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get languagesSaved => 'Languages saved successfully.';
+
+  @override
+  String get languagesSaveError => 'The languages could not be saved.';
+
+  @override
+  String get languagesDeleteTitle => 'Delete Language?';
+
+  @override
+  String languagesDeleteMessage(String name) {
+    return 'Do you really want to delete \"$name\"?';
+  }
 }

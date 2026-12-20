@@ -625,6 +625,126 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Alle nicht gespeicherten Änderungen gehen verloren.'**
   String get discardChangesMessage;
+
+  /// No description provided for @languagesAddTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprache hinzufügen'**
+  String get languagesAddTitle;
+
+  /// No description provided for @languagesEditTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprache bearbeiten'**
+  String get languagesEditTitle;
+
+  /// No description provided for @languageNameRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte eine Sprache eingeben.'**
+  String get languageNameRequired;
+
+  /// No description provided for @languageLevel.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprachniveau'**
+  String get languageLevel;
+
+  /// No description provided for @languageLevelRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte ein Sprachniveau auswählen.'**
+  String get languageLevelRequired;
+
+  /// No description provided for @languageLevelNative.
+  ///
+  /// In de, this message translates to:
+  /// **'Muttersprache'**
+  String get languageLevelNative;
+
+  /// No description provided for @languagesTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get languagesTotal;
+
+  /// No description provided for @languagesActive.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktiv'**
+  String get languagesActive;
+
+  /// No description provided for @languagesInactive.
+  ///
+  /// In de, this message translates to:
+  /// **'Inaktiv'**
+  String get languagesInactive;
+
+  /// No description provided for @languagesActivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktivieren'**
+  String get languagesActivate;
+
+  /// No description provided for @languagesDeactivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Deaktivieren'**
+  String get languagesDeactivate;
+
+  /// No description provided for @languagesDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get languagesDelete;
+
+  /// No description provided for @languagesEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Sprachen vorhanden.'**
+  String get languagesEmpty;
+
+  /// No description provided for @languagesPageTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprachkenntnisse'**
+  String get languagesPageTitle;
+
+  /// No description provided for @languagesLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sprachen konnten nicht geladen werden.'**
+  String get languagesLoadError;
+
+  /// No description provided for @languagesUnsavedChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get languagesUnsavedChanges;
+
+  /// No description provided for @languagesSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprachen erfolgreich gespeichert.'**
+  String get languagesSaved;
+
+  /// No description provided for @languagesSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sprachen konnten nicht gespeichert werden.'**
+  String get languagesSaveError;
+
+  /// No description provided for @languagesDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprache löschen?'**
+  String get languagesDeleteTitle;
+
+  /// No description provided for @languagesDeleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Möchten Sie „{name}“ wirklich löschen?'**
+  String languagesDeleteMessage(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -11,6 +11,11 @@ import 'package:bewerbung_studio/features/personal_data/providers/personal_data_
 import 'package:bewerbung_studio/shared/widgets/app_text_field.dart';
 import 'package:bewerbung_studio/features/skills/models/skills_state.dart';
 import 'package:bewerbung_studio/features/skills/providers/skills_provider.dart';
+import 'package:bewerbung_studio/features/languages/models/language.dart';
+import 'package:bewerbung_studio/features/languages/models/language_level.dart';
+import 'package:bewerbung_studio/features/languages/models/languages_state.dart';
+import 'package:bewerbung_studio/features/languages/providers/languages_provider.dart';
+import 'package:bewerbung_studio/features/languages/pages/languages_page.dart';
 
 // ==================================================
 // SECTION: Test Environment
@@ -39,11 +44,31 @@ class TestSkillsNotifier extends SkillsNotifier {
   }
 }
 
+// ==================================================
+// SECTION: Test Languages Notifier
+// ==================================================
+
+class TestLanguagesNotifier extends LanguagesNotifier {
+  @override
+  Future<LanguagesState> build() async {
+    return LanguagesState.initial([
+      const Language(
+        id: 'language-001',
+        name: 'Arabisch',
+        level: LanguageLevel.native,
+      ),
+    ]);
+  }
+}
+
 Widget createTestApp() {
   return ProviderScope(
     overrides: [
       personalDataProvider.overrideWith(TestPersonalDataNotifier.new),
+
       skillsProvider.overrideWith(TestSkillsNotifier.new),
+
+      languagesProvider.overrideWith(TestLanguagesNotifier.new),
     ],
 
     child: const BewerbungStudioApp(),
@@ -356,5 +381,120 @@ void main() {
 
     expect(savedData?.firstName, isEmpty);
     expect(savedData?.lastName, isEmpty);
+  });
+
+  // ==================================================
+  // SECTION: Languages Navigation Test
+  // ==================================================
+
+  testWidgets('Opens the languages section', (tester) async {
+    await openPersonalData(tester);
+
+    await tester.tap(find.text('Sprachen'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LanguagesPage), findsOneWidget);
+
+    expect(find.text('Sprachkenntnisse'), findsOneWidget);
+
+    expect(find.text('Arabisch'), findsOneWidget);
+
+    expect(find.text('Muttersprache'), findsOneWidget);
+
+    // Return to personal data.
+
+    await tester.tap(find.text('Persönlich'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LanguagesPage), findsNothing);
+
+    expect(find.text('Persönliche Daten'), findsOneWidget);
+  });
+
+  // ==================================================
+  // SECTION: Languages Localization Test
+  // ==================================================
+
+  testWidgets('Language switch preserves the languages section', (
+    tester,
+  ) async {
+    await openPersonalData(tester);
+
+    await tester.tap(find.text('Sprachen'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Muttersprache'), findsOneWidget);
+
+    // Switch to English.
+
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LanguagesPage), findsOneWidget);
+
+    expect(find.text('Language Skills'), findsOneWidget);
+
+    expect(find.text('Native speaker'), findsOneWidget);
+
+    expect(find.text('Muttersprache'), findsNothing);
+
+    expect(find.text('Arabisch'), findsOneWidget);
+
+    // Switch back to German.
+
+    await tester.tap(find.text('DE'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(LanguagesPage), findsOneWidget);
+
+    expect(find.text('Sprachkenntnisse'), findsOneWidget);
+
+    expect(find.text('Muttersprache'), findsOneWidget);
+
+    expect(find.text('Native speaker'), findsNothing);
+  });
+
+  // ==================================================
+  // SECTION: Languages Draft Persistence Test
+  // ==================================================
+
+  testWidgets('Preserves unsaved languages when changing sections', (
+    tester,
+  ) async {
+    await openPersonalData(tester);
+
+    await tester.tap(find.text('Sprachen'));
+    await tester.pumpAndSettle();
+
+    // Deactivate a language without saving.
+
+    await tester.tap(find.byTooltip('Deaktivieren'));
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Aktivieren'), findsOneWidget);
+
+    // Navigate to another section.
+
+    await tester.tap(find.text('Persönlich'));
+    await tester.pumpAndSettle();
+
+    // Return to languages.
+
+    await tester.tap(find.text('Sprachen'));
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Aktivieren'), findsOneWidget);
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(LanguagesPage)),
+    );
+
+    final state = container.read(languagesProvider).asData!.value;
+
+    expect(state.hasUnsavedChanges, isTrue);
+
+    expect(state.savedLanguages.first.isActive, isTrue);
+
+    expect(state.draftLanguages.first.isActive, isFalse);
   });
 }

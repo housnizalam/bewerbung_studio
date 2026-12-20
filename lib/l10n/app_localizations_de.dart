@@ -279,4 +279,67 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get discardChangesMessage =>
       'Alle nicht gespeicherten Änderungen gehen verloren.';
+
+  @override
+  String get languagesAddTitle => 'Sprache hinzufügen';
+
+  @override
+  String get languagesEditTitle => 'Sprache bearbeiten';
+
+  @override
+  String get languageNameRequired => 'Bitte eine Sprache eingeben.';
+
+  @override
+  String get languageLevel => 'Sprachniveau';
+
+  @override
+  String get languageLevelRequired => 'Bitte ein Sprachniveau auswählen.';
+
+  @override
+  String get languageLevelNative => 'Muttersprache';
+
+  @override
+  String get languagesTotal => 'Gesamt';
+
+  @override
+  String get languagesActive => 'Aktiv';
+
+  @override
+  String get languagesInactive => 'Inaktiv';
+
+  @override
+  String get languagesActivate => 'Aktivieren';
+
+  @override
+  String get languagesDeactivate => 'Deaktivieren';
+
+  @override
+  String get languagesDelete => 'Löschen';
+
+  @override
+  String get languagesEmpty => 'Noch keine Sprachen vorhanden.';
+
+  @override
+  String get languagesPageTitle => 'Sprachkenntnisse';
+
+  @override
+  String get languagesLoadError => 'Die Sprachen konnten nicht geladen werden.';
+
+  @override
+  String get languagesUnsavedChanges => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get languagesSaved => 'Sprachen erfolgreich gespeichert.';
+
+  @override
+  String get languagesSaveError =>
+      'Die Sprachen konnten nicht gespeichert werden.';
+
+  @override
+  String get languagesDeleteTitle => 'Sprache löschen?';
+
+  @override
+  String languagesDeleteMessage(String name) {
+    return 'Möchten Sie „$name“ wirklich löschen?';
+  }
 }

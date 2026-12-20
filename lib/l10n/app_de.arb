@@ -94,5 +94,32 @@
 "skillsSaveError": "Die Kenntnisse konnten nicht gespeichert werden.",
 "discardChanges": "Verwerfen",
 "discardChangesTitle": "Änderungen verwerfen?",
-"discardChangesMessage": "Alle nicht gespeicherten Änderungen gehen verloren."
+"discardChangesMessage": "Alle nicht gespeicherten Änderungen gehen verloren.",
+"languagesAddTitle": "Sprache hinzufügen",
+"languagesEditTitle": "Sprache bearbeiten",
+"languageNameRequired": "Bitte eine Sprache eingeben.",
+"languageLevel": "Sprachniveau",
+"languageLevelRequired": "Bitte ein Sprachniveau auswählen.",
+"languageLevelNative": "Muttersprache",
+"languagesTotal": "Gesamt",
+"languagesActive": "Aktiv",
+"languagesInactive": "Inaktiv",
+"languagesActivate": "Aktivieren",
+"languagesDeactivate": "Deaktivieren",
+"languagesDelete": "Löschen",
+"languagesEmpty": "Noch keine Sprachen vorhanden.",
+"languagesPageTitle": "Sprachkenntnisse",
+"languagesLoadError": "Die Sprachen konnten nicht geladen werden.",
+"languagesUnsavedChanges": "Nicht gespeicherte Änderungen",
+"languagesSaved": "Sprachen erfolgreich gespeichert.",
+"languagesSaveError": "Die Sprachen konnten nicht gespeichert werden.",
+"languagesDeleteTitle": "Sprache löschen?",
+"languagesDeleteMessage": "Möchten Sie „{name}“ wirklich löschen?",
+"@languagesDeleteMessage": {
+  "placeholders": {
+    "name": {
+      "type": "String"
+    }
+  }
+}
 }
