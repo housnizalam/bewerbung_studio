@@ -17,6 +17,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../personal_data/providers/personal_data_provider.dart';
 import '../../skills/providers/skills_provider.dart';
 import '../../languages/providers/languages_provider.dart';
+import '../../work_experience/providers/work_experience_provider.dart';
 
 // ==================================================
 // SECTION: PDF Export Page
@@ -102,6 +103,21 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     final languagesState = await ref.read(languagesProvider.future);
 
     final activeLanguages = languagesState.activeSavedLanguages;
+    // ==================================================
+    // SECTION: Load Saved Work Experience
+    // ==================================================
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    final workExperienceState = await ref.read(workExperienceProvider.future);
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    final activeExperiences = workExperienceState.activeSavedExperiences;
 
     // ==================================================
     // SECTION: Generate Main Document
@@ -109,8 +125,13 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
 
     final mainDocument = await pdfService.generatePrototype(
       personalData: personalData,
+
       skills: activeSkills,
+
       languages: activeLanguages,
+
+      experiences: activeExperiences,
+
       photoBytes: photoBytes,
     );
 

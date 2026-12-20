@@ -7,7 +7,8 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../components/document_footer.dart';
-import '../components/experience_entry.dart';
+import '../../features/work_experience/models/work_experience.dart';
+import '../components/work_experience_block.dart';
 import '../theme/document_theme.dart';
 import '../components/profile_summary_block.dart';
 import '../../features/skills/models/skill.dart';
@@ -28,6 +29,7 @@ class PdfService {
     required PersonalData personalData,
     required List<Skill> skills,
     List<Language> languages = const [],
+    List<WorkExperience> experiences = const [],
     Uint8List? photoBytes,
   }) async {
     final theme = await DocumentTheme.create();
@@ -79,27 +81,10 @@ class PdfService {
           // ==================================================
           ...LanguagesBlock.build(languages: languages),
 
-          _buildSectionTitle('Berufserfahrung'),
-
-          pw.SizedBox(height: 12),
-
           // ==================================================
-          // SECTION: Pagination Test Data
+          // SECTION: Work Experience
           // ==================================================
-          ...List.generate(
-            20,
-            (index) => ExperienceEntry.build(
-              title: 'Softwareentwickler ${index + 1}',
-              company: 'Muster GmbH ${index + 1}',
-              period: '2023 – 2025',
-              description:
-                  'Entwicklung und Wartung moderner '
-                  'Webanwendungen. Zusammenarbeit im '
-                  'Team, Analyse technischer Anforderungen '
-                  'und Umsetzung individueller Lösungen. '
-                  'Optimierung bestehender Anwendungen.',
-            ),
-          ),
+          ...WorkExperienceBlock.build(experiences: experiences),
         ],
       ),
     );
@@ -128,17 +113,6 @@ class PdfService {
 
         pw.Divider(color: PdfColors.blue800),
       ],
-    );
-  }
-
-  // ==================================================
-  // SECTION: Shared Section Title
-  // ==================================================
-
-  pw.Widget _buildSectionTitle(String title) {
-    return pw.Text(
-      title,
-      style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
     );
   }
 }

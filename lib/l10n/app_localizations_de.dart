@@ -342,4 +342,105 @@ class AppLocalizationsDe extends AppLocalizations {
   String languagesDeleteMessage(String name) {
     return 'Möchten Sie „$name“ wirklich löschen?';
   }
+
+  @override
+  String get yearMonthPickerMonth => 'Monat';
+
+  @override
+  String get yearMonthPickerYear => 'Jahr';
+
+  @override
+  String get yearMonthPickerMonthRequired => 'Bitte einen Monat auswählen.';
+
+  @override
+  String get yearMonthPickerYearRequired => 'Bitte ein Jahr auswählen.';
+
+  @override
+  String get yearMonthPickerInvalidYear =>
+      'Bitte ein gültiges vierstelliges Jahr eingeben.';
+
+  @override
+  String get workExperienceAddTitle => 'Berufserfahrung hinzufügen';
+
+  @override
+  String get workExperienceEditTitle => 'Berufserfahrung bearbeiten';
+
+  @override
+  String get workExperienceJobTitle => 'Berufsbezeichnung';
+
+  @override
+  String get workExperienceCompany => 'Unternehmen';
+
+  @override
+  String get workExperienceLocation => 'Standort';
+
+  @override
+  String get workExperienceStartDate => 'Beginn';
+
+  @override
+  String get workExperienceEndDate => 'Ende';
+
+  @override
+  String get workExperienceCurrent => 'Derzeit beschäftigt';
+
+  @override
+  String get workExperienceDescription => 'Tätigkeitsbeschreibung';
+
+  @override
+  String get workExperienceJobTitleRequired =>
+      'Bitte eine Berufsbezeichnung eingeben.';
+
+  @override
+  String get workExperienceCompanyRequired => 'Bitte ein Unternehmen eingeben.';
+
+  @override
+  String get workExperienceInvalidDateRange =>
+      'Das Enddatum darf nicht vor dem Startdatum liegen.';
+
+  @override
+  String get workExperienceTotal => 'Gesamt';
+
+  @override
+  String get workExperienceActive => 'Aktiv';
+
+  @override
+  String get workExperienceInactive => 'Inaktiv';
+
+  @override
+  String get workExperienceActivate => 'Aktivieren';
+
+  @override
+  String get workExperienceDeactivate => 'Deaktivieren';
+
+  @override
+  String get workExperienceDelete => 'Löschen';
+
+  @override
+  String get workExperienceEmpty => 'Noch keine Berufserfahrungen vorhanden.';
+
+  @override
+  String get workExperiencePresent => 'Heute';
+
+  @override
+  String get workExperienceLoadError =>
+      'Die Berufserfahrungen konnten nicht geladen werden.';
+
+  @override
+  String get workExperienceUnsavedChanges => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get workExperienceSaved =>
+      'Berufserfahrungen erfolgreich gespeichert.';
+
+  @override
+  String get workExperienceSaveError =>
+      'Die Berufserfahrungen konnten nicht gespeichert werden.';
+
+  @override
+  String get workExperienceDeleteTitle => 'Berufserfahrung löschen?';
+
+  @override
+  String workExperienceDeleteMessage(String name) {
+    return 'Möchten Sie „$name“ wirklich löschen?';
+  }
 }

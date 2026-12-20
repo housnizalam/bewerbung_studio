@@ -16,6 +16,12 @@ import 'package:bewerbung_studio/features/languages/models/language_level.dart';
 import 'package:bewerbung_studio/features/languages/models/languages_state.dart';
 import 'package:bewerbung_studio/features/languages/providers/languages_provider.dart';
 import 'package:bewerbung_studio/features/languages/pages/languages_page.dart';
+import 'package:bewerbung_studio/shared/models/year_month.dart';
+
+import 'package:bewerbung_studio/features/work_experience/models/work_experience.dart';
+import 'package:bewerbung_studio/features/work_experience/models/work_experience_state.dart';
+import 'package:bewerbung_studio/features/work_experience/providers/work_experience_provider.dart';
+import 'package:bewerbung_studio/features/work_experience/pages/work_experience_page.dart';
 
 // ==================================================
 // SECTION: Test Environment
@@ -61,6 +67,26 @@ class TestLanguagesNotifier extends LanguagesNotifier {
   }
 }
 
+// ==================================================
+// SECTION: Test Work Experience Notifier
+// ==================================================
+
+class TestWorkExperienceNotifier extends WorkExperienceNotifier {
+  @override
+  Future<WorkExperienceState> build() async {
+    return WorkExperienceState.initial([
+      WorkExperience(
+        id: 'experience-001',
+
+        jobTitle: 'Dozent',
+        company: 'Bildungszentrum',
+
+        startDate: YearMonth(year: 2025, month: 3),
+      ),
+    ]);
+  }
+}
+
 Widget createTestApp() {
   return ProviderScope(
     overrides: [
@@ -69,6 +95,8 @@ Widget createTestApp() {
       skillsProvider.overrideWith(TestSkillsNotifier.new),
 
       languagesProvider.overrideWith(TestLanguagesNotifier.new),
+
+      workExperienceProvider.overrideWith(TestWorkExperienceNotifier.new),
     ],
 
     child: const BewerbungStudioApp(),
@@ -496,5 +524,110 @@ void main() {
     expect(state.savedLanguages.first.isActive, isTrue);
 
     expect(state.draftLanguages.first.isActive, isFalse);
+  });
+
+  // ==================================================
+  // SECTION: Work Experience Navigation Test
+  // ==================================================
+
+  testWidgets('Opens the work experience section', (tester) async {
+    await openPersonalData(tester);
+
+    await tester.tap(find.text('Berufserfahrung'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(WorkExperiencePage), findsOneWidget);
+
+    expect(find.text('Dozent'), findsOneWidget);
+
+    expect(find.text('Bildungszentrum\n03/2025 – Heute'), findsOneWidget);
+
+    // Return to personal data.
+
+    await tester.tap(find.text('Persönlich'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(WorkExperiencePage), findsNothing);
+
+    expect(find.text('Persönliche Daten'), findsOneWidget);
+  });
+
+  // ==================================================
+  // SECTION: Work Experience Localization Test
+  // ==================================================
+
+  testWidgets('Language switch preserves the work experience section', (
+    tester,
+  ) async {
+    await openPersonalData(tester);
+
+    await tester.tap(find.text('Berufserfahrung'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Bildungszentrum\n03/2025 – Heute'), findsOneWidget);
+
+    // Switch to English.
+
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(WorkExperiencePage), findsOneWidget);
+
+    expect(find.text('Bildungszentrum\n03/2025 – Present'), findsOneWidget);
+
+    expect(find.text('Bildungszentrum\n03/2025 – Heute'), findsNothing);
+
+    // Switch back to German.
+
+    await tester.tap(find.text('DE'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(WorkExperiencePage), findsOneWidget);
+
+    expect(find.text('Bildungszentrum\n03/2025 – Heute'), findsOneWidget);
+  });
+
+  // ==================================================
+  // SECTION: Work Experience Draft Persistence Test
+  // ==================================================
+
+  testWidgets('Preserves unsaved experiences when changing sections', (
+    tester,
+  ) async {
+    await openPersonalData(tester);
+
+    await tester.tap(find.text('Berufserfahrung'));
+    await tester.pumpAndSettle();
+
+    // Deactivate an experience without saving.
+
+    await tester.tap(find.byTooltip('Deaktivieren'));
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Aktivieren'), findsOneWidget);
+
+    // Navigate to another section.
+
+    await tester.tap(find.text('Persönlich'));
+    await tester.pumpAndSettle();
+
+    // Return to work experience.
+
+    await tester.tap(find.text('Berufserfahrung'));
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Aktivieren'), findsOneWidget);
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(WorkExperiencePage)),
+    );
+
+    final state = container.read(workExperienceProvider).asData!.value;
+
+    expect(state.hasUnsavedChanges, isTrue);
+
+    expect(state.savedExperiences.first.isActive, isTrue);
+
+    expect(state.draftExperiences.first.isActive, isFalse);
   });
 }

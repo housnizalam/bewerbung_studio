@@ -65,15 +65,17 @@ abstract final class ExperienceEntry {
               style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold),
             ),
 
-            pw.SizedBox(height: 8),
-
             // ==================================================
             // SECTION: Description
             // ==================================================
-            pw.Text(
-              description,
-              style: const pw.TextStyle(fontSize: 10, lineSpacing: 3),
-            ),
+            if (description.trim().isNotEmpty) ...[
+              pw.SizedBox(height: 8),
+
+              pw.Text(
+                description,
+                style: const pw.TextStyle(fontSize: 10, lineSpacing: 3),
+              ),
+            ],
           ],
         ),
       ),

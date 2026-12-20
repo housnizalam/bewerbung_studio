@@ -114,5 +114,43 @@
       "type": "String"
     }
   }
+},
+"yearMonthPickerMonth": "Month",
+"yearMonthPickerYear": "Year",
+"yearMonthPickerMonthRequired": "Please select a month.",
+"yearMonthPickerYearRequired": "Please select a year.",
+"yearMonthPickerInvalidYear": "Please enter a valid four-digit year.",
+"workExperienceAddTitle": "Add Work Experience",
+"workExperienceEditTitle": "Edit Work Experience",
+"workExperienceJobTitle": "Job title",
+"workExperienceCompany": "Company",
+"workExperienceLocation": "Location",
+"workExperienceStartDate": "Start date",
+"workExperienceEndDate": "End date",
+"workExperienceCurrent": "Currently employed",
+"workExperienceDescription": "Job description",
+"workExperienceJobTitleRequired": "Please enter a job title.",
+"workExperienceCompanyRequired": "Please enter a company.",
+"workExperienceInvalidDateRange": "The end date must not be before the start date.",
+"workExperienceTotal": "Total",
+"workExperienceActive": "Active",
+"workExperienceInactive": "Inactive",
+"workExperienceActivate": "Activate",
+"workExperienceDeactivate": "Deactivate",
+"workExperienceDelete": "Delete",
+"workExperienceEmpty": "No work experience added yet.",
+"workExperiencePresent": "Present",
+"workExperienceLoadError": "The work experiences could not be loaded.",
+"workExperienceUnsavedChanges": "Unsaved changes",
+"workExperienceSaved": "Work experience saved successfully.",
+"workExperienceSaveError": "The work experiences could not be saved.",
+"workExperienceDeleteTitle": "Delete Work Experience?",
+"workExperienceDeleteMessage": "Do you really want to delete \"{name}\"?",
+"@workExperienceDeleteMessage": {
+  "placeholders": {
+    "name": {
+      "type": "String"
+    }
+  }
 }
 }

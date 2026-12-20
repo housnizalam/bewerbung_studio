@@ -336,4 +336,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String languagesDeleteMessage(String name) {
     return 'Do you really want to delete \"$name\"?';
   }
+
+  @override
+  String get yearMonthPickerMonth => 'Month';
+
+  @override
+  String get yearMonthPickerYear => 'Year';
+
+  @override
+  String get yearMonthPickerMonthRequired => 'Please select a month.';
+
+  @override
+  String get yearMonthPickerYearRequired => 'Please select a year.';
+
+  @override
+  String get yearMonthPickerInvalidYear =>
+      'Please enter a valid four-digit year.';
+
+  @override
+  String get workExperienceAddTitle => 'Add Work Experience';
+
+  @override
+  String get workExperienceEditTitle => 'Edit Work Experience';
+
+  @override
+  String get workExperienceJobTitle => 'Job title';
+
+  @override
+  String get workExperienceCompany => 'Company';
+
+  @override
+  String get workExperienceLocation => 'Location';
+
+  @override
+  String get workExperienceStartDate => 'Start date';
+
+  @override
+  String get workExperienceEndDate => 'End date';
+
+  @override
+  String get workExperienceCurrent => 'Currently employed';
+
+  @override
+  String get workExperienceDescription => 'Job description';
+
+  @override
+  String get workExperienceJobTitleRequired => 'Please enter a job title.';
+
+  @override
+  String get workExperienceCompanyRequired => 'Please enter a company.';
+
+  @override
+  String get workExperienceInvalidDateRange =>
+      'The end date must not be before the start date.';
+
+  @override
+  String get workExperienceTotal => 'Total';
+
+  @override
+  String get workExperienceActive => 'Active';
+
+  @override
+  String get workExperienceInactive => 'Inactive';
+
+  @override
+  String get workExperienceActivate => 'Activate';
+
+  @override
+  String get workExperienceDeactivate => 'Deactivate';
+
+  @override
+  String get workExperienceDelete => 'Delete';
+
+  @override
+  String get workExperienceEmpty => 'No work experience added yet.';
+
+  @override
+  String get workExperiencePresent => 'Present';
+
+  @override
+  String get workExperienceLoadError =>
+      'The work experiences could not be loaded.';
+
+  @override
+  String get workExperienceUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get workExperienceSaved => 'Work experience saved successfully.';
+
+  @override
+  String get workExperienceSaveError =>
+      'The work experiences could not be saved.';
+
+  @override
+  String get workExperienceDeleteTitle => 'Delete Work Experience?';
+
+  @override
+  String workExperienceDeleteMessage(String name) {
+    return 'Do you really want to delete \"$name\"?';
+  }
 }

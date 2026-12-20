@@ -745,6 +745,192 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Möchten Sie „{name}“ wirklich löschen?'**
   String languagesDeleteMessage(String name);
+
+  /// No description provided for @yearMonthPickerMonth.
+  ///
+  /// In de, this message translates to:
+  /// **'Monat'**
+  String get yearMonthPickerMonth;
+
+  /// No description provided for @yearMonthPickerYear.
+  ///
+  /// In de, this message translates to:
+  /// **'Jahr'**
+  String get yearMonthPickerYear;
+
+  /// No description provided for @yearMonthPickerMonthRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen Monat auswählen.'**
+  String get yearMonthPickerMonthRequired;
+
+  /// No description provided for @yearMonthPickerYearRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte ein Jahr auswählen.'**
+  String get yearMonthPickerYearRequired;
+
+  /// No description provided for @yearMonthPickerInvalidYear.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte ein gültiges vierstelliges Jahr eingeben.'**
+  String get yearMonthPickerInvalidYear;
+
+  /// No description provided for @workExperienceAddTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Berufserfahrung hinzufügen'**
+  String get workExperienceAddTitle;
+
+  /// No description provided for @workExperienceEditTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Berufserfahrung bearbeiten'**
+  String get workExperienceEditTitle;
+
+  /// No description provided for @workExperienceJobTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Berufsbezeichnung'**
+  String get workExperienceJobTitle;
+
+  /// No description provided for @workExperienceCompany.
+  ///
+  /// In de, this message translates to:
+  /// **'Unternehmen'**
+  String get workExperienceCompany;
+
+  /// No description provided for @workExperienceLocation.
+  ///
+  /// In de, this message translates to:
+  /// **'Standort'**
+  String get workExperienceLocation;
+
+  /// No description provided for @workExperienceStartDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Beginn'**
+  String get workExperienceStartDate;
+
+  /// No description provided for @workExperienceEndDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Ende'**
+  String get workExperienceEndDate;
+
+  /// No description provided for @workExperienceCurrent.
+  ///
+  /// In de, this message translates to:
+  /// **'Derzeit beschäftigt'**
+  String get workExperienceCurrent;
+
+  /// No description provided for @workExperienceDescription.
+  ///
+  /// In de, this message translates to:
+  /// **'Tätigkeitsbeschreibung'**
+  String get workExperienceDescription;
+
+  /// No description provided for @workExperienceJobTitleRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte eine Berufsbezeichnung eingeben.'**
+  String get workExperienceJobTitleRequired;
+
+  /// No description provided for @workExperienceCompanyRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte ein Unternehmen eingeben.'**
+  String get workExperienceCompanyRequired;
+
+  /// No description provided for @workExperienceInvalidDateRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Enddatum darf nicht vor dem Startdatum liegen.'**
+  String get workExperienceInvalidDateRange;
+
+  /// No description provided for @workExperienceTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get workExperienceTotal;
+
+  /// No description provided for @workExperienceActive.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktiv'**
+  String get workExperienceActive;
+
+  /// No description provided for @workExperienceInactive.
+  ///
+  /// In de, this message translates to:
+  /// **'Inaktiv'**
+  String get workExperienceInactive;
+
+  /// No description provided for @workExperienceActivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktivieren'**
+  String get workExperienceActivate;
+
+  /// No description provided for @workExperienceDeactivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Deaktivieren'**
+  String get workExperienceDeactivate;
+
+  /// No description provided for @workExperienceDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get workExperienceDelete;
+
+  /// No description provided for @workExperienceEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Berufserfahrungen vorhanden.'**
+  String get workExperienceEmpty;
+
+  /// No description provided for @workExperiencePresent.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute'**
+  String get workExperiencePresent;
+
+  /// No description provided for @workExperienceLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Berufserfahrungen konnten nicht geladen werden.'**
+  String get workExperienceLoadError;
+
+  /// No description provided for @workExperienceUnsavedChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get workExperienceUnsavedChanges;
+
+  /// No description provided for @workExperienceSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Berufserfahrungen erfolgreich gespeichert.'**
+  String get workExperienceSaved;
+
+  /// No description provided for @workExperienceSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Berufserfahrungen konnten nicht gespeichert werden.'**
+  String get workExperienceSaveError;
+
+  /// No description provided for @workExperienceDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Berufserfahrung löschen?'**
+  String get workExperienceDeleteTitle;
+
+  /// No description provided for @workExperienceDeleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Möchten Sie „{name}“ wirklich löschen?'**
+  String workExperienceDeleteMessage(String name);
 }
 
 class _AppLocalizationsDelegate

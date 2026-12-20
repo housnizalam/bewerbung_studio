@@ -121,5 +121,43 @@
       "type": "String"
     }
   }
+},
+"yearMonthPickerMonth": "Monat",
+"yearMonthPickerYear": "Jahr",
+"yearMonthPickerMonthRequired": "Bitte einen Monat auswählen.",
+"yearMonthPickerYearRequired": "Bitte ein Jahr auswählen.",
+"yearMonthPickerInvalidYear": "Bitte ein gültiges vierstelliges Jahr eingeben.",
+"workExperienceAddTitle": "Berufserfahrung hinzufügen",
+"workExperienceEditTitle": "Berufserfahrung bearbeiten",
+"workExperienceJobTitle": "Berufsbezeichnung",
+"workExperienceCompany": "Unternehmen",
+"workExperienceLocation": "Standort",
+"workExperienceStartDate": "Beginn",
+"workExperienceEndDate": "Ende",
+"workExperienceCurrent": "Derzeit beschäftigt",
+"workExperienceDescription": "Tätigkeitsbeschreibung",
+"workExperienceJobTitleRequired": "Bitte eine Berufsbezeichnung eingeben.",
+"workExperienceCompanyRequired": "Bitte ein Unternehmen eingeben.",
+"workExperienceInvalidDateRange": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+"workExperienceTotal": "Gesamt",
+"workExperienceActive": "Aktiv",
+"workExperienceInactive": "Inaktiv",
+"workExperienceActivate": "Aktivieren",
+"workExperienceDeactivate": "Deaktivieren",
+"workExperienceDelete": "Löschen",
+"workExperienceEmpty": "Noch keine Berufserfahrungen vorhanden.",
+"workExperiencePresent": "Heute",
+"workExperienceLoadError": "Die Berufserfahrungen konnten nicht geladen werden.",
+"workExperienceUnsavedChanges": "Nicht gespeicherte Änderungen",
+"workExperienceSaved": "Berufserfahrungen erfolgreich gespeichert.",
+"workExperienceSaveError": "Die Berufserfahrungen konnten nicht gespeichert werden.",
+"workExperienceDeleteTitle": "Berufserfahrung löschen?",
+"workExperienceDeleteMessage": "Möchten Sie „{name}“ wirklich löschen?",
+"@workExperienceDeleteMessage": {
+  "placeholders": {
+    "name": {
+      "type": "String"
+    }
+  }
 }
 }
