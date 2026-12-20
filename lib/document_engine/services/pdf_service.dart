@@ -15,6 +15,8 @@ import '../../features/skills/models/skill.dart';
 import '../components/skills_block.dart';
 import '../../features/languages/models/language.dart';
 import '../components/languages_block.dart';
+import '../../features/education/models/education_entry.dart';
+import '../components/education_block.dart';
 
 // ==================================================
 // SECTION: PDF Generation Service
@@ -30,6 +32,7 @@ class PdfService {
     required List<Skill> skills,
     List<Language> languages = const [],
     List<WorkExperience> experiences = const [],
+    List<EducationEntry> educationEntries = const [],
     Uint8List? photoBytes,
   }) async {
     final theme = await DocumentTheme.create();
@@ -85,6 +88,11 @@ class PdfService {
           // SECTION: Work Experience
           // ==================================================
           ...WorkExperienceBlock.build(experiences: experiences),
+
+          // ==================================================
+          // SECTION: Education & Training
+          // ==================================================
+          ...EducationBlock.build(entries: educationEntries),
         ],
       ),
     );

@@ -931,6 +931,192 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Möchten Sie „{name}“ wirklich löschen?'**
   String workExperienceDeleteMessage(String name);
+
+  /// No description provided for @educationAddTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausbildung hinzufügen'**
+  String get educationAddTitle;
+
+  /// No description provided for @educationEditTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausbildung bearbeiten'**
+  String get educationEditTitle;
+
+  /// No description provided for @educationEntryTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Bezeichnung'**
+  String get educationEntryTitle;
+
+  /// No description provided for @educationInstitution.
+  ///
+  /// In de, this message translates to:
+  /// **'Bildungseinrichtung'**
+  String get educationInstitution;
+
+  /// No description provided for @educationLocation.
+  ///
+  /// In de, this message translates to:
+  /// **'Ort'**
+  String get educationLocation;
+
+  /// No description provided for @educationStartDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Beginn'**
+  String get educationStartDate;
+
+  /// No description provided for @educationEndDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Ende'**
+  String get educationEndDate;
+
+  /// No description provided for @educationOngoing.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausbildung läuft noch'**
+  String get educationOngoing;
+
+  /// No description provided for @educationDescription.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibung (optional)'**
+  String get educationDescription;
+
+  /// No description provided for @educationTitleRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte eine Bezeichnung eingeben.'**
+  String get educationTitleRequired;
+
+  /// No description provided for @educationInstitutionRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte eine Bildungseinrichtung eingeben.'**
+  String get educationInstitutionRequired;
+
+  /// No description provided for @educationInvalidDateRange.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Enddatum darf nicht vor dem Startdatum liegen.'**
+  String get educationInvalidDateRange;
+
+  /// No description provided for @educationTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get educationTotal;
+
+  /// No description provided for @educationActive.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktiv'**
+  String get educationActive;
+
+  /// No description provided for @educationInactive.
+  ///
+  /// In de, this message translates to:
+  /// **'Inaktiv'**
+  String get educationInactive;
+
+  /// No description provided for @educationEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Ausbildungseinträge vorhanden.'**
+  String get educationEmpty;
+
+  /// No description provided for @educationActivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktivieren'**
+  String get educationActivate;
+
+  /// No description provided for @educationDeactivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Deaktivieren'**
+  String get educationDeactivate;
+
+  /// No description provided for @educationEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Bearbeiten'**
+  String get educationEdit;
+
+  /// No description provided for @educationDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get educationDelete;
+
+  /// No description provided for @educationPresent.
+  ///
+  /// In de, this message translates to:
+  /// **'Heute'**
+  String get educationPresent;
+
+  /// No description provided for @educationPageTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausbildung & Weiterbildung'**
+  String get educationPageTitle;
+
+  /// No description provided for @educationLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Ausbildungsdaten konnten nicht geladen werden.'**
+  String get educationLoadError;
+
+  /// No description provided for @educationUnsavedChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get educationUnsavedChanges;
+
+  /// No description provided for @educationSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausbildungsdaten erfolgreich gespeichert.'**
+  String get educationSaved;
+
+  /// No description provided for @educationSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Ausbildungsdaten konnten nicht gespeichert werden.'**
+  String get educationSaveError;
+
+  /// No description provided for @educationDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausbildung löschen?'**
+  String get educationDeleteTitle;
+
+  /// No description provided for @educationDeleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Möchten Sie „{name}“ wirklich löschen?'**
+  String educationDeleteMessage(String name);
+
+  /// No description provided for @educationDiscardTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Änderungen verwerfen?'**
+  String get educationDiscardTitle;
+
+  /// No description provided for @educationDiscardConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwerfen'**
+  String get educationDiscardConfirm;
+
+  /// No description provided for @educationRetry.
+  ///
+  /// In de, this message translates to:
+  /// **'Erneut versuchen'**
+  String get educationRetry;
 }
 
 class _AppLocalizationsDelegate

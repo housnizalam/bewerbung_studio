@@ -443,4 +443,103 @@ class AppLocalizationsDe extends AppLocalizations {
   String workExperienceDeleteMessage(String name) {
     return 'Möchten Sie „$name“ wirklich löschen?';
   }
+
+  @override
+  String get educationAddTitle => 'Ausbildung hinzufügen';
+
+  @override
+  String get educationEditTitle => 'Ausbildung bearbeiten';
+
+  @override
+  String get educationEntryTitle => 'Bezeichnung';
+
+  @override
+  String get educationInstitution => 'Bildungseinrichtung';
+
+  @override
+  String get educationLocation => 'Ort';
+
+  @override
+  String get educationStartDate => 'Beginn';
+
+  @override
+  String get educationEndDate => 'Ende';
+
+  @override
+  String get educationOngoing => 'Ausbildung läuft noch';
+
+  @override
+  String get educationDescription => 'Beschreibung (optional)';
+
+  @override
+  String get educationTitleRequired => 'Bitte eine Bezeichnung eingeben.';
+
+  @override
+  String get educationInstitutionRequired =>
+      'Bitte eine Bildungseinrichtung eingeben.';
+
+  @override
+  String get educationInvalidDateRange =>
+      'Das Enddatum darf nicht vor dem Startdatum liegen.';
+
+  @override
+  String get educationTotal => 'Gesamt';
+
+  @override
+  String get educationActive => 'Aktiv';
+
+  @override
+  String get educationInactive => 'Inaktiv';
+
+  @override
+  String get educationEmpty => 'Noch keine Ausbildungseinträge vorhanden.';
+
+  @override
+  String get educationActivate => 'Aktivieren';
+
+  @override
+  String get educationDeactivate => 'Deaktivieren';
+
+  @override
+  String get educationEdit => 'Bearbeiten';
+
+  @override
+  String get educationDelete => 'Löschen';
+
+  @override
+  String get educationPresent => 'Heute';
+
+  @override
+  String get educationPageTitle => 'Ausbildung & Weiterbildung';
+
+  @override
+  String get educationLoadError =>
+      'Die Ausbildungsdaten konnten nicht geladen werden.';
+
+  @override
+  String get educationUnsavedChanges => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get educationSaved => 'Ausbildungsdaten erfolgreich gespeichert.';
+
+  @override
+  String get educationSaveError =>
+      'Die Ausbildungsdaten konnten nicht gespeichert werden.';
+
+  @override
+  String get educationDeleteTitle => 'Ausbildung löschen?';
+
+  @override
+  String educationDeleteMessage(String name) {
+    return 'Möchten Sie „$name“ wirklich löschen?';
+  }
+
+  @override
+  String get educationDiscardTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get educationDiscardConfirm => 'Verwerfen';
+
+  @override
+  String get educationRetry => 'Erneut versuchen';
 }

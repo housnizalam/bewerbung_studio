@@ -159,5 +159,43 @@
       "type": "String"
     }
   }
-}
+},
+"educationAddTitle": "Ausbildung hinzufügen",
+"educationEditTitle": "Ausbildung bearbeiten",
+"educationEntryTitle": "Bezeichnung",
+"educationInstitution": "Bildungseinrichtung",
+"educationLocation": "Ort",
+"educationStartDate": "Beginn",
+"educationEndDate": "Ende",
+"educationOngoing": "Ausbildung läuft noch",
+"educationDescription": "Beschreibung (optional)",
+"educationTitleRequired": "Bitte eine Bezeichnung eingeben.",
+"educationInstitutionRequired": "Bitte eine Bildungseinrichtung eingeben.",
+"educationInvalidDateRange": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+"educationTotal": "Gesamt",
+"educationActive": "Aktiv",
+"educationInactive": "Inaktiv",
+"educationEmpty": "Noch keine Ausbildungseinträge vorhanden.",
+"educationActivate": "Aktivieren",
+"educationDeactivate": "Deaktivieren",
+"educationEdit": "Bearbeiten",
+"educationDelete": "Löschen",
+"educationPresent": "Heute",
+"educationPageTitle": "Ausbildung & Weiterbildung",
+"educationLoadError": "Die Ausbildungsdaten konnten nicht geladen werden.",
+"educationUnsavedChanges": "Nicht gespeicherte Änderungen",
+"educationSaved": "Ausbildungsdaten erfolgreich gespeichert.",
+"educationSaveError": "Die Ausbildungsdaten konnten nicht gespeichert werden.",
+"educationDeleteTitle": "Ausbildung löschen?",
+"educationDeleteMessage": "Möchten Sie „{name}“ wirklich löschen?",
+"@educationDeleteMessage": {
+  "placeholders": {
+    "name": {
+      "type": "String"
+    }
+  }
+},
+"educationDiscardTitle": "Änderungen verwerfen?",
+"educationDiscardConfirm": "Verwerfen",
+"educationRetry": "Erneut versuchen"
 }

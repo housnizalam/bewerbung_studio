@@ -152,5 +152,36 @@
       "type": "String"
     }
   }
-}
+},
+"educationAddTitle": "Add Education",
+"educationEditTitle": "Edit Education",
+"educationEntryTitle": "Qualification",
+"educationInstitution": "Educational Institution",
+"educationLocation": "Location",
+"educationStartDate": "Start Date",
+"educationEndDate": "End Date",
+"educationOngoing": "Education is ongoing",
+"educationDescription": "Description (optional)",
+"educationTitleRequired": "Please enter a qualification.",
+"educationInstitutionRequired": "Please enter an educational institution.",
+"educationInvalidDateRange": "The end date must not be before the start date.",
+"educationTotal": "Total",
+"educationActive": "Active",
+"educationInactive": "Inactive",
+"educationEmpty": "No education entries added yet.",
+"educationActivate": "Activate",
+"educationDeactivate": "Deactivate",
+"educationEdit": "Edit",
+"educationDelete": "Delete",
+"educationPresent": "Present",
+"educationPageTitle": "Education & Training",
+"educationLoadError": "The education data could not be loaded.",
+"educationUnsavedChanges": "Unsaved changes",
+"educationSaved": "Education data saved successfully.",
+"educationSaveError": "The education data could not be saved.",
+"educationDeleteTitle": "Delete Education?",
+"educationDeleteMessage": "Do you really want to delete \"{name}\"?",
+"educationDiscardTitle": "Discard changes?",
+"educationDiscardConfirm": "Discard",
+"educationRetry": "Try again"
 }

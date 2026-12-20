@@ -435,4 +435,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String workExperienceDeleteMessage(String name) {
     return 'Do you really want to delete \"$name\"?';
   }
+
+  @override
+  String get educationAddTitle => 'Add Education';
+
+  @override
+  String get educationEditTitle => 'Edit Education';
+
+  @override
+  String get educationEntryTitle => 'Qualification';
+
+  @override
+  String get educationInstitution => 'Educational Institution';
+
+  @override
+  String get educationLocation => 'Location';
+
+  @override
+  String get educationStartDate => 'Start Date';
+
+  @override
+  String get educationEndDate => 'End Date';
+
+  @override
+  String get educationOngoing => 'Education is ongoing';
+
+  @override
+  String get educationDescription => 'Description (optional)';
+
+  @override
+  String get educationTitleRequired => 'Please enter a qualification.';
+
+  @override
+  String get educationInstitutionRequired =>
+      'Please enter an educational institution.';
+
+  @override
+  String get educationInvalidDateRange =>
+      'The end date must not be before the start date.';
+
+  @override
+  String get educationTotal => 'Total';
+
+  @override
+  String get educationActive => 'Active';
+
+  @override
+  String get educationInactive => 'Inactive';
+
+  @override
+  String get educationEmpty => 'No education entries added yet.';
+
+  @override
+  String get educationActivate => 'Activate';
+
+  @override
+  String get educationDeactivate => 'Deactivate';
+
+  @override
+  String get educationEdit => 'Edit';
+
+  @override
+  String get educationDelete => 'Delete';
+
+  @override
+  String get educationPresent => 'Present';
+
+  @override
+  String get educationPageTitle => 'Education & Training';
+
+  @override
+  String get educationLoadError => 'The education data could not be loaded.';
+
+  @override
+  String get educationUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get educationSaved => 'Education data saved successfully.';
+
+  @override
+  String get educationSaveError => 'The education data could not be saved.';
+
+  @override
+  String get educationDeleteTitle => 'Delete Education?';
+
+  @override
+  String educationDeleteMessage(String name) {
+    return 'Do you really want to delete \"$name\"?';
+  }
+
+  @override
+  String get educationDiscardTitle => 'Discard changes?';
+
+  @override
+  String get educationDiscardConfirm => 'Discard';
+
+  @override
+  String get educationRetry => 'Try again';
 }

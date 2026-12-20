@@ -23,6 +23,14 @@ import 'package:bewerbung_studio/features/work_experience/models/work_experience
 import 'package:bewerbung_studio/features/work_experience/providers/work_experience_provider.dart';
 import 'package:bewerbung_studio/features/work_experience/pages/work_experience_page.dart';
 
+import 'package:bewerbung_studio/features/education/models/education_entry.dart';
+import 'package:bewerbung_studio/features/education/models/education_state.dart';
+import 'package:bewerbung_studio/features/education/providers/education_provider.dart';
+import 'package:bewerbung_studio/features/education/pages/education_page.dart';
+
+import 'package:bewerbung_studio/features/personal_data/navigation/personal_data_section.dart';
+import 'package:bewerbung_studio/l10n/app_localizations.dart';
+
 // ==================================================
 // SECTION: Test Environment
 // ==================================================
@@ -87,6 +95,24 @@ class TestWorkExperienceNotifier extends WorkExperienceNotifier {
   }
 }
 
+// ==================================================
+// SECTION: Test Education Notifier
+// ==================================================
+
+class TestEducationNotifier extends EducationNotifier {
+  @override
+  Future<EducationState> build() async {
+    return EducationState.initial([
+      EducationEntry(
+        id: 'education-001',
+        title: 'Webentwicklung',
+        institution: 'Muster Akademie',
+        startDate: YearMonth(year: 2025, month: 3),
+      ),
+    ]);
+  }
+}
+
 Widget createTestApp() {
   return ProviderScope(
     overrides: [
@@ -97,6 +123,8 @@ Widget createTestApp() {
       languagesProvider.overrideWith(TestLanguagesNotifier.new),
 
       workExperienceProvider.overrideWith(TestWorkExperienceNotifier.new),
+
+      educationProvider.overrideWith(TestEducationNotifier.new),
     ],
 
     child: const BewerbungStudioApp(),
@@ -118,6 +146,23 @@ Future<void> openPersonalData(WidgetTester tester) async {
   await tester.pumpAndSettle();
 
   await tester.tap(find.widgetWithText(ListTile, 'Meine Daten'));
+
+  await tester.pumpAndSettle();
+}
+
+// ==================================================
+// SECTION: Internal Navigation Helper
+// ==================================================
+
+Future<void> selectPersonalDataSection(
+  WidgetTester tester,
+  PersonalDataSection section,
+) async {
+  final context = tester.element(find.byType(MyDataPage));
+
+  final l10n = AppLocalizations.of(context)!;
+
+  await tester.tap(find.text(section.label(l10n)));
 
   await tester.pumpAndSettle();
 }
@@ -629,5 +674,107 @@ void main() {
     expect(state.savedExperiences.first.isActive, isTrue);
 
     expect(state.draftExperiences.first.isActive, isFalse);
+  });
+
+  // ==================================================
+  // SECTION: Education Navigation Test
+  // ==================================================
+
+  testWidgets('Opens the education section', (tester) async {
+    await openPersonalData(tester);
+
+    await selectPersonalDataSection(tester, PersonalDataSection.education);
+
+    expect(find.byType(EducationPage), findsOneWidget);
+
+    expect(find.text('Ausbildung & Weiterbildung'), findsOneWidget);
+
+    expect(find.text('Webentwicklung'), findsOneWidget);
+
+    expect(find.text('Muster Akademie\n03/2025 – Heute'), findsOneWidget);
+
+    // Return to personal data.
+
+    await selectPersonalDataSection(tester, PersonalDataSection.personal);
+
+    expect(find.byType(EducationPage), findsNothing);
+    expect(find.byType(MyDataPage), findsOneWidget);
+  });
+
+  // ==================================================
+  // SECTION: Education Localization Test
+  // ==================================================
+
+  testWidgets('Language switch preserves the education section', (
+    tester,
+  ) async {
+    await openPersonalData(tester);
+
+    await selectPersonalDataSection(tester, PersonalDataSection.education);
+
+    expect(find.text('Muster Akademie\n03/2025 – Heute'), findsOneWidget);
+
+    // Switch to English.
+
+    await tester.tap(find.text('EN'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(EducationPage), findsOneWidget);
+
+    expect(find.text('Education & Training'), findsOneWidget);
+
+    expect(find.text('Muster Akademie\n03/2025 – Present'), findsOneWidget);
+
+    expect(find.text('Muster Akademie\n03/2025 – Heute'), findsNothing);
+
+    // Switch back to German.
+
+    await tester.tap(find.text('DE'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(EducationPage), findsOneWidget);
+
+    expect(find.text('Ausbildung & Weiterbildung'), findsOneWidget);
+
+    expect(find.text('Muster Akademie\n03/2025 – Heute'), findsOneWidget);
+  });
+
+  // ==================================================
+  // SECTION: Education Draft Persistence Test
+  // ==================================================
+
+  testWidgets('Preserves unsaved education when changing sections', (
+    tester,
+  ) async {
+    await openPersonalData(tester);
+
+    await selectPersonalDataSection(tester, PersonalDataSection.education);
+
+    // Deactivate an entry without saving.
+
+    await tester.tap(find.byTooltip('Deaktivieren'));
+    await tester.pumpAndSettle();
+
+    expect(find.byTooltip('Aktivieren'), findsOneWidget);
+
+    // Navigate to another section.
+
+    await selectPersonalDataSection(tester, PersonalDataSection.personal);
+
+    // Return to education.
+
+    await selectPersonalDataSection(tester, PersonalDataSection.education);
+
+    expect(find.byTooltip('Aktivieren'), findsOneWidget);
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(EducationPage)),
+    );
+
+    final state = container.read(educationProvider).asData!.value;
+
+    expect(state.hasUnsavedChanges, isTrue);
+    expect(state.savedEntries.first.isActive, isTrue);
+    expect(state.draftEntries.first.isActive, isFalse);
   });
 }

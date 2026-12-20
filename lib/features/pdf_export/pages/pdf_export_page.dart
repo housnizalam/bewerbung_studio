@@ -18,6 +18,7 @@ import '../../personal_data/providers/personal_data_provider.dart';
 import '../../skills/providers/skills_provider.dart';
 import '../../languages/providers/languages_provider.dart';
 import '../../work_experience/providers/work_experience_provider.dart';
+import '../../education/providers/education_provider.dart';
 
 // ==================================================
 // SECTION: PDF Export Page
@@ -120,9 +121,24 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     final activeExperiences = workExperienceState.activeSavedExperiences;
 
     // ==================================================
-    // SECTION: Generate Main Document
+    // SECTION: Load Saved Education
     // ==================================================
 
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    final educationState = await ref.read(educationProvider.future);
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    final activeEducation = educationState.activeSavedEntries;
+
+    // ==================================================
+    // SECTION: Generate Main Document
+    // ==================================================
     final mainDocument = await pdfService.generatePrototype(
       personalData: personalData,
 
@@ -131,6 +147,8 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
       languages: activeLanguages,
 
       experiences: activeExperiences,
+
+      educationEntries: activeEducation,
 
       photoBytes: photoBytes,
     );
