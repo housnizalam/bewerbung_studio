@@ -1,3 +1,5 @@
+import '../theme/document_style.dart';
+
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../features/work_experience/models/work_experience.dart';
@@ -10,7 +12,10 @@ import 'experience_entry.dart';
 // ==================================================
 
 abstract final class WorkExperienceBlock {
-  static List<pw.Widget> build({required List<WorkExperience> experiences}) {
+  static List<pw.Widget> build({
+    DocumentStyle style = const DocumentStyle(),
+    required List<WorkExperience> experiences,
+  }) {
     final activeExperiences = experiences
         .where((experience) => experience.isActive)
         .toList();
@@ -30,20 +35,20 @@ abstract final class WorkExperienceBlock {
 
           children: [
             pw.Text(
-              'Berufserfahrung',
+              style.label('Berufserfahrung', 'Work Experience'),
 
-              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+              style: style.heading,
             ),
 
-            pw.SizedBox(height: 12),
+            pw.SizedBox(height: DocumentStyle.headingGap),
 
-            _buildExperience(activeExperiences.first),
+            _buildExperience(activeExperiences.first, style),
           ],
         ),
       ),
 
       // SECTION: Remaining Work Experiences
-      ...activeExperiences.skip(1).map(_buildExperience),
+      ...activeExperiences.skip(1).map((item) => _buildExperience(item, style)),
     ];
   }
 
@@ -51,18 +56,24 @@ abstract final class WorkExperienceBlock {
   // SECTION: Build Work Experience
   // ==================================================
 
-  static pw.Widget _buildExperience(WorkExperience experience) {
+  static pw.Widget _buildExperience(
+    WorkExperience experience,
+    DocumentStyle style,
+  ) {
     final companyLine = experience.location.trim().isEmpty
         ? experience.company
         : '${experience.company} · ${experience.location}';
 
     final start = experience.startDate.toDisplayString();
 
-    final end = experience.endDate?.toDisplayString() ?? 'Heute';
+    final end =
+        experience.endDate?.toDisplayString() ??
+        style.label('Heute', 'Present');
 
     final period = '$start – $end';
 
     return ExperienceEntry.build(
+      style: style,
       title: experience.jobTitle,
 
       company: companyLine,

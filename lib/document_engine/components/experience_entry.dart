@@ -1,4 +1,5 @@
-import 'package:pdf/pdf.dart';
+import '../theme/document_style.dart';
+
 import 'package:pdf/widgets.dart' as pw;
 
 // ==================================================
@@ -7,6 +8,7 @@ import 'package:pdf/widgets.dart' as pw;
 
 abstract final class ExperienceEntry {
   static pw.Widget build({
+    DocumentStyle style = const DocumentStyle(),
     required String title,
     required String company,
     required String period,
@@ -20,7 +22,7 @@ abstract final class ExperienceEntry {
         padding: const pw.EdgeInsets.all(12),
 
         decoration: pw.BoxDecoration(
-          border: pw.Border.all(color: PdfColors.grey300, width: 0.5),
+          border: pw.Border.all(color: DocumentStyle.rule, width: 0.5),
           borderRadius: pw.BorderRadius.circular(4),
         ),
 
@@ -34,24 +36,9 @@ abstract final class ExperienceEntry {
 
             pw.Row(
               children: [
-                pw.Expanded(
-                  child: pw.Text(
-                    title,
-                    style: pw.TextStyle(
-                      fontSize: 13,
-                      fontWeight: pw.FontWeight.bold,
-                      color: PdfColors.blue800,
-                    ),
-                  ),
-                ),
+                pw.Expanded(child: pw.Text(title, style: style.title(13))),
 
-                pw.Text(
-                  period,
-                  style: const pw.TextStyle(
-                    fontSize: 10,
-                    color: PdfColors.grey700,
-                  ),
-                ),
+                pw.Text(period, style: DocumentStyle.detail),
               ],
             ),
 
@@ -69,7 +56,7 @@ abstract final class ExperienceEntry {
             // SECTION: Description
             // ==================================================
             if (description.trim().isNotEmpty) ...[
-              pw.SizedBox(height: 8),
+              pw.SizedBox(height: DocumentStyle.bodyGap),
 
               pw.Text(
                 description,

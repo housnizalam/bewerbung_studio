@@ -1,3 +1,5 @@
+import '../theme/document_style.dart';
+
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -8,7 +10,7 @@ import '../theme/document_theme.dart';
 
 // SECTION: A4 letter and final signing area
 abstract final class CoverLetterDocument {
-  static const margin = pw.EdgeInsets.all(2 * PdfPageFormat.cm);
+  static const margin = DocumentStyle.margin;
   static const maxSignatureWidth = 150.0;
   static const maxSignatureHeight = 60.0;
   static final _height = PdfPageFormat.a4.height - margin.vertical;
@@ -19,6 +21,7 @@ abstract final class CoverLetterDocument {
   static int add(
     pw.Document document,
     pw.ThemeData theme, {
+    pw.PageTheme? pageTheme,
     required String text,
     required String name,
     Uint8List? signature,
@@ -27,9 +30,13 @@ abstract final class CoverLetterDocument {
     final before = document.document.pdfPageList.pages.length;
     document.addPage(
       pw.MultiPage(
-        pageFormat: PdfPageFormat.a4,
-        margin: margin,
-        theme: theme,
+        pageTheme:
+            pageTheme ??
+            pw.PageTheme(
+              pageFormat: PdfPageFormat.a4,
+              margin: margin,
+              theme: theme,
+            ),
         maxPages: 30 + text.length ~/ 500,
         build: (context) =>
             fit(context, text: text, name: name, signature: signature).children,

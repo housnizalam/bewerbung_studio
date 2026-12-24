@@ -1,7 +1,8 @@
+import '../theme/document_style.dart';
+
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../features/projects/models/project_entry.dart';
@@ -26,6 +27,7 @@ abstract final class ProjectDocumentEntry {
   // ==================================================
 
   static pw.Widget build({
+    DocumentStyle style = const DocumentStyle(),
     required ProjectEntry project,
     Uint8List? imageBytes,
   }) {
@@ -40,25 +42,13 @@ abstract final class ProjectDocumentEntry {
         children: [
           // SECTION: Project Title
 
-          pw.Text(
-            project.title,
-
-            style: pw.TextStyle(
-              fontSize: 14,
-              fontWeight: pw.FontWeight.bold,
-              color: PdfColors.blue800,
-            ),
-          ),
+          pw.Text(project.title, style: style.subheading),
 
           // SECTION: Project Description
           if (project.description.trim().isNotEmpty) ...[
             pw.SizedBox(height: contentSpacing),
 
-            pw.Text(
-              project.description,
-
-              style: const pw.TextStyle(fontSize: 11, lineSpacing: 3),
-            ),
+            pw.Text(project.description, style: DocumentStyle.body),
           ],
 
           // SECTION: Project Technologies
@@ -66,9 +56,9 @@ abstract final class ProjectDocumentEntry {
             pw.SizedBox(height: contentSpacing),
 
             pw.Text(
-              'Technologien: ${project.technologies}',
+              '${style.label('Technologien', 'Technologies')}: ${project.technologies}',
 
-              style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+              style: DocumentStyle.detail,
             ),
           ],
 
@@ -76,12 +66,12 @@ abstract final class ProjectDocumentEntry {
           if (project.projectUrl.trim().isNotEmpty) ...[
             pw.SizedBox(height: contentSpacing),
 
-            _buildProjectLink(project.projectUrl),
+            _buildProjectLink(project.projectUrl, style),
           ],
 
           // SECTION: Project Image
           if (image != null) ...[
-            pw.SizedBox(height: 12),
+            pw.SizedBox(height: DocumentStyle.headingGap),
 
             _buildImage(project: project, image: image),
           ],
@@ -94,14 +84,10 @@ abstract final class ProjectDocumentEntry {
   // SECTION: Project Link
   // ==================================================
 
-  static pw.Widget _buildProjectLink(String url) {
+  static pw.Widget _buildProjectLink(String url, DocumentStyle style) {
     final uri = Uri.tryParse(url);
 
-    final text = pw.Text(
-      url,
-
-      style: const pw.TextStyle(fontSize: 10, color: PdfColors.blue800),
-    );
+    final text = pw.Text(url, style: style.link);
 
     if (uri == null ||
         !uri.hasAuthority ||

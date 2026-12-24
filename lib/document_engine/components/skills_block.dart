@@ -1,3 +1,5 @@
+import '../theme/document_style.dart';
+
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../features/skills/models/skill.dart';
@@ -11,7 +13,10 @@ abstract final class SkillsBlock {
   // SECTION: Skills Layout
   // ==================================================
 
-  static List<pw.Widget> build({required List<Skill> skills}) {
+  static List<pw.Widget> build({
+    DocumentStyle style = const DocumentStyle(),
+    required List<Skill> skills,
+  }) {
     if (skills.isEmpty) {
       return [];
     }
@@ -27,12 +32,12 @@ abstract final class SkillsBlock {
 
           children: [
             pw.Text(
-              'Technische Kenntnisse',
+              style.label('Technische Kenntnisse', 'Technical Skills'),
 
-              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+              style: style.heading,
             ),
 
-            pw.SizedBox(height: 12),
+            pw.SizedBox(height: DocumentStyle.headingGap),
 
             pw.Bullet(text: skills.first.name),
           ],
@@ -42,7 +47,7 @@ abstract final class SkillsBlock {
       // SECTION: Remaining Skills
       for (final skill in skills.skip(1)) pw.Bullet(text: skill.name),
 
-      pw.SizedBox(height: 24),
+      pw.SizedBox(height: DocumentStyle.sectionGap),
     ];
   }
 }

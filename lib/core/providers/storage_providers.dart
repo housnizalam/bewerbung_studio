@@ -1,3 +1,5 @@
+import '../storage/application_storage_service.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../storage/json_storage_service.dart';
@@ -30,3 +32,10 @@ final profileStorageProvider = Provider<ProfileStorageService>((ref) {
     jsonStorage: ref.watch(jsonStorageProvider),
   );
 });
+
+final applicationStorageProvider = Provider(
+  (ref) => ApplicationStorageService(
+    ref.watch(storagePathsProvider).applicationFile,
+    ref.watch(jsonStorageProvider),
+  ),
+);

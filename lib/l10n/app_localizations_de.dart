@@ -78,6 +78,78 @@ class AppLocalizationsDe extends AppLocalizations {
   String get signatureSaved => 'Name und Unterschrift gespeichert.';
 
   @override
+  String get designTemplate => 'Dokumentvorlage';
+
+  @override
+  String get designColor => 'Dokumentfarbe';
+
+  @override
+  String get designReset => 'Standardfarbe wiederherstellen';
+
+  @override
+  String get designHex => 'Hex-Farbe';
+
+  @override
+  String get designHue => 'Farbton';
+
+  @override
+  String get designPreview => 'Vorschau ohne Zeugnisse';
+
+  @override
+  String get designCover => 'Deckblatt';
+
+  @override
+  String get designNone => 'Kein Deckblatt';
+
+  @override
+  String get designGenerated => 'Deckblatt der Vorlage';
+
+  @override
+  String get designCustom => 'Eigenes Deckblatt';
+
+  @override
+  String get designImport => 'Datei auswählen';
+
+  @override
+  String get designReplace => 'Ersetzen';
+
+  @override
+  String get designRemove => 'Entfernen';
+
+  @override
+  String get designTypes =>
+      'PNG, JPG, JPEG oder einseitiges PDF in A4 (Hochformat).';
+
+  @override
+  String get designBadFile =>
+      'Deckblatt nicht lesbar. Bitte eine gültige Datei auswählen.';
+
+  @override
+  String get designPageCount => 'Das PDF muss genau eine Seite enthalten.';
+
+  @override
+  String get designPageSize =>
+      'Bitte ein PDF in A4-Hochformat wählen. Andere Formate können nicht verlustfrei angepasst werden.';
+
+  @override
+  String get designSaved => 'Design gespeichert.';
+
+  @override
+  String get designLoadError => 'Design konnte nicht geladen werden.';
+
+  @override
+  String get designSaveError => 'Design konnte nicht gespeichert werden.';
+
+  @override
+  String get designUnsaved => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get designPick => 'Farbe wählen';
+
+  @override
+  String get designMissing => 'Bitte ein Deckblatt auswählen.';
+
+  @override
   String get design => 'Design';
 
   @override

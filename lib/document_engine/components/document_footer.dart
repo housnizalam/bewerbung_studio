@@ -1,4 +1,5 @@
-import 'package:pdf/pdf.dart';
+import '../theme/document_style.dart';
+
 import 'package:pdf/widgets.dart' as pw;
 
 // ==================================================
@@ -6,10 +7,13 @@ import 'package:pdf/widgets.dart' as pw;
 // ==================================================
 
 abstract final class DocumentFooter {
-  static pw.Widget build(pw.Context context) {
+  static pw.Widget build(
+    pw.Context context, {
+    DocumentStyle style = const DocumentStyle(),
+  }) {
     return pw.Column(
       children: [
-        pw.Divider(color: PdfColors.grey400, thickness: 0.5),
+        pw.Divider(color: DocumentStyle.rule, thickness: 0.5),
 
         pw.SizedBox(height: 6),
 
@@ -17,14 +21,14 @@ abstract final class DocumentFooter {
           mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
           children: [
             pw.Text(
-              'Bewerbung',
-              style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
+              style.label('Bewerbung', 'Application'),
+              style: DocumentStyle.caption,
             ),
 
             pw.Text(
-              '${context.pageNumber} / '
-              '${context.pagesCount}',
-              style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
+              '${context.pageNumber + style.precedingPages} / '
+              '${context.pagesCount + style.precedingPages}',
+              style: DocumentStyle.caption,
             ),
           ],
         ),

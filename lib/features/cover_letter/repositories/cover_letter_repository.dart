@@ -4,33 +4,19 @@ import 'dart:io';
 
 import 'package:path/path.dart' as p;
 
-import '../../../core/storage/json_storage_service.dart';
+import '../../../core/storage/application_storage_service.dart';
 import '../../../core/storage/profile_storage_service.dart';
 import '../models/cover_letter.dart';
 
 // SECTION: Application text and independent signature storage
 class CoverLetterRepository {
   final ProfileStorageService profile;
-  final JsonStorageService json;
-  CoverLetterRepository(this.profile, this.json);
-  File get _application => profile.storagePaths.applicationFile;
+  final ApplicationStorageService application;
+  CoverLetterRepository(this.profile, this.application);
   Directory get _media => profile.storagePaths.profileMediaDirectory;
-
-  Future<Map<String, dynamic>> _read() async {
-    final data = await json.read(_application) ?? {'schemaVersion': 1};
-    if (data['schemaVersion'] != 1) {
-      throw const FormatException('Unknown application schema');
-    }
-    return data;
-  }
-
   Future<String> loadText() async =>
-      (await _read())['coverLetter'] as String? ?? '';
-  Future<void> saveText(String text) async {
-    final data = await _read();
-    data['coverLetter'] = text;
-    await json.write(_application, data);
-  }
+      await application.read('coverLetter') as String? ?? '';
+  Future<void> saveText(String text) => application.write('coverLetter', text);
 
   Directory _folder(String key) {
     if (!RegExp(r'^signature_[a-zA-Z0-9_-]+$').hasMatch(key)) {

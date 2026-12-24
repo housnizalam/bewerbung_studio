@@ -1,4 +1,5 @@
-import 'package:pdf/pdf.dart';
+import '../theme/document_style.dart';
+
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../features/languages/models/language.dart';
@@ -9,7 +10,10 @@ import '../../features/languages/models/language_level.dart';
 // ==================================================
 
 abstract final class LanguagesBlock {
-  static List<pw.Widget> build({required List<Language> languages}) {
+  static List<pw.Widget> build({
+    DocumentStyle style = const DocumentStyle(),
+    required List<Language> languages,
+  }) {
     final activeLanguages = languages
         .where((language) => language.isActive)
         .toList();
@@ -29,17 +33,17 @@ abstract final class LanguagesBlock {
 
           children: [
             pw.Text(
-              'Sprachkenntnisse',
+              style.label('Sprachkenntnisse', 'Languages'),
 
-              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+              style: style.heading,
             ),
 
-            pw.SizedBox(height: 12),
+            pw.SizedBox(height: DocumentStyle.headingGap),
 
             // SECTION: Language Entries
-            ...activeLanguages.map(_buildLanguageRow),
+            ...activeLanguages.map((item) => _buildLanguageRow(item, style)),
 
-            pw.SizedBox(height: 24),
+            pw.SizedBox(height: DocumentStyle.sectionGap),
           ],
         ),
       ),
@@ -50,7 +54,7 @@ abstract final class LanguagesBlock {
   // SECTION: Language Row
   // ==================================================
 
-  static pw.Widget _buildLanguageRow(Language language) {
+  static pw.Widget _buildLanguageRow(Language language, DocumentStyle style) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 6),
 
@@ -73,9 +77,9 @@ abstract final class LanguagesBlock {
           pw.SizedBox(width: 12),
 
           pw.Text(
-            _levelLabel(language.level),
+            _levelLabel(language.level, style),
 
-            style: const pw.TextStyle(color: PdfColors.grey700),
+            style: const pw.TextStyle(color: DocumentStyle.muted),
           ),
         ],
       ),
@@ -86,7 +90,7 @@ abstract final class LanguagesBlock {
   // SECTION: German Document Level Labels
   // ==================================================
 
-  static String _levelLabel(LanguageLevel level) {
+  static String _levelLabel(LanguageLevel level, DocumentStyle style) {
     return switch (level) {
       LanguageLevel.a1 => 'A1',
       LanguageLevel.a2 => 'A2',
@@ -94,7 +98,7 @@ abstract final class LanguagesBlock {
       LanguageLevel.b2 => 'B2',
       LanguageLevel.c1 => 'C1',
       LanguageLevel.c2 => 'C2',
-      LanguageLevel.native => 'Muttersprache',
+      LanguageLevel.native => style.label('Muttersprache', 'Native'),
     };
   }
 }

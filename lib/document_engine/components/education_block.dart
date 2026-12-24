@@ -1,3 +1,5 @@
+import '../theme/document_style.dart';
+
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../features/education/models/education_entry.dart';
@@ -10,7 +12,10 @@ import 'experience_entry.dart';
 // ==================================================
 
 abstract final class EducationBlock {
-  static List<pw.Widget> build({required List<EducationEntry> entries}) {
+  static List<pw.Widget> build({
+    DocumentStyle style = const DocumentStyle(),
+    required List<EducationEntry> entries,
+  }) {
     final activeEntries = entries.where((entry) => entry.isActive).toList();
 
     if (activeEntries.isEmpty) {
@@ -30,14 +35,14 @@ abstract final class EducationBlock {
 
           children: [
             pw.Text(
-              'Ausbildung & Weiterbildung',
+              style.label('Ausbildung & Weiterbildung', 'Education & Training'),
 
-              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+              style: style.heading,
             ),
 
-            pw.SizedBox(height: 12),
+            pw.SizedBox(height: DocumentStyle.headingGap),
 
-            _buildEntry(activeEntries.first),
+            _buildEntry(activeEntries.first, style),
           ],
         ),
       ),
@@ -45,7 +50,7 @@ abstract final class EducationBlock {
       // ==================================================
       // SECTION: Remaining Education Entries
       // ==================================================
-      ...activeEntries.skip(1).map(_buildEntry),
+      ...activeEntries.skip(1).map((item) => _buildEntry(item, style)),
     ];
   }
 
@@ -53,7 +58,7 @@ abstract final class EducationBlock {
   // SECTION: Education Entry Mapping
   // ==================================================
 
-  static pw.Widget _buildEntry(EducationEntry entry) {
+  static pw.Widget _buildEntry(EducationEntry entry, DocumentStyle style) {
     final institution = [
       entry.institution,
       if (entry.location.trim().isNotEmpty) entry.location,
@@ -61,11 +66,13 @@ abstract final class EducationBlock {
 
     final start = entry.startDate.toDisplayString();
 
-    final end = entry.endDate?.toDisplayString() ?? 'Heute';
+    final end =
+        entry.endDate?.toDisplayString() ?? style.label('Heute', 'Present');
 
     final period = '$start – $end';
 
     return ExperienceEntry.build(
+      style: style,
       title: entry.title,
       company: institution,
       period: period,

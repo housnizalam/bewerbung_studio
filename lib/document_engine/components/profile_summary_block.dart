@@ -1,4 +1,5 @@
-import 'package:pdf/pdf.dart';
+import '../theme/document_style.dart';
+
 import 'package:pdf/widgets.dart' as pw;
 
 // ==================================================
@@ -10,7 +11,10 @@ abstract final class ProfileSummaryBlock {
   // SECTION: Profile Summary Layout
   // ==================================================
 
-  static List<pw.Widget> build({required String summary}) {
+  static List<pw.Widget> build({
+    DocumentStyle style = const DocumentStyle(),
+    required String summary,
+  }) {
     final content = summary.trim();
 
     if (content.isEmpty) {
@@ -25,29 +29,23 @@ abstract final class ProfileSummaryBlock {
           crossAxisAlignment: pw.CrossAxisAlignment.start,
 
           children: [
-            pw.Text(
-              'Kurzprofil',
-              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
-            ),
-
-            pw.SizedBox(height: 8),
-
-            pw.Divider(color: PdfColors.grey400),
+            pw.Text(style.label('Kurzprofil', 'Profile'), style: style.heading),
           ],
         ),
       ),
 
-      pw.SizedBox(height: 8),
+      pw.SizedBox(height: DocumentStyle.bodyGap),
 
       // SECTION: Summary Paragraphs
       for (final paragraph in content.split('\n'))
         if (paragraph.trim().isNotEmpty)
-          pw.Paragraph(
-            text: paragraph.trim(),
+          pw.Text(
+            paragraph.trim(),
+            overflow: pw.TextOverflow.span,
             style: const pw.TextStyle(
               fontSize: 11,
               lineSpacing: 4,
-              color: PdfColors.grey800,
+              color: DocumentStyle.ink,
             ),
           ),
 

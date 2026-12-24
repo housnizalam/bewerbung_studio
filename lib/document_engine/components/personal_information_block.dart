@@ -1,4 +1,5 @@
-import 'package:pdf/pdf.dart';
+import '../theme/document_style.dart';
+
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../features/personal_data/models/personal_data.dart';
@@ -10,6 +11,7 @@ import 'contact_information_block.dart';
 
 abstract final class PersonalInformationBlock {
   static pw.Widget build({
+    DocumentStyle style = const DocumentStyle(),
     required PersonalData data,
     pw.ImageProvider? photo,
   }) {
@@ -27,23 +29,17 @@ abstract final class PersonalInformationBlock {
 
             children: [
               if (data.fullName.isNotEmpty)
-                pw.Text(
-                  data.fullName,
-                  style: pw.TextStyle(
-                    fontSize: 24,
-                    fontWeight: pw.FontWeight.bold,
-                  ),
-                ),
+                pw.Text(data.fullName, style: style.title(24)),
 
               if (data.fullName.isNotEmpty && data.jobTitle.isNotEmpty)
-                pw.SizedBox(height: 8),
+                pw.SizedBox(height: DocumentStyle.bodyGap),
 
               if (data.jobTitle.isNotEmpty)
                 pw.Text(
                   data.jobTitle,
                   style: const pw.TextStyle(
                     fontSize: 16,
-                    color: PdfColors.grey700,
+                    color: DocumentStyle.muted,
                   ),
                 ),
 
@@ -62,7 +58,7 @@ abstract final class PersonalInformationBlock {
                   ].any((value) => value.trim().isNotEmpty)) ...[
                 pw.SizedBox(height: 16),
 
-                ContactInformationBlock.build(data: data),
+                ContactInformationBlock.build(data: data, style: style),
               ],
             ],
           ),

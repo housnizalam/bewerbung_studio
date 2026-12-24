@@ -218,6 +218,144 @@ abstract class AppLocalizations {
   /// **'Name und Unterschrift gespeichert.'**
   String get signatureSaved;
 
+  /// No description provided for @designTemplate.
+  ///
+  /// In de, this message translates to:
+  /// **'Dokumentvorlage'**
+  String get designTemplate;
+
+  /// No description provided for @designColor.
+  ///
+  /// In de, this message translates to:
+  /// **'Dokumentfarbe'**
+  String get designColor;
+
+  /// No description provided for @designReset.
+  ///
+  /// In de, this message translates to:
+  /// **'Standardfarbe wiederherstellen'**
+  String get designReset;
+
+  /// No description provided for @designHex.
+  ///
+  /// In de, this message translates to:
+  /// **'Hex-Farbe'**
+  String get designHex;
+
+  /// No description provided for @designHue.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbton'**
+  String get designHue;
+
+  /// No description provided for @designPreview.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschau ohne Zeugnisse'**
+  String get designPreview;
+
+  /// No description provided for @designCover.
+  ///
+  /// In de, this message translates to:
+  /// **'Deckblatt'**
+  String get designCover;
+
+  /// No description provided for @designNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Deckblatt'**
+  String get designNone;
+
+  /// No description provided for @designGenerated.
+  ///
+  /// In de, this message translates to:
+  /// **'Deckblatt der Vorlage'**
+  String get designGenerated;
+
+  /// No description provided for @designCustom.
+  ///
+  /// In de, this message translates to:
+  /// **'Eigenes Deckblatt'**
+  String get designCustom;
+
+  /// No description provided for @designImport.
+  ///
+  /// In de, this message translates to:
+  /// **'Datei auswählen'**
+  String get designImport;
+
+  /// No description provided for @designReplace.
+  ///
+  /// In de, this message translates to:
+  /// **'Ersetzen'**
+  String get designReplace;
+
+  /// No description provided for @designRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Entfernen'**
+  String get designRemove;
+
+  /// No description provided for @designTypes.
+  ///
+  /// In de, this message translates to:
+  /// **'PNG, JPG, JPEG oder einseitiges PDF in A4 (Hochformat).'**
+  String get designTypes;
+
+  /// No description provided for @designBadFile.
+  ///
+  /// In de, this message translates to:
+  /// **'Deckblatt nicht lesbar. Bitte eine gültige Datei auswählen.'**
+  String get designBadFile;
+
+  /// No description provided for @designPageCount.
+  ///
+  /// In de, this message translates to:
+  /// **'Das PDF muss genau eine Seite enthalten.'**
+  String get designPageCount;
+
+  /// No description provided for @designPageSize.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte ein PDF in A4-Hochformat wählen. Andere Formate können nicht verlustfrei angepasst werden.'**
+  String get designPageSize;
+
+  /// No description provided for @designSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Design gespeichert.'**
+  String get designSaved;
+
+  /// No description provided for @designLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Design konnte nicht geladen werden.'**
+  String get designLoadError;
+
+  /// No description provided for @designSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Design konnte nicht gespeichert werden.'**
+  String get designSaveError;
+
+  /// No description provided for @designUnsaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get designUnsaved;
+
+  /// No description provided for @designPick.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbe wählen'**
+  String get designPick;
+
+  /// No description provided for @designMissing.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte ein Deckblatt auswählen.'**
+  String get designMissing;
+
   /// No description provided for @design.
   ///
   /// In de, this message translates to:

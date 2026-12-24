@@ -1,5 +1,6 @@
+import '../theme/document_style.dart';
+
 import 'package:intl/intl.dart';
-import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../../features/personal_data/models/personal_data.dart';
@@ -13,7 +14,10 @@ abstract final class ContactInformationBlock {
   // SECTION: Contact Information Layout
   // ==================================================
 
-  static pw.Widget build({required PersonalData data}) {
+  static pw.Widget build({
+    DocumentStyle style = const DocumentStyle(),
+    required PersonalData data,
+  }) {
     final address = _buildAddress(data);
 
     return pw.Column(
@@ -22,21 +26,33 @@ abstract final class ContactInformationBlock {
       children: [
         if (data.birthDate != null)
           _buildContactItem(
-            label: 'Geburtsdatum',
+            label: style.label('Geburtsdatum', 'Date of birth'),
             value: DateFormat('dd.MM.yyyy').format(data.birthDate!),
           ),
 
         if (address.isNotEmpty)
-          _buildContactItem(label: 'Adresse', value: address),
+          _buildContactItem(
+            label: style.label('Adresse', 'Address'),
+            value: address,
+          ),
 
         if (data.phone.trim().isNotEmpty)
-          _buildContactItem(label: 'Telefon', value: data.phone),
+          _buildContactItem(
+            label: style.label('Telefon', 'Phone'),
+            value: data.phone,
+          ),
 
         if (data.email.trim().isNotEmpty)
-          _buildContactItem(label: 'E-Mail', value: data.email),
+          _buildContactItem(
+            label: style.label('E-Mail', 'Email'),
+            value: data.email,
+          ),
 
         if (data.website.trim().isNotEmpty)
-          _buildContactItem(label: 'Webseite', value: data.website),
+          _buildContactItem(
+            label: style.label('Webseite', 'Website'),
+            value: data.website,
+          ),
 
         if (data.linkedIn.trim().isNotEmpty)
           _buildContactItem(label: 'LinkedIn', value: data.linkedIn),
@@ -58,18 +74,14 @@ abstract final class ContactInformationBlock {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 6),
 
-      child: pw.Column(
+      child: pw.Row(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
-
         children: [
-          pw.Text(
-            label,
-            style: const pw.TextStyle(fontSize: 9, color: PdfColors.grey700),
+          pw.SizedBox(
+            width: 88,
+            child: pw.Text(label, style: DocumentStyle.detail),
           ),
-
-          pw.SizedBox(height: 2),
-
-          pw.Text(value, style: const pw.TextStyle(fontSize: 11)),
+          pw.Expanded(child: pw.Text(value, style: DocumentStyle.body)),
         ],
       ),
     );

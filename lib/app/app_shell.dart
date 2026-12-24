@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/theme/app_colors.dart';
 import '../features/cover_letter/pages/cover_letter_page.dart';
+import '../features/design/pages/design_page.dart';
 import '../core/theme/app_dimensions.dart';
 import '../l10n/app_localizations.dart';
 import 'navigation/app_destination.dart';
@@ -86,6 +87,9 @@ class _AppShellState extends State<AppShell> {
       return const PdfExportPage();
     }
 
+    if (_selectedDestination == AppDestination.design) {
+      return const DesignPage();
+    }
     if (_selectedDestination == AppDestination.application) {
       return const CoverLetterPage();
     }

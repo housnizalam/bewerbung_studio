@@ -75,6 +75,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signatureSaved => 'Name and signature saved.';
 
   @override
+  String get designTemplate => 'Document template';
+
+  @override
+  String get designColor => 'Document color';
+
+  @override
+  String get designReset => 'Reset to default color';
+
+  @override
+  String get designHex => 'Hex color';
+
+  @override
+  String get designHue => 'Hue';
+
+  @override
+  String get designPreview => 'Preview without certificates';
+
+  @override
+  String get designCover => 'Cover page';
+
+  @override
+  String get designNone => 'No cover page';
+
+  @override
+  String get designGenerated => 'Template cover page';
+
+  @override
+  String get designCustom => 'Custom cover page';
+
+  @override
+  String get designImport => 'Select file';
+
+  @override
+  String get designReplace => 'Replace';
+
+  @override
+  String get designRemove => 'Remove';
+
+  @override
+  String get designTypes => 'PNG, JPG, JPEG or single-page portrait A4 PDF.';
+
+  @override
+  String get designBadFile =>
+      'Cannot read the cover page. Select a valid file.';
+
+  @override
+  String get designPageCount => 'The PDF must contain exactly one page.';
+
+  @override
+  String get designPageSize =>
+      'Choose a portrait A4 PDF. Other formats cannot be safely resized without altering the content.';
+
+  @override
+  String get designSaved => 'Design saved.';
+
+  @override
+  String get designLoadError => 'Could not load the design.';
+
+  @override
+  String get designSaveError => 'Could not save the design.';
+
+  @override
+  String get designUnsaved => 'Unsaved changes';
+
+  @override
+  String get designPick => 'Choose color';
+
+  @override
+  String get designMissing => 'Select a cover file.';
+
+  @override
   String get design => 'Design';
 
   @override

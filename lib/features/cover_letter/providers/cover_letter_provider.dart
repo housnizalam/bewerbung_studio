@@ -8,7 +8,7 @@ import '../repositories/cover_letter_repository.dart';
 final coverLetterRepositoryProvider = Provider(
   (ref) => CoverLetterRepository(
     ref.watch(profileStorageProvider),
-    ref.watch(jsonStorageProvider),
+    ref.watch(applicationStorageProvider),
   ),
 );
 

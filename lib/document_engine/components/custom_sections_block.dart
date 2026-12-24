@@ -1,3 +1,5 @@
+import '../theme/document_style.dart';
+
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
@@ -8,10 +10,11 @@ abstract final class CustomSectionsBlock {
   static const _bodyStyle = pw.TextStyle(
     fontSize: 11,
     lineSpacing: 4,
-    color: PdfColors.grey800,
+    color: DocumentStyle.ink,
   );
 
   static List<pw.Widget> build({
+    DocumentStyle style = const DocumentStyle(),
     required List<CustomSection> sections,
     String languageCode = 'de',
     pw.EdgeInsets? margin,
@@ -25,17 +28,13 @@ abstract final class CustomSectionsBlock {
         if (first) ...[
           pw.Text(
             languageCode == 'en' ? 'Additional Information' : 'Weitere Angaben',
-            style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
+            style: style.heading,
           ),
           pw.SizedBox(height: 16),
         ],
         pw.Text(
           section.title,
-          style: pw.TextStyle(
-            fontSize: 14,
-            fontWeight: pw.FontWeight.bold,
-            color: PdfColors.blue800,
-          ),
+          style: style.subheading,
           overflow: pw.TextOverflow.span,
         ),
       ];
@@ -45,7 +44,7 @@ abstract final class CustomSectionsBlock {
           .replaceAll('\r', '\n');
       final body = <pw.Widget>[
         if (lines.isNotEmpty) ...[
-          pw.SizedBox(height: 8),
+          pw.SizedBox(height: DocumentStyle.bodyGap),
           for (final line in lines.split('\n'))
             if (line.trim().isEmpty)
               pw.SizedBox(height: 15)
@@ -127,8 +126,8 @@ class _SectionBreak extends pw.NewPage {
   @override
   bool newPageNeeded(double availableSpace) {
     if (availableSpace >= _capacity - 0.0001) return false;
-    if (availableSpace < _required + 24) return true;
-    _spacing = 24;
+    if (availableSpace < _required + DocumentStyle.sectionGap) return true;
+    _spacing = DocumentStyle.sectionGap;
     return false;
   }
 

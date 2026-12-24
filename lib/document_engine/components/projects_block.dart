@@ -1,3 +1,5 @@
+import '../theme/document_style.dart';
+
 import 'dart:typed_data';
 
 import 'package:pdf/widgets.dart' as pw;
@@ -12,6 +14,7 @@ import 'project_document_entry.dart';
 
 abstract final class ProjectsBlock {
   static List<pw.Widget> build({
+    DocumentStyle style = const DocumentStyle(),
     required List<ProjectEntry> projects,
     Map<String, Uint8List> projectImages = const {},
   }) {
@@ -35,17 +38,14 @@ abstract final class ProjectsBlock {
           crossAxisAlignment: pw.CrossAxisAlignment.start,
 
           children: [
-            pw.SizedBox(height: 24),
+            pw.SizedBox(height: DocumentStyle.sectionGap),
 
-            pw.Text(
-              'Projekte',
-
-              style: pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold),
-            ),
+            pw.Text(style.label('Projekte', 'Projects'), style: style.heading),
 
             pw.SizedBox(height: 16),
 
             ProjectDocumentEntry.build(
+              style: style,
               project: activeProjects.first,
 
               imageBytes: projectImages[activeProjects.first.id],
@@ -64,6 +64,7 @@ abstract final class ProjectsBlock {
               canSpan: false,
 
               child: ProjectDocumentEntry.build(
+                style: style,
                 project: project,
 
                 imageBytes: projectImages[project.id],

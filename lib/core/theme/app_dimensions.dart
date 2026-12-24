@@ -39,6 +39,11 @@ abstract final class AppDimensions {
   static const double formTwoColumnBreakpoint = 600;
 
   // ==================================================
+  // SECTION: Document design controls
+  static const double designControlsWidth = 370;
+  static const double designSplitBreakpoint = 780;
+  static const double colorPanelHeight = 180;
+
   // SECTION: Profile Photo Layout
   // ==================================================
 
