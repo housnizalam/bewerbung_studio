@@ -13,6 +13,7 @@
 - Use centralized AppTheme/AppColors/AppDimensions and shared widgets; keep UI and PDF design separate. Localize UI strings in both German and English; do not hardcode new user-visible strings.
 - Follow existing English naming and searchable SECTION comments. Keep responsibilities focused and refactor only when justified.
 - Preserve saved/draft separation, explicit Speichern/Discard, active state and manual ordering. Export only saved active entries in their intended order; don't duplicate professional data across applications.
+- Use saved isActive flags and manual order for professional data. Keep the current cover letter in application.json and the reusable signing identity in the profile. Treat original and processed signature images as private data.
 - Maintain safe serialized JSON writes and managed file references; don't remove files still referenced by saved state. Do not commit real CVs, certificates, photos, credentials or runtime profile files.
 
 ## Verification and handoff

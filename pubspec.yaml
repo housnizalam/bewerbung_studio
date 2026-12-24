@@ -37,6 +37,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: any
+  image: ^4.13.1
   pdf: ^3.13.1
   printing: ^5.15.1
   pdf_combiner: ^6.3.0

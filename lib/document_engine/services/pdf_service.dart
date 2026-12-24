@@ -1,3 +1,5 @@
+import '../components/cover_letter_document.dart';
+
 import 'dart:typed_data';
 
 import '../../features/personal_data/models/personal_data.dart';
@@ -33,6 +35,10 @@ class PdfService {
 
   Future<Uint8List> generatePrototype({
     required PersonalData personalData,
+    String coverLetter = '',
+    void Function(int)? onLetterPages,
+    String signatureName = '',
+    Uint8List? signaturePng,
     required List<Skill> skills,
     List<Language> languages = const [],
     List<WorkExperience> experiences = const [],
@@ -53,6 +59,15 @@ class PdfService {
     const margin = pw.EdgeInsets.all(2 * PdfPageFormat.cm);
     const footer = DocumentFooter.build;
 
+    // SECTION: Letter precedes the professional document
+    final letterPages = CoverLetterDocument.add(
+      document,
+      theme,
+      text: coverLetter,
+      name: signatureName,
+      signature: signaturePng,
+    );
+    onLetterPages?.call(letterPages);
     document.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4,

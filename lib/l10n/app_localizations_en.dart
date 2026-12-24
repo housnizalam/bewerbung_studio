@@ -19,7 +19,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myData => 'My Data';
 
   @override
-  String get application => 'Application';
+  String get application => 'Cover Letter';
+
+  @override
+  String get letterHint =>
+      'Type or paste your letter here. Your signature and name are added automatically.';
+
+  @override
+  String get letterUnsaved => 'Unsaved changes';
+
+  @override
+  String get letterSaved => 'Cover letter saved.';
+
+  @override
+  String get letterLoadError => 'Unable to load the cover letter or signature.';
+
+  @override
+  String get letterSaveError => 'Unable to save. Please try again.';
+
+  @override
+  String get letterOverflow =>
+      'Your cover letter spans multiple A4 pages. Preview and PDF export include the full text.';
+
+  @override
+  String get signatureSettings => 'Name and signature';
+
+  @override
+  String get signatureName => 'Signing name';
+
+  @override
+  String get signatureHint =>
+      'Saved separately and used for every cover letter.';
+
+  @override
+  String get signatureImport => 'Import signature';
+
+  @override
+  String get signatureReplace => 'Replace image';
+
+  @override
+  String get signatureRemove => 'Remove image';
+
+  @override
+  String get signatureThreshold => 'Background removal threshold';
+
+  @override
+  String get signatureError =>
+      'No readable signature. Choose a PNG or JPEG with visible strokes or raise the threshold.';
+
+  @override
+  String get signatureMissing =>
+      'The signature could not be loaded. Replace or remove the image.';
+
+  @override
+  String get signatureSaved => 'Name and signature saved.';
 
   @override
   String get design => 'Design';

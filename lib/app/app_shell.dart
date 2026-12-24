@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../core/theme/app_colors.dart';
+import '../features/cover_letter/pages/cover_letter_page.dart';
 import '../core/theme/app_dimensions.dart';
 import '../l10n/app_localizations.dart';
 import 'navigation/app_destination.dart';
@@ -83,6 +84,10 @@ class _AppShellState extends State<AppShell> {
   Widget _buildPageContent(BuildContext context) {
     if (_selectedDestination == AppDestination.exportPdf) {
       return const PdfExportPage();
+    }
+
+    if (_selectedDestination == AppDestination.application) {
+      return const CoverLetterPage();
     }
 
     if (_selectedDestination == AppDestination.myData) {

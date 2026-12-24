@@ -1,3 +1,6 @@
+import '../../cover_letter/models/cover_letter.dart';
+import '../../cover_letter/providers/cover_letter_provider.dart';
+
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -39,7 +42,7 @@ class PdfExportPage extends ConsumerStatefulWidget {
 class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   final _exportService = PdfExportService();
 
-  late Future<Uint8List> _documentFuture;
+  late Future<({Uint8List bytes, bool multiple})> _documentFuture;
   String? _pdfLanguage;
 
   bool _isSaving = false;
@@ -62,7 +65,9 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   // SECTION: Merged PDF Prototype
   // ==================================================
 
-  Future<Uint8List> _generateMergedPrototype(String language) async {
+  Future<({Uint8List bytes, bool multiple})> _generateMergedPrototype(
+    String language,
+  ) async {
     final pdfService = PdfService();
     final mergeService = PdfMergeService();
 
@@ -195,7 +200,19 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     // SECTION: Generate Main Document
     // ==================================================
     final sections = await ref.read(customSectionsProvider.future);
+    if (!mounted) throw StateError('Export closed');
+    final letter = (await ref.read(coverLetterProvider.future)).saved;
+    if (!mounted) throw StateError('Export closed');
+    final signature = letter.trim().isEmpty
+        ? null
+        : await ref.read(signatureProvider.future);
+    if (signature?.missing == true) throw const SignatureUnavailable();
+    var multiple = false;
     final mainDocument = await pdfService.generatePrototype(
+      onLetterPages: (pages) => multiple = pages > 1,
+      coverLetter: letter,
+      signatureName: signature?.name ?? '',
+      signaturePng: signature?.png,
       personalData: personalData,
 
       skills: activeSkills,
@@ -230,7 +247,7 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
         throw CertificateReadException(item.displayTitle);
       }
     }
-    if (attachments.isEmpty) return mainDocument;
+    if (attachments.isEmpty) return (bytes: mainDocument, multiple: multiple);
     expected += await CertificateDocument.pageCount(mainDocument);
     final merged = await mergeService.merge(
       mainDocument: mainDocument,
@@ -239,7 +256,7 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     if (await CertificateDocument.pageCount(merged) != expected) {
       throw StateError('Incomplete PDF');
     }
-    return merged;
+    return (bytes: merged, multiple: multiple);
   }
 
   // ==================================================
@@ -291,12 +308,20 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return FutureBuilder<Uint8List>(
+    return FutureBuilder<({Uint8List bytes, bool multiple})>(
       key: ValueKey(_pdfLanguage),
       future: _documentFuture,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
           final error = snapshot.error;
+          if (error is SignatureUnavailable) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(AppDimensions.spacingLg),
+                child: Text(l10n.signatureMissing, textAlign: TextAlign.center),
+              ),
+            );
+          }
           return Center(
             child: Text(
               error is CertificateReadException
@@ -319,10 +344,15 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
           );
         }
 
-        final bytes = snapshot.data!;
+        final bytes = snapshot.requireData.bytes;
 
         return Column(
           children: [
+            if (snapshot.requireData.multiple)
+              Padding(
+                padding: const EdgeInsets.all(AppDimensions.spacingSm),
+                child: Text(l10n.letterOverflow, textAlign: TextAlign.center),
+              ),
             Expanded(child: _buildPreview(bytes)),
 
             _buildExportToolbar(context, bytes),

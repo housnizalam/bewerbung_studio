@@ -19,7 +19,63 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myData => 'Meine Daten';
 
   @override
-  String get application => 'Bewerbung';
+  String get application => 'Anschreiben';
+
+  @override
+  String get letterHint =>
+      'Anschreiben hier eingeben oder einfügen. Name und Unterschrift werden automatisch ergänzt.';
+
+  @override
+  String get letterUnsaved => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get letterSaved => 'Anschreiben gespeichert.';
+
+  @override
+  String get letterLoadError =>
+      'Anschreiben oder Unterschrift konnte nicht geladen werden.';
+
+  @override
+  String get letterSaveError =>
+      'Speichern fehlgeschlagen. Bitte erneut versuchen.';
+
+  @override
+  String get letterOverflow =>
+      'Das Anschreiben umfasst mehrere A4-Seiten. Vorschau und PDF-Export enthalten den vollständigen Text.';
+
+  @override
+  String get signatureSettings => 'Name und Unterschrift';
+
+  @override
+  String get signatureName => 'Name unter dem Anschreiben';
+
+  @override
+  String get signatureHint =>
+      'Wird separat gespeichert und für jedes Anschreiben verwendet.';
+
+  @override
+  String get signatureImport => 'Unterschrift importieren';
+
+  @override
+  String get signatureReplace => 'Bild ersetzen';
+
+  @override
+  String get signatureRemove => 'Bild entfernen';
+
+  @override
+  String get signatureThreshold =>
+      'Schwellenwert für die Hintergrundentfernung';
+
+  @override
+  String get signatureError =>
+      'Keine lesbare Unterschrift. Bitte ein PNG- oder JPEG-Bild mit sichtbaren Linien wählen oder den Schwellenwert erhöhen.';
+
+  @override
+  String get signatureMissing =>
+      'Die Unterschrift konnte nicht geladen werden. Bitte ersetzen oder entfernen Sie das Bild.';
+
+  @override
+  String get signatureSaved => 'Name und Unterschrift gespeichert.';
 
   @override
   String get design => 'Design';

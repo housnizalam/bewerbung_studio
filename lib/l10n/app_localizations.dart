@@ -119,8 +119,104 @@ abstract class AppLocalizations {
   /// No description provided for @application.
   ///
   /// In de, this message translates to:
-  /// **'Bewerbung'**
+  /// **'Anschreiben'**
   String get application;
+
+  /// No description provided for @letterHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Anschreiben hier eingeben oder einfügen. Name und Unterschrift werden automatisch ergänzt.'**
+  String get letterHint;
+
+  /// No description provided for @letterUnsaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get letterUnsaved;
+
+  /// No description provided for @letterSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Anschreiben gespeichert.'**
+  String get letterSaved;
+
+  /// No description provided for @letterLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Anschreiben oder Unterschrift konnte nicht geladen werden.'**
+  String get letterLoadError;
+
+  /// No description provided for @letterSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Speichern fehlgeschlagen. Bitte erneut versuchen.'**
+  String get letterSaveError;
+
+  /// No description provided for @letterOverflow.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Anschreiben umfasst mehrere A4-Seiten. Vorschau und PDF-Export enthalten den vollständigen Text.'**
+  String get letterOverflow;
+
+  /// No description provided for @signatureSettings.
+  ///
+  /// In de, this message translates to:
+  /// **'Name und Unterschrift'**
+  String get signatureSettings;
+
+  /// No description provided for @signatureName.
+  ///
+  /// In de, this message translates to:
+  /// **'Name unter dem Anschreiben'**
+  String get signatureName;
+
+  /// No description provided for @signatureHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Wird separat gespeichert und für jedes Anschreiben verwendet.'**
+  String get signatureHint;
+
+  /// No description provided for @signatureImport.
+  ///
+  /// In de, this message translates to:
+  /// **'Unterschrift importieren'**
+  String get signatureImport;
+
+  /// No description provided for @signatureReplace.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild ersetzen'**
+  String get signatureReplace;
+
+  /// No description provided for @signatureRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild entfernen'**
+  String get signatureRemove;
+
+  /// No description provided for @signatureThreshold.
+  ///
+  /// In de, this message translates to:
+  /// **'Schwellenwert für die Hintergrundentfernung'**
+  String get signatureThreshold;
+
+  /// No description provided for @signatureError.
+  ///
+  /// In de, this message translates to:
+  /// **'Keine lesbare Unterschrift. Bitte ein PNG- oder JPEG-Bild mit sichtbaren Linien wählen oder den Schwellenwert erhöhen.'**
+  String get signatureError;
+
+  /// No description provided for @signatureMissing.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Unterschrift konnte nicht geladen werden. Bitte ersetzen oder entfernen Sie das Bild.'**
+  String get signatureMissing;
+
+  /// No description provided for @signatureSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Name und Unterschrift gespeichert.'**
+  String get signatureSaved;
 
   /// No description provided for @design.
   ///
