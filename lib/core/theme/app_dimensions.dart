@@ -47,6 +47,13 @@ abstract final class AppDimensions {
   static const double profilePhotoBreakpoint = 760;
 
   // ==================================================
+  // SECTION: Project Image Layout
+  // ==================================================
+
+  static const double projectImagePreviewHeight = 320;
+  static const double projectDialogImagePreviewHeight = 180;
+
+  // ==================================================
   // SECTION: Form Content Constraints
   // ==================================================
 

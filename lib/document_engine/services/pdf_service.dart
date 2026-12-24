@@ -17,6 +17,8 @@ import '../../features/languages/models/language.dart';
 import '../components/languages_block.dart';
 import '../../features/education/models/education_entry.dart';
 import '../components/education_block.dart';
+import '../../features/projects/models/project_entry.dart';
+import '../components/projects_block.dart';
 
 // ==================================================
 // SECTION: PDF Generation Service
@@ -33,6 +35,8 @@ class PdfService {
     List<Language> languages = const [],
     List<WorkExperience> experiences = const [],
     List<EducationEntry> educationEntries = const [],
+    List<ProjectEntry> projects = const [],
+    Map<String, Uint8List> projectImages = const {},
     Uint8List? photoBytes,
   }) async {
     final theme = await DocumentTheme.create();
@@ -93,6 +97,14 @@ class PdfService {
           // SECTION: Education & Training
           // ==================================================
           ...EducationBlock.build(entries: educationEntries),
+
+          // ==================================================
+          // SECTION: Projects
+          // ==================================================
+          ...ProjectsBlock.build(
+            projects: projects,
+            projectImages: projectImages,
+          ),
         ],
       ),
     );

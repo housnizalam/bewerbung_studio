@@ -197,5 +197,51 @@
 },
 "educationDiscardTitle": "Änderungen verwerfen?",
 "educationDiscardConfirm": "Verwerfen",
-"educationRetry": "Erneut versuchen"
+"educationRetry": "Erneut versuchen",
+"projectImageDialogTitle": "Projektbild anpassen",
+"projectImageLandscape": "Querformat",
+"projectImagePortrait": "Hochformat",
+"projectImageSquare": "Quadratisch",
+"projectImageCropHint": "Das Bild wird mittig zugeschnitten.",
+"projectImageProcessError": "Das Bild konnte nicht verarbeitet werden.",
+"projectsAddTitle": "Projekt hinzufügen",
+"projectsEditTitle": "Projekt bearbeiten",
+"projectName": "Projektname",
+"projectNameRequired": "Bitte einen Projektnamen eingeben.",
+"projectDescription": "Beschreibung",
+"projectTechnologies": "Technologien",
+"projectUrl": "Projektlink",
+"projectImage": "Projektbild",
+"projectImageEmpty": "Kein Projektbild vorhanden.",
+"projectImageChoose": "Bild auswählen",
+"projectImageReplace": "Bild ersetzen",
+"projectImageRemove": "Bild entfernen",
+"projectImagePickError": "Das Bild konnte nicht geöffnet werden.",
+"projectImageUnavailable": "Die Bildvorschau ist nicht verfügbar.",
+"projectsEmpty": "Noch keine Projekte vorhanden.",
+"projectsActivate": "Aktivieren",
+"projectsDeactivate": "Deaktivieren",
+"projectsEdit": "Bearbeiten",
+"projectsDelete": "Löschen",
+"projectsPageTitle": "Projekte",
+"projectsTotal": "Gesamt",
+"projectsActive": "Aktiv",
+"projectsInactive": "Inaktiv",
+"projectsUnsavedChanges": "Nicht gespeicherte Änderungen",
+"projectsLoadError": "Die Projekte konnten nicht geladen werden.",
+"projectsRetry": "Erneut versuchen",
+"projectsSaved": "Projekte erfolgreich gespeichert.",
+"projectsSaveError": "Die Projekte konnten nicht gespeichert werden.",
+"projectsUpdateError": "Das Projekt konnte nicht übernommen werden.",
+"projectsDeleteTitle": "Projekt löschen?",
+"projectsDeleteMessage": "Möchten Sie „{name}“ wirklich löschen?",
+"@projectsDeleteMessage": {
+  "placeholders": {
+    "name": {
+      "type": "String"
+    }
+  }
+},
+"projectsDiscardTitle": "Änderungen verwerfen?",
+"projectsDiscardConfirm": "Verwerfen"
 }

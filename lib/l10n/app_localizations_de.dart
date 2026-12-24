@@ -542,4 +542,126 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get educationRetry => 'Erneut versuchen';
+
+  @override
+  String get projectImageDialogTitle => 'Projektbild anpassen';
+
+  @override
+  String get projectImageLandscape => 'Querformat';
+
+  @override
+  String get projectImagePortrait => 'Hochformat';
+
+  @override
+  String get projectImageSquare => 'Quadratisch';
+
+  @override
+  String get projectImageCropHint => 'Das Bild wird mittig zugeschnitten.';
+
+  @override
+  String get projectImageProcessError =>
+      'Das Bild konnte nicht verarbeitet werden.';
+
+  @override
+  String get projectsAddTitle => 'Projekt hinzufügen';
+
+  @override
+  String get projectsEditTitle => 'Projekt bearbeiten';
+
+  @override
+  String get projectName => 'Projektname';
+
+  @override
+  String get projectNameRequired => 'Bitte einen Projektnamen eingeben.';
+
+  @override
+  String get projectDescription => 'Beschreibung';
+
+  @override
+  String get projectTechnologies => 'Technologien';
+
+  @override
+  String get projectUrl => 'Projektlink';
+
+  @override
+  String get projectImage => 'Projektbild';
+
+  @override
+  String get projectImageEmpty => 'Kein Projektbild vorhanden.';
+
+  @override
+  String get projectImageChoose => 'Bild auswählen';
+
+  @override
+  String get projectImageReplace => 'Bild ersetzen';
+
+  @override
+  String get projectImageRemove => 'Bild entfernen';
+
+  @override
+  String get projectImagePickError => 'Das Bild konnte nicht geöffnet werden.';
+
+  @override
+  String get projectImageUnavailable => 'Die Bildvorschau ist nicht verfügbar.';
+
+  @override
+  String get projectsEmpty => 'Noch keine Projekte vorhanden.';
+
+  @override
+  String get projectsActivate => 'Aktivieren';
+
+  @override
+  String get projectsDeactivate => 'Deaktivieren';
+
+  @override
+  String get projectsEdit => 'Bearbeiten';
+
+  @override
+  String get projectsDelete => 'Löschen';
+
+  @override
+  String get projectsPageTitle => 'Projekte';
+
+  @override
+  String get projectsTotal => 'Gesamt';
+
+  @override
+  String get projectsActive => 'Aktiv';
+
+  @override
+  String get projectsInactive => 'Inaktiv';
+
+  @override
+  String get projectsUnsavedChanges => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get projectsLoadError => 'Die Projekte konnten nicht geladen werden.';
+
+  @override
+  String get projectsRetry => 'Erneut versuchen';
+
+  @override
+  String get projectsSaved => 'Projekte erfolgreich gespeichert.';
+
+  @override
+  String get projectsSaveError =>
+      'Die Projekte konnten nicht gespeichert werden.';
+
+  @override
+  String get projectsUpdateError =>
+      'Das Projekt konnte nicht übernommen werden.';
+
+  @override
+  String get projectsDeleteTitle => 'Projekt löschen?';
+
+  @override
+  String projectsDeleteMessage(String name) {
+    return 'Möchten Sie „$name“ wirklich löschen?';
+  }
+
+  @override
+  String get projectsDiscardTitle => 'Änderungen verwerfen?';
+
+  @override
+  String get projectsDiscardConfirm => 'Verwerfen';
 }

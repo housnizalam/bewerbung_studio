@@ -1117,6 +1117,240 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Erneut versuchen'**
   String get educationRetry;
+
+  /// No description provided for @projectImageDialogTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Projektbild anpassen'**
+  String get projectImageDialogTitle;
+
+  /// No description provided for @projectImageLandscape.
+  ///
+  /// In de, this message translates to:
+  /// **'Querformat'**
+  String get projectImageLandscape;
+
+  /// No description provided for @projectImagePortrait.
+  ///
+  /// In de, this message translates to:
+  /// **'Hochformat'**
+  String get projectImagePortrait;
+
+  /// No description provided for @projectImageSquare.
+  ///
+  /// In de, this message translates to:
+  /// **'Quadratisch'**
+  String get projectImageSquare;
+
+  /// No description provided for @projectImageCropHint.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild wird mittig zugeschnitten.'**
+  String get projectImageCropHint;
+
+  /// No description provided for @projectImageProcessError.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild konnte nicht verarbeitet werden.'**
+  String get projectImageProcessError;
+
+  /// No description provided for @projectsAddTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Projekt hinzufügen'**
+  String get projectsAddTitle;
+
+  /// No description provided for @projectsEditTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Projekt bearbeiten'**
+  String get projectsEditTitle;
+
+  /// No description provided for @projectName.
+  ///
+  /// In de, this message translates to:
+  /// **'Projektname'**
+  String get projectName;
+
+  /// No description provided for @projectNameRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen Projektnamen eingeben.'**
+  String get projectNameRequired;
+
+  /// No description provided for @projectDescription.
+  ///
+  /// In de, this message translates to:
+  /// **'Beschreibung'**
+  String get projectDescription;
+
+  /// No description provided for @projectTechnologies.
+  ///
+  /// In de, this message translates to:
+  /// **'Technologien'**
+  String get projectTechnologies;
+
+  /// No description provided for @projectUrl.
+  ///
+  /// In de, this message translates to:
+  /// **'Projektlink'**
+  String get projectUrl;
+
+  /// No description provided for @projectImage.
+  ///
+  /// In de, this message translates to:
+  /// **'Projektbild'**
+  String get projectImage;
+
+  /// No description provided for @projectImageEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Kein Projektbild vorhanden.'**
+  String get projectImageEmpty;
+
+  /// No description provided for @projectImageChoose.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild auswählen'**
+  String get projectImageChoose;
+
+  /// No description provided for @projectImageReplace.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild ersetzen'**
+  String get projectImageReplace;
+
+  /// No description provided for @projectImageRemove.
+  ///
+  /// In de, this message translates to:
+  /// **'Bild entfernen'**
+  String get projectImageRemove;
+
+  /// No description provided for @projectImagePickError.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Bild konnte nicht geöffnet werden.'**
+  String get projectImagePickError;
+
+  /// No description provided for @projectImageUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Bildvorschau ist nicht verfügbar.'**
+  String get projectImageUnavailable;
+
+  /// No description provided for @projectsEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Projekte vorhanden.'**
+  String get projectsEmpty;
+
+  /// No description provided for @projectsActivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktivieren'**
+  String get projectsActivate;
+
+  /// No description provided for @projectsDeactivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Deaktivieren'**
+  String get projectsDeactivate;
+
+  /// No description provided for @projectsEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Bearbeiten'**
+  String get projectsEdit;
+
+  /// No description provided for @projectsDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get projectsDelete;
+
+  /// No description provided for @projectsPageTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Projekte'**
+  String get projectsPageTitle;
+
+  /// No description provided for @projectsTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get projectsTotal;
+
+  /// No description provided for @projectsActive.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktiv'**
+  String get projectsActive;
+
+  /// No description provided for @projectsInactive.
+  ///
+  /// In de, this message translates to:
+  /// **'Inaktiv'**
+  String get projectsInactive;
+
+  /// No description provided for @projectsUnsavedChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get projectsUnsavedChanges;
+
+  /// No description provided for @projectsLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Projekte konnten nicht geladen werden.'**
+  String get projectsLoadError;
+
+  /// No description provided for @projectsRetry.
+  ///
+  /// In de, this message translates to:
+  /// **'Erneut versuchen'**
+  String get projectsRetry;
+
+  /// No description provided for @projectsSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Projekte erfolgreich gespeichert.'**
+  String get projectsSaved;
+
+  /// No description provided for @projectsSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Projekte konnten nicht gespeichert werden.'**
+  String get projectsSaveError;
+
+  /// No description provided for @projectsUpdateError.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Projekt konnte nicht übernommen werden.'**
+  String get projectsUpdateError;
+
+  /// No description provided for @projectsDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Projekt löschen?'**
+  String get projectsDeleteTitle;
+
+  /// No description provided for @projectsDeleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Möchten Sie „{name}“ wirklich löschen?'**
+  String projectsDeleteMessage(String name);
+
+  /// No description provided for @projectsDiscardTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Änderungen verwerfen?'**
+  String get projectsDiscardTitle;
+
+  /// No description provided for @projectsDiscardConfirm.
+  ///
+  /// In de, this message translates to:
+  /// **'Verwerfen'**
+  String get projectsDiscardConfirm;
 }
 
 class _AppLocalizationsDelegate

@@ -19,6 +19,7 @@ import '../../skills/providers/skills_provider.dart';
 import '../../languages/providers/languages_provider.dart';
 import '../../work_experience/providers/work_experience_provider.dart';
 import '../../education/providers/education_provider.dart';
+import '../../projects/providers/projects_provider.dart';
 
 // ==================================================
 // SECTION: PDF Export Page
@@ -137,18 +138,64 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     final activeEducation = educationState.activeSavedEntries;
 
     // ==================================================
+    // SECTION: Load Saved Projects
+    // ==================================================
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    final projectsState = await ref.read(projectsProvider.future);
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    final activeProjects = projectsState.activeSavedProjects;
+
+    // ==================================================
+    // SECTION: Load Project Images
+    // ==================================================
+
+    final projectImages = <String, Uint8List>{};
+
+    for (final project in activeProjects) {
+      if (!mounted) {
+        throw StateError('PDF export page was closed.');
+      }
+
+      if (!project.hasImage) {
+        continue;
+      }
+
+      try {
+        final imageService = ref.read(projectImageServiceProvider);
+
+        final bytes = await imageService.readImage(project.imagePath);
+
+        projectImages[project.id] = bytes;
+      } catch (error) {
+        debugPrint('Project image loading failed: $error');
+      }
+    }
+
+    if (!mounted) {
+      throw StateError('PDF export page was closed.');
+    }
+
+    // ==================================================
     // SECTION: Generate Main Document
     // ==================================================
     final mainDocument = await pdfService.generatePrototype(
       personalData: personalData,
 
       skills: activeSkills,
-
       languages: activeLanguages,
-
       experiences: activeExperiences,
-
       educationEntries: activeEducation,
+
+      projects: activeProjects,
+      projectImages: projectImages,
 
       photoBytes: photoBytes,
     );

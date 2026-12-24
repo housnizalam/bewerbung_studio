@@ -30,6 +30,9 @@ import 'package:bewerbung_studio/features/education/pages/education_page.dart';
 
 import 'package:bewerbung_studio/features/personal_data/navigation/personal_data_section.dart';
 import 'package:bewerbung_studio/l10n/app_localizations.dart';
+import 'package:bewerbung_studio/features/projects/models/projects_state.dart';
+import 'package:bewerbung_studio/features/projects/providers/projects_provider.dart';
+import 'package:bewerbung_studio/features/projects/pages/projects_page.dart';
 
 // ==================================================
 // SECTION: Test Environment
@@ -113,6 +116,17 @@ class TestEducationNotifier extends EducationNotifier {
   }
 }
 
+// ==================================================
+// SECTION: Test Projects Notifier
+// ==================================================
+
+class TestProjectsNotifier extends ProjectsNotifier {
+  @override
+  Future<ProjectsState> build() async {
+    return ProjectsState.initial([]);
+  }
+}
+
 Widget createTestApp() {
   return ProviderScope(
     overrides: [
@@ -125,6 +139,8 @@ Widget createTestApp() {
       workExperienceProvider.overrideWith(TestWorkExperienceNotifier.new),
 
       educationProvider.overrideWith(TestEducationNotifier.new),
+
+      projectsProvider.overrideWith(TestProjectsNotifier.new),
     ],
 
     child: const BewerbungStudioApp(),
@@ -776,5 +792,27 @@ void main() {
     expect(state.hasUnsavedChanges, isTrue);
     expect(state.savedEntries.first.isActive, isTrue);
     expect(state.draftEntries.first.isActive, isFalse);
+  });
+
+  // ==================================================
+  // SECTION: Projects Navigation Test
+  // ==================================================
+
+  testWidgets('Opens the projects section', (tester) async {
+    await openPersonalData(tester);
+
+    await selectPersonalDataSection(tester, PersonalDataSection.projects);
+
+    expect(find.byType(ProjectsPage), findsOneWidget);
+
+    expect(find.text('Noch keine Projekte vorhanden.'), findsOneWidget);
+
+    // Return to personal data.
+
+    await selectPersonalDataSection(tester, PersonalDataSection.personal);
+
+    expect(find.byType(ProjectsPage), findsNothing);
+
+    expect(find.byType(MyDataPage), findsOneWidget);
   });
 }
