@@ -251,13 +251,13 @@ abstract class AppLocalizations {
   /// No description provided for @certificates.
   ///
   /// In de, this message translates to:
-  /// **'Zertifikate'**
+  /// **'Zeugnisse'**
   String get certificates;
 
   /// No description provided for @customSections.
   ///
   /// In de, this message translates to:
-  /// **'Weitere'**
+  /// **'Eigene Abschnitte'**
   String get customSections;
 
   /// No description provided for @contactDetails.
@@ -469,6 +469,270 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Das Bild darf maximal 20 MB groß sein.'**
   String get photoTooLarge;
+
+  /// No description provided for @certificatesAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinzufügen'**
+  String get certificatesAdd;
+
+  /// No description provided for @certificatesEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Bearbeiten'**
+  String get certificatesEdit;
+
+  /// No description provided for @certificatesDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get certificatesDelete;
+
+  /// No description provided for @certificatesActivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktivieren'**
+  String get certificatesActivate;
+
+  /// No description provided for @certificatesDeactivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Deaktivieren'**
+  String get certificatesDeactivate;
+
+  /// No description provided for @certificatesTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get certificatesTotal;
+
+  /// No description provided for @certificatesActive.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktiv'**
+  String get certificatesActive;
+
+  /// No description provided for @certificatesInactive.
+  ///
+  /// In de, this message translates to:
+  /// **'Inaktiv'**
+  String get certificatesInactive;
+
+  /// No description provided for @certificatesEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Zeugnisse vorhanden.'**
+  String get certificatesEmpty;
+
+  /// No description provided for @certificatesLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeugnisse konnten nicht geladen werden.'**
+  String get certificatesLoadError;
+
+  /// No description provided for @certificatesUnsavedChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get certificatesUnsavedChanges;
+
+  /// No description provided for @certificatesPageTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeugnisse'**
+  String get certificatesPageTitle;
+
+  /// No description provided for @certificatesAddTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeugnis hinzufügen'**
+  String get certificatesAddTitle;
+
+  /// No description provided for @certificatesEditTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeugnis bearbeiten'**
+  String get certificatesEditTitle;
+
+  /// No description provided for @certificatesDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeugnis löschen?'**
+  String get certificatesDeleteTitle;
+
+  /// No description provided for @certificatesDeleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Möchten Sie „{name}“ wirklich löschen?'**
+  String certificatesDeleteMessage(Object name);
+
+  /// No description provided for @certificatesSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Zeugnisse erfolgreich gespeichert.'**
+  String get certificatesSaved;
+
+  /// No description provided for @certificatesSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Zeugnisse konnten nicht gespeichert werden.'**
+  String get certificatesSaveError;
+
+  /// No description provided for @certificateTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Titel'**
+  String get certificateTitle;
+
+  /// No description provided for @certificateIssuer.
+  ///
+  /// In de, this message translates to:
+  /// **'Aussteller'**
+  String get certificateIssuer;
+
+  /// No description provided for @certificateDate.
+  ///
+  /// In de, this message translates to:
+  /// **'Ausstellungsdatum'**
+  String get certificateDate;
+
+  /// No description provided for @certificateFile.
+  ///
+  /// In de, this message translates to:
+  /// **'Datei auswählen (PDF, JPG, JPEG, PNG) *'**
+  String get certificateFile;
+
+  /// No description provided for @certificatePreview.
+  ///
+  /// In de, this message translates to:
+  /// **'Vorschau'**
+  String get certificatePreview;
+
+  /// No description provided for @certificateError.
+  ///
+  /// In de, this message translates to:
+  /// **'Datei fehlt oder ist nicht lesbar. Bitte eine gültige PDF-, JPEG- oder PNG-Datei auswählen.'**
+  String get certificateError;
+
+  /// No description provided for @customSectionsAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Hinzufügen'**
+  String get customSectionsAdd;
+
+  /// No description provided for @customSectionsEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Bearbeiten'**
+  String get customSectionsEdit;
+
+  /// No description provided for @customSectionsDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Löschen'**
+  String get customSectionsDelete;
+
+  /// No description provided for @customSectionsActivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktivieren'**
+  String get customSectionsActivate;
+
+  /// No description provided for @customSectionsDeactivate.
+  ///
+  /// In de, this message translates to:
+  /// **'Deaktivieren'**
+  String get customSectionsDeactivate;
+
+  /// No description provided for @customSectionsTotal.
+  ///
+  /// In de, this message translates to:
+  /// **'Gesamt'**
+  String get customSectionsTotal;
+
+  /// No description provided for @customSectionsActive.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktiv'**
+  String get customSectionsActive;
+
+  /// No description provided for @customSectionsInactive.
+  ///
+  /// In de, this message translates to:
+  /// **'Inaktiv'**
+  String get customSectionsInactive;
+
+  /// No description provided for @customSectionsEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Abschnitte vorhanden.'**
+  String get customSectionsEmpty;
+
+  /// No description provided for @customSectionsLoadError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Abschnitte konnten nicht geladen werden.'**
+  String get customSectionsLoadError;
+
+  /// No description provided for @customSectionsUnsavedChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Nicht gespeicherte Änderungen'**
+  String get customSectionsUnsavedChanges;
+
+  /// No description provided for @customSectionsAddTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitt hinzufügen'**
+  String get customSectionsAddTitle;
+
+  /// No description provided for @customSectionsEditTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitt bearbeiten'**
+  String get customSectionsEditTitle;
+
+  /// No description provided for @customSectionsDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitt löschen?'**
+  String get customSectionsDeleteTitle;
+
+  /// No description provided for @customSectionsDeleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Möchten Sie „{name}“ wirklich löschen?'**
+  String customSectionsDeleteMessage(Object name);
+
+  /// No description provided for @customSectionsSaved.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnitte erfolgreich gespeichert.'**
+  String get customSectionsSaved;
+
+  /// No description provided for @customSectionsSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Abschnitte konnten nicht gespeichert werden.'**
+  String get customSectionsSaveError;
+
+  /// No description provided for @customSectionTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Titel'**
+  String get customSectionTitle;
+
+  /// No description provided for @customSectionTitleRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen Titel eingeben.'**
+  String get customSectionTitleRequired;
+
+  /// No description provided for @customSectionText.
+  ///
+  /// In de, this message translates to:
+  /// **'Text'**
+  String get customSectionText;
 
   /// No description provided for @skillsAdd.
   ///

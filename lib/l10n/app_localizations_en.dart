@@ -88,7 +88,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get certificates => 'Certificates';
 
   @override
-  String get customSections => 'Other';
+  String get customSections => 'Custom Sections';
 
   @override
   String get contactDetails => 'Contact Details';
@@ -194,6 +194,145 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get photoTooLarge => 'The image must not exceed 20 MB.';
+
+  @override
+  String get certificatesAdd => 'Add';
+
+  @override
+  String get certificatesEdit => 'Edit';
+
+  @override
+  String get certificatesDelete => 'Delete';
+
+  @override
+  String get certificatesActivate => 'Activate';
+
+  @override
+  String get certificatesDeactivate => 'Deactivate';
+
+  @override
+  String get certificatesTotal => 'Total';
+
+  @override
+  String get certificatesActive => 'Active';
+
+  @override
+  String get certificatesInactive => 'Inactive';
+
+  @override
+  String get certificatesEmpty => 'No certificates added yet.';
+
+  @override
+  String get certificatesLoadError => 'The certificates could not be loaded.';
+
+  @override
+  String get certificatesUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get certificatesPageTitle => 'Certificates';
+
+  @override
+  String get certificatesAddTitle => 'Add Certificate';
+
+  @override
+  String get certificatesEditTitle => 'Edit Certificate';
+
+  @override
+  String get certificatesDeleteTitle => 'Delete Certificate?';
+
+  @override
+  String certificatesDeleteMessage(Object name) {
+    return 'Do you really want to delete \"$name\"?';
+  }
+
+  @override
+  String get certificatesSaved => 'Certificates saved successfully.';
+
+  @override
+  String get certificatesSaveError => 'The certificates could not be saved.';
+
+  @override
+  String get certificateTitle => 'Title';
+
+  @override
+  String get certificateIssuer => 'Issuer';
+
+  @override
+  String get certificateDate => 'Issue date';
+
+  @override
+  String get certificateFile => 'Choose file (PDF, JPG, JPEG, PNG) *';
+
+  @override
+  String get certificatePreview => 'Preview';
+
+  @override
+  String get certificateError =>
+      'File missing or unreadable. Choose a valid PDF, JPEG or PNG file.';
+
+  @override
+  String get customSectionsAdd => 'Add';
+
+  @override
+  String get customSectionsEdit => 'Edit';
+
+  @override
+  String get customSectionsDelete => 'Delete';
+
+  @override
+  String get customSectionsActivate => 'Activate';
+
+  @override
+  String get customSectionsDeactivate => 'Deactivate';
+
+  @override
+  String get customSectionsTotal => 'Total';
+
+  @override
+  String get customSectionsActive => 'Active';
+
+  @override
+  String get customSectionsInactive => 'Inactive';
+
+  @override
+  String get customSectionsEmpty => 'No custom sections added yet.';
+
+  @override
+  String get customSectionsLoadError =>
+      'The custom sections could not be loaded.';
+
+  @override
+  String get customSectionsUnsavedChanges => 'Unsaved changes';
+
+  @override
+  String get customSectionsAddTitle => 'Add Section';
+
+  @override
+  String get customSectionsEditTitle => 'Edit Section';
+
+  @override
+  String get customSectionsDeleteTitle => 'Delete Section?';
+
+  @override
+  String customSectionsDeleteMessage(Object name) {
+    return 'Do you really want to delete \"$name\"?';
+  }
+
+  @override
+  String get customSectionsSaved => 'Custom sections saved successfully.';
+
+  @override
+  String get customSectionsSaveError =>
+      'The custom sections could not be saved.';
+
+  @override
+  String get customSectionTitle => 'Title';
+
+  @override
+  String get customSectionTitleRequired => 'Please enter a title.';
+
+  @override
+  String get customSectionText => 'Text';
 
   @override
   String get skillsAdd => 'Add';

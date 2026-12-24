@@ -1,7 +1,7 @@
 # Bewerbung Studio — Agent Instructions
 
 ## Start and scope
-- Read this file and `docs/CURRENT_STATE.md` before work. Read relevant parts of `docs/ROADMAP.md` and `docs/PROJECT_CONTEXT.md`, then inspect the actual affected code and Git status.
+- Read this file and `agents_reference/CURRENT_STATE.md` before work. Read relevant parts of `agents_reference/ROADMAP.md` and `agents_reference/PROJECT_CONTEXT.md`, then inspect the actual affected code and Git status.
 - The user explicitly chooses Agent Mode or Manual Mode before work. Current session: Agent Mode is authorized; do not assume future sessions automatically authorize write access.
 - Agent Mode: implement the approved feature directly in the repository/worktree, run proportionate checks, fix within scope and report concisely. No unnecessary intermediate approval for low/medium-risk steps inside an approved feature.
 - Manual Mode: provide exact file path, searchable SECTION comment/symbol/old code, add/replace/delete instructions and minimal code; full file only when necessary. Re-read the actual changes before returning to Agent Mode.
@@ -20,4 +20,4 @@
 - Use `flutter analyze` and relevant `flutter test` targets where available; Windows-specific behavior may need a manual check or Windows build. Run `flutter gen-l10n` if localization inputs change. Report checks not run honestly.
 - Definition of Done: acceptance criteria met, no known material regression, appropriate checks performed or outstanding checks named, state updated.
 - Update CURRENT_STATE.md on a meaningful milestone, task change or blocker. Update ROADMAP.md only when status/order changes, PROJECT_CONTEXT.md for decisions, AGENTS.md for workflow changes. No duplicated changelog or full tree dump.
-- If context conflicts with code/Git, investigate and distinguish intended requirements from actual implementation. Explain key engineering decisions in Arabic with English terminology; summarize routine work. 
+- If context conflicts with code/Git, investigate and distinguish intended requirements from actual implementation. Explain key engineering decisions in Arabic with English terminology; summarize routine work.

@@ -1,14 +1,9 @@
 # Bewerbung Studio — Current State
 
 آخر تحديث: 24.12.2026.
-- المرحلة: My Data؛ تطبيق Flutter Windows Desktop محلي.
-- المرجع البرمجي لهذا التأسيس: master @ `857b992` — feat: complete project management and PDF integration؛ تم رفعه وتحققت قراءة النسخة الفعلية عبر GitHub.
-- آخر Feature مكتملة: Projects (إدارة البيانات والتفعيل والترتيب والصورة الواحدة بثلاث نسب ومعالجتها ودمج المشاريع في PDF).
-- Personal Data وSkills وLanguages وWork Experience وEducation & Training مدمجة في PDF قبل Projects؛ الاستدعاء الحالي يحافظ على تمرير القوائم المحفوظة كلها.
-- PDF الحالي Technical Prototype؛ معاينة وتصدير مع مرفقات ثابتة تجريبية.
-- المهمة الحالية: تأسيس الذاكرة الهندسية للمستودع؛ هذه الملفات لا تغير كود التطبيق.
-- الخطوة التالية المتفق عليها: Certificates / Zeugnisse. قبل التنفيذ نحدد الحقول، أنواع الملفات وسلوك التفعيل/الترتيب والحفظ والدمج. نعيد استخدام التخزين والـShared UI المناسبين.
-- بعد Certificates: Custom Sections، ثم Application Selection/Anschreiben، ثم Document Designs وفق ROADMAP؛ التفاصيل المستقبلية ليست كلها محسومة.
-- وضع العمل الحالي عند التأسيس: Agent Mode وفق اختيار المستخدم. تغيير الوضع بقرار المستخدم؛ راجع AGENTS.md.
-- التحقق: أبلغ المستخدم بنجاح تعديلات Projects والاختبارات السابقة، وتحققت قراءة الكود وسجل Commit. لم تُشغّل اختبارات Flutter من بيئة تأسيس الوثائق؛ لا تُعد النتائج الحالية إعادة تحقق مستقلّة.
-- لا توجد عقبة تنفيذية مؤكدة في التطبيق حاليًا؛ يلزم اعتماد نطاق Certificates قبل كتابة كودها.
+- المرحلة: My Data، تطبيق Flutter Windows Desktop محلي.
+- آخر ميزة منفذة في مساحة العمل: Custom Sections / Eigene Abschnitte، مع إدارة أقسام نصية متعددة وSave/Discard والتفعيل والترتيب وواجهة DE/EN. ما زالت تغييرات Certificates وCustom Sections محلية دون Commit أو Push.
+- يجمع PDF الحالي بيانات Personal Data وSkills وLanguages وWork Experience وEducation & Training وProjects وCustom Sections، ثم الشهادات المحفوظة النشطة حسب ترتيبها. يظل تصميم المستند Technical Prototype. أزيلت المرفقات الثابتة من التصدير وحزمة التطبيق.
+- التحقق: نجح flutter gen-l10n وflutter analyze و471 اختبارًا وبناء Windows Debug. شملت الاختبارات حفظ الأقسام والتراجع عنها وواجهتي اللغتين، والتحقق من ترتيب 1800 كلمة عبر الصفحات وتجربة فقرة تتجاوز 130 ألف حرف. سبق التحقق من دمج الشهادات على Windows. لم تُراجع الواجهة والتصدير معًا يدويًا بعد إضافة الأقسام.
+- الخطوة التالية المقترحة: تحديد نطاق Application Selection/Anschreiben ثم Document Designs وفق ROADMAP.
+- وضع العمل لهذه المهمة: Agent Mode باختيار المستخدم. راجع AGENTS.md قبل أي مهمة جديدة.

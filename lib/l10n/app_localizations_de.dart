@@ -85,10 +85,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get projects => 'Projekte';
 
   @override
-  String get certificates => 'Zertifikate';
+  String get certificates => 'Zeugnisse';
 
   @override
-  String get customSections => 'Weitere';
+  String get customSections => 'Eigene Abschnitte';
 
   @override
   String get contactDetails => 'Kontaktdaten';
@@ -197,6 +197,147 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get photoTooLarge => 'Das Bild darf maximal 20 MB groß sein.';
+
+  @override
+  String get certificatesAdd => 'Hinzufügen';
+
+  @override
+  String get certificatesEdit => 'Bearbeiten';
+
+  @override
+  String get certificatesDelete => 'Löschen';
+
+  @override
+  String get certificatesActivate => 'Aktivieren';
+
+  @override
+  String get certificatesDeactivate => 'Deaktivieren';
+
+  @override
+  String get certificatesTotal => 'Gesamt';
+
+  @override
+  String get certificatesActive => 'Aktiv';
+
+  @override
+  String get certificatesInactive => 'Inaktiv';
+
+  @override
+  String get certificatesEmpty => 'Noch keine Zeugnisse vorhanden.';
+
+  @override
+  String get certificatesLoadError =>
+      'Die Zeugnisse konnten nicht geladen werden.';
+
+  @override
+  String get certificatesUnsavedChanges => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get certificatesPageTitle => 'Zeugnisse';
+
+  @override
+  String get certificatesAddTitle => 'Zeugnis hinzufügen';
+
+  @override
+  String get certificatesEditTitle => 'Zeugnis bearbeiten';
+
+  @override
+  String get certificatesDeleteTitle => 'Zeugnis löschen?';
+
+  @override
+  String certificatesDeleteMessage(Object name) {
+    return 'Möchten Sie „$name“ wirklich löschen?';
+  }
+
+  @override
+  String get certificatesSaved => 'Zeugnisse erfolgreich gespeichert.';
+
+  @override
+  String get certificatesSaveError =>
+      'Die Zeugnisse konnten nicht gespeichert werden.';
+
+  @override
+  String get certificateTitle => 'Titel';
+
+  @override
+  String get certificateIssuer => 'Aussteller';
+
+  @override
+  String get certificateDate => 'Ausstellungsdatum';
+
+  @override
+  String get certificateFile => 'Datei auswählen (PDF, JPG, JPEG, PNG) *';
+
+  @override
+  String get certificatePreview => 'Vorschau';
+
+  @override
+  String get certificateError =>
+      'Datei fehlt oder ist nicht lesbar. Bitte eine gültige PDF-, JPEG- oder PNG-Datei auswählen.';
+
+  @override
+  String get customSectionsAdd => 'Hinzufügen';
+
+  @override
+  String get customSectionsEdit => 'Bearbeiten';
+
+  @override
+  String get customSectionsDelete => 'Löschen';
+
+  @override
+  String get customSectionsActivate => 'Aktivieren';
+
+  @override
+  String get customSectionsDeactivate => 'Deaktivieren';
+
+  @override
+  String get customSectionsTotal => 'Gesamt';
+
+  @override
+  String get customSectionsActive => 'Aktiv';
+
+  @override
+  String get customSectionsInactive => 'Inaktiv';
+
+  @override
+  String get customSectionsEmpty => 'Noch keine Abschnitte vorhanden.';
+
+  @override
+  String get customSectionsLoadError =>
+      'Die Abschnitte konnten nicht geladen werden.';
+
+  @override
+  String get customSectionsUnsavedChanges => 'Nicht gespeicherte Änderungen';
+
+  @override
+  String get customSectionsAddTitle => 'Abschnitt hinzufügen';
+
+  @override
+  String get customSectionsEditTitle => 'Abschnitt bearbeiten';
+
+  @override
+  String get customSectionsDeleteTitle => 'Abschnitt löschen?';
+
+  @override
+  String customSectionsDeleteMessage(Object name) {
+    return 'Möchten Sie „$name“ wirklich löschen?';
+  }
+
+  @override
+  String get customSectionsSaved => 'Abschnitte erfolgreich gespeichert.';
+
+  @override
+  String get customSectionsSaveError =>
+      'Die Abschnitte konnten nicht gespeichert werden.';
+
+  @override
+  String get customSectionTitle => 'Titel';
+
+  @override
+  String get customSectionTitleRequired => 'Bitte einen Titel eingeben.';
+
+  @override
+  String get customSectionText => 'Text';
 
   @override
   String get skillsAdd => 'Hinzufügen';

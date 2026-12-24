@@ -2,7 +2,10 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart' show rootBundle;
+
+import '../../../document_engine/services/certificate_document.dart';
+import '../../certificates/providers/certificates_provider.dart';
+
 import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
@@ -20,6 +23,7 @@ import '../../languages/providers/languages_provider.dart';
 import '../../work_experience/providers/work_experience_provider.dart';
 import '../../education/providers/education_provider.dart';
 import '../../projects/providers/projects_provider.dart';
+import '../../custom_sections/providers/custom_sections_provider.dart';
 
 // ==================================================
 // SECTION: PDF Export Page
@@ -35,7 +39,8 @@ class PdfExportPage extends ConsumerStatefulWidget {
 class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   final _exportService = PdfExportService();
 
-  late final Future<Uint8List> _documentFuture;
+  late Future<Uint8List> _documentFuture;
+  String? _pdfLanguage;
 
   bool _isSaving = false;
 
@@ -44,17 +49,20 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   // ==================================================
 
   @override
-  void initState() {
-    super.initState();
-
-    _documentFuture = _generateMergedPrototype();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final language = Localizations.localeOf(context).languageCode;
+    if (_pdfLanguage != language) {
+      _pdfLanguage = language;
+      _documentFuture = _generateMergedPrototype(language);
+    }
   }
 
   // ==================================================
   // SECTION: Merged PDF Prototype
   // ==================================================
 
-  Future<Uint8List> _generateMergedPrototype() async {
+  Future<Uint8List> _generateMergedPrototype(String language) async {
     final pdfService = PdfService();
     final mergeService = PdfMergeService();
 
@@ -186,6 +194,7 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     // ==================================================
     // SECTION: Generate Main Document
     // ==================================================
+    final sections = await ref.read(customSectionsProvider.future);
     final mainDocument = await pdfService.generatePrototype(
       personalData: personalData,
 
@@ -195,38 +204,42 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
       educationEntries: activeEducation,
 
       projects: activeProjects,
+      customSections: sections.activeSavedCustomSections,
+      languageCode: language,
       projectImages: projectImages,
 
       photoBytes: photoBytes,
     );
 
     // ==================================================
-    // SECTION: Load Prototype Attachments
-    // ==================================================
-
+    // SECTION: Saved certificate attachments
+    if (!mounted) throw StateError('Export closed');
+    final files = ref.read(certificateFilesProvider);
+    final saved = await ref.read(certificatesProvider.future);
     final attachments = <Uint8List>[];
-
-    const attachmentPaths = [
-      'assets/documents/prototype_certificate_1.pdf',
-      'assets/documents/prototype_certificate_2.pdf',
-    ];
-
-    for (final path in attachmentPaths) {
-      final data = await rootBundle.load(path);
-
-      attachments.add(
-        data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
-      );
+    var expected = 0;
+    for (final item in saved.activeSavedCertificates) {
+      try {
+        final document = await CertificateDocument.prepare(
+          item.filename,
+          await files.read(item),
+        );
+        attachments.add(document.bytes);
+        expected += document.pages;
+      } catch (_) {
+        throw CertificateReadException(item.displayTitle);
+      }
     }
-
-    // ==================================================
-    // SECTION: Merge Final Document
-    // ==================================================
-
-    return mergeService.merge(
+    if (attachments.isEmpty) return mainDocument;
+    expected += await CertificateDocument.pageCount(mainDocument);
+    final merged = await mergeService.merge(
       mainDocument: mainDocument,
       attachments: attachments,
     );
+    if (await CertificateDocument.pageCount(merged) != expected) {
+      throw StateError('Incomplete PDF');
+    }
+    return merged;
   }
 
   // ==================================================
@@ -279,10 +292,18 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     final l10n = AppLocalizations.of(context)!;
 
     return FutureBuilder<Uint8List>(
+      key: ValueKey(_pdfLanguage),
       future: _documentFuture,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return Center(child: Text(l10n.pdfLoadError));
+          final error = snapshot.error;
+          return Center(
+            child: Text(
+              error is CertificateReadException
+                  ? '${error.title}\n${l10n.certificateError}'
+                  : l10n.pdfLoadError,
+            ),
+          );
         }
 
         if (!snapshot.hasData) {

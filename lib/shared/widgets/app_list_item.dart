@@ -8,8 +8,10 @@ import '../../core/theme/app_dimensions.dart';
 // ==================================================
 
 class AppListItem extends StatelessWidget {
+  final Widget? preview;
   final String title;
   final String? subtitle;
+  final int? subtitleMaxLines;
 
   final bool isActive;
   final bool enabled;
@@ -28,6 +30,8 @@ class AppListItem extends StatelessWidget {
     super.key,
     required this.title,
     this.subtitle,
+    this.subtitleMaxLines,
+    this.preview,
     this.isActive = true,
     this.enabled = true,
     this.reorderIndex,
@@ -94,6 +98,10 @@ class AppListItem extends StatelessWidget {
 
                   Text(
                     subtitle!,
+                    maxLines: subtitleMaxLines,
+                    overflow: subtitleMaxLines == null
+                        ? null
+                        : TextOverflow.ellipsis,
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -148,6 +156,7 @@ class AppListItem extends StatelessWidget {
       children: [
         // SECTION: Active / Inactive Toggle
 
+        ?preview,
         IconButton(
           tooltip: toggleTooltip,
           onPressed: enabled ? onToggle : null,

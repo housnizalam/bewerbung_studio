@@ -19,6 +19,8 @@ import '../../features/education/models/education_entry.dart';
 import '../components/education_block.dart';
 import '../../features/projects/models/project_entry.dart';
 import '../components/projects_block.dart';
+import '../../features/custom_sections/models/custom_section.dart';
+import '../components/custom_sections_block.dart';
 
 // ==================================================
 // SECTION: PDF Generation Service
@@ -36,6 +38,8 @@ class PdfService {
     List<WorkExperience> experiences = const [],
     List<EducationEntry> educationEntries = const [],
     List<ProjectEntry> projects = const [],
+    List<CustomSection> customSections = const [],
+    String languageCode = 'de',
     Map<String, Uint8List> projectImages = const {},
     Uint8List? photoBytes,
   }) async {
@@ -46,20 +50,29 @@ class PdfService {
     final photo = photoBytes == null ? null : pw.MemoryImage(photoBytes);
 
     final document = pw.Document();
+    const margin = pw.EdgeInsets.all(2 * PdfPageFormat.cm);
+    const footer = DocumentFooter.build;
 
     document.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4,
         theme: theme,
 
-        margin: const pw.EdgeInsets.all(2 * PdfPageFormat.cm),
+        margin: margin,
 
-        maxPages: 30,
+        // MultiPage counts consecutive pages occupied by a single widget.
+        // Leave headroom for long user-entered paragraphs in debug builds.
+        maxPages:
+            30 +
+            customSections.fold<int>(0, (limit, section) {
+              final size = (section.title.length + section.text.length) ~/ 500;
+              return section.isActive && size > limit ? size : limit;
+            }),
 
         // ==================================================
         // SECTION: Page Footer
         // ==================================================
-        footer: DocumentFooter.build,
+        footer: footer,
 
         // ==================================================
         // SECTION: Document Content
@@ -104,6 +117,14 @@ class PdfService {
           ...ProjectsBlock.build(
             projects: projects,
             projectImages: projectImages,
+          ),
+
+          // SECTION: Custom Sections
+          ...CustomSectionsBlock.build(
+            sections: customSections,
+            languageCode: languageCode,
+            margin: margin,
+            footer: footer,
           ),
         ],
       ),
