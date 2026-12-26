@@ -22,11 +22,18 @@
 - [x] تأكيد المستخدم لمقاس الخط التكيفي وتعدد صفحات الخطاب وظهور التوقيع مرة واحدة في النهاية، مع تنبيه غير مانع للمعاينة والتصدير على Windows.
 - يظل اختيار المحتوى المهني عبر `isActive` والترتيب المحفوظ في My Data. لا توجد مرحلة Application Selection أو ملفات طلبات متعددة.
 
-## 4. Document Designs — اكتمل الأساس وقالب Classic واعتمدهما المستخدم
+## 4. Document Designs — القوالب العشرة وتخصيص الألوان مكتملة ومقبولة يدويًا
 - [x] تنفيذ أساس القوالب وقالب Classic وصفحة Design مع المعاينة واللون والحفظ والتراجع.
 - [x] تنفيذ اختيار مستقل بين غلاف القالب وغلاف مخصص وبدون غلاف.
 - [x] أكد المستخدم نجاح جميع اختبارات القبول اليدوي واعتمد التصميم المرئي.
-- [ ] القوالب التسعة الأخرى مؤجلة لمراحل لاحقة.
+- [x] Batch 1: Modern وMinimal وExecutive — **Completed — Manual Acceptance Passed**.
+- [x] القبول اليدوي للتصاميم الثلاثة بعد إعادة التصميم وفق المراجع المعتمدة في Windows Design/PDF Export.
+- [x] Batch 2: Creative وTechnical وElegant — **Completed — Manual Acceptance Passed**.
+- [x] القبول اليدوي لقوالب Batch 2 في Windows Design/PDF Export.
+- [x] تحسينات التصميم وتقسيم الصفحات للقوالب السبعة — **Completed — Manual Acceptance Passed**.
+- [x] Final Batch: Corporate وAcademic وBold — **Completed — Manual Acceptance Passed**.
+- [x] القبول اليدوي لقوالب الدفعة الأخيرة في Windows Design/PDF Export.
+- [x] تخصيص ألوان القوالب والنصوص — **Completed — Manual Acceptance Passed**.
 
 ## 5. MVP verification & release — مخططة
 - [ ] إكمال Dashboard/Settings بالحد الضروري، إن احتاجهما MVP.

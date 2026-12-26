@@ -21,8 +21,10 @@ import 'custom_cover_document.dart';
 import 'pdf_merge_service.dart';
 
 // SECTION: Template-independent ordering and PDF assembly
+typedef GeneratedPdf = ({Uint8List bytes, bool multiple, bool lowContrast});
+
 class PdfService {
-  Future<({Uint8List bytes, bool multiple})> generate(
+  Future<GeneratedPdf> generate(
     DocumentData data,
     DocumentDesign design, {
     Uint8List? customPage,
@@ -31,8 +33,31 @@ class PdfService {
   }) async {
     final template = TemplateRegistry.resolve(design.templateId);
     final fonts = await DocumentTheme.create();
+    PdfColor? override(DocumentColorRole role) {
+      final value = design.colorOverride(role);
+      return value == null ? null : PdfColor.fromInt(value);
+    }
+
+    final secondary =
+        TemplateRegistry.palette(template.id)
+            .containsKey(DocumentColorRole.secondary)
+        ? override(DocumentColorRole.secondary)
+        : null;
+    var lowContrast = false;
     final style = DocumentStyle(
       primary: PdfColor.fromInt(design.primary),
+      secondary: secondary,
+      customPalette:
+          design.primary != template.defaultColor || secondary != null,
+      coverText: override(DocumentColorRole.coverText),
+      headingText: override(DocumentColorRole.headingText),
+      bodyText: override(DocumentColorRole.bodyText),
+      paper: switch (template.id) {
+        'executive' => const PdfColor.fromInt(0xfff8f4eb),
+        'creative' || 'elegant' => const PdfColor.fromInt(0xfffaf5eb),
+        _ => PdfColors.white,
+      },
+      onLowContrast: () => lowContrast = true,
       language: data.languageCode,
       precedingPages: design.mode == CoverMode.custom ? 1 : 0,
     );
@@ -49,12 +74,19 @@ class PdfService {
       text: data.coverLetter,
       name: data.signatureName,
       signature: data.signaturePng,
+      textColor: style.bodyText != null && data.coverLetter.trim().isNotEmpty
+          ? style.bodyColor(PdfColors.black)
+          : null,
     );
     onLetterPages?.call(letterPages);
     document.addPage(template.resume(data, fonts, style));
     final generated = await document.save();
     if (!custom && certificates.isEmpty) {
-      return (bytes: generated, multiple: letterPages > 1);
+      return (
+        bytes: generated,
+        multiple: letterPages > 1,
+        lowContrast: lowContrast,
+      );
     }
 
     final expected =
@@ -71,7 +103,7 @@ class PdfService {
     if (await CertificateDocument.pageCount(bytes) != expected) {
       throw StateError('Incomplete PDF');
     }
-    return (bytes: bytes, multiple: letterPages > 1);
+    return (bytes: bytes, multiple: letterPages > 1, lowContrast: lowContrast);
   }
 
   // SECTION: Compatibility entry point for callers without design preferences

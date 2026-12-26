@@ -22,6 +22,7 @@ abstract final class CoverLetterDocument {
     pw.Document document,
     pw.ThemeData theme, {
     pw.PageTheme? pageTheme,
+    PdfColor? textColor,
     required String text,
     required String name,
     Uint8List? signature,
@@ -38,8 +39,13 @@ abstract final class CoverLetterDocument {
               theme: theme,
             ),
         maxPages: 30 + text.length ~/ 500,
-        build: (context) =>
-            fit(context, text: text, name: name, signature: signature).children,
+        build: (context) => fit(
+          context,
+          text: text,
+          name: name,
+          signature: signature,
+          textColor: textColor,
+        ).children,
       ),
     );
     return document.document.pdfPageList.pages.length - before;
@@ -67,6 +73,7 @@ abstract final class CoverLetterDocument {
     required String text,
     required String name,
     Uint8List? signature,
+    PdfColor? textColor,
   }) {
     final lines = text
         .trimRight()
@@ -86,7 +93,11 @@ abstract final class CoverLetterDocument {
     }
 
     _Layout measure(double size) {
-      final style = pw.TextStyle(fontSize: size, lineSpacing: size * 0.25);
+      final style = pw.TextStyle(
+        fontSize: size,
+        lineSpacing: size * 0.25,
+        color: textColor,
+      );
       final signing = <pw.Widget>[
         if (image != null || name.trim().isNotEmpty) pw.SizedBox(height: 16),
         if (image != null)

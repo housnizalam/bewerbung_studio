@@ -31,7 +31,7 @@ abstract final class ProjectDocumentEntry {
     required ProjectEntry project,
     Uint8List? imageBytes,
   }) {
-    final image = _createImage(imageBytes);
+    final image = imageFor(project, imageBytes);
 
     return pw.Container(
       margin: const pw.EdgeInsets.only(bottom: entrySpacing),
@@ -55,11 +55,7 @@ abstract final class ProjectDocumentEntry {
           if (project.technologies.trim().isNotEmpty) ...[
             pw.SizedBox(height: contentSpacing),
 
-            pw.Text(
-              '${style.label('Technologien', 'Technologies')}: ${project.technologies}',
-
-              style: DocumentStyle.detail,
-            ),
+            pw.Text(technologies(project, style), style: DocumentStyle.detail),
           ],
 
           // SECTION: Project Link
@@ -73,7 +69,7 @@ abstract final class ProjectDocumentEntry {
           if (image != null) ...[
             pw.SizedBox(height: DocumentStyle.headingGap),
 
-            _buildImage(project: project, image: image),
+            image,
           ],
         ],
       ),
@@ -85,30 +81,41 @@ abstract final class ProjectDocumentEntry {
   // ==================================================
 
   static pw.Widget _buildProjectLink(String url, DocumentStyle style) {
-    final uri = Uri.tryParse(url);
-
     final text = pw.Text(url, style: style.link);
-
-    if (uri == null ||
-        !uri.hasAuthority ||
-        (uri.scheme != 'https' && uri.scheme != 'http')) {
-      return text;
-    }
-
-    return pw.UrlLink(destination: url, child: text);
+    return hasWebLink(url) ? pw.UrlLink(destination: url, child: text) : text;
   }
+
+  static bool hasWebLink(String url) {
+    final uri = Uri.tryParse(url);
+    return uri != null &&
+        uri.hasAuthority &&
+        (uri.scheme == 'https' || uri.scheme == 'http');
+  }
+
+  static String technologies(ProjectEntry project, DocumentStyle style) =>
+      '${style.label('Technologien', 'Technologies')}: ${project.technologies}';
 
   // ==================================================
   // SECTION: Create PDF Image
   // ==================================================
 
-  static pw.MemoryImage? _createImage(Uint8List? bytes) {
+  static pw.Widget? imageFor(
+    ProjectEntry project,
+    Uint8List? bytes, {
+    double heightLimit = maxImageHeight,
+    double widthLimit = maxImageWidth,
+  }) {
     if (bytes == null || bytes.isEmpty) {
       return null;
     }
 
     try {
-      return pw.MemoryImage(bytes);
+      return _buildImage(
+        project: project,
+        image: pw.MemoryImage(bytes),
+        heightLimit: heightLimit,
+        widthLimit: widthLimit,
+      );
     } catch (_) {
       // Invalid image data must not prevent text rendering.
       return null;
@@ -122,10 +129,12 @@ abstract final class ProjectDocumentEntry {
   static pw.Widget _buildImage({
     required ProjectEntry project,
     required pw.ImageProvider image,
+    required double heightLimit,
+    required double widthLimit,
   }) {
     final aspectRatio = project.imageFormat.aspectRatio;
 
-    final width = math.min(maxImageWidth, maxImageHeight * aspectRatio);
+    final width = math.min(widthLimit, heightLimit * aspectRatio);
 
     final height = width / aspectRatio;
 

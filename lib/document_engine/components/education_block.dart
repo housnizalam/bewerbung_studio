@@ -59,6 +59,17 @@ abstract final class EducationBlock {
   // ==================================================
 
   static pw.Widget _buildEntry(EducationEntry entry, DocumentStyle style) {
+    final details = EducationBlock.details(entry, style);
+    return ExperienceEntry.build(
+      style: style,
+      title: details.title,
+      company: details.company,
+      period: details.period,
+      description: details.description,
+    );
+  }
+
+  static ExperienceDetails details(EducationEntry entry, DocumentStyle style) {
     final institution = [
       entry.institution,
       if (entry.location.trim().isNotEmpty) entry.location,
@@ -71,8 +82,7 @@ abstract final class EducationBlock {
 
     final period = '$start – $end';
 
-    return ExperienceEntry.build(
-      style: style,
+    return (
       title: entry.title,
       company: institution,
       period: period,

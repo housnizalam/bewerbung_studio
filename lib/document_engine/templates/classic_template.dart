@@ -1,19 +1,21 @@
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../components/cover_contacts.dart';
+
 import '../../features/design/models/document_design.dart';
 import '../models/document_data.dart';
 import '../theme/document_style.dart';
 import 'document_template.dart';
-import '../components/personal_information_block.dart';
+import '../components/contact_information_block.dart';
+import '../components/document_pagination.dart';
+import '../components/experience_entry.dart';
+import '../components/resume_flow.dart';
 import '../components/document_footer.dart';
 import '../components/work_experience_block.dart';
-import '../components/profile_summary_block.dart';
-import '../components/skills_block.dart';
 import '../components/languages_block.dart';
+import '../components/personal_information_block.dart';
 import '../components/education_block.dart';
-import '../components/projects_block.dart';
-import '../components/custom_sections_block.dart';
 
 // SECTION: Classic — single column with a recurring accent rule
 class ClassicTemplate implements DocumentTemplate {
@@ -44,16 +46,6 @@ class ClassicTemplate implements DocumentTemplate {
   @override
   pw.Page cover(DocumentData data, pw.ThemeData fonts, DocumentStyle style) {
     final person = data.personalData;
-    final contacts = [
-      person.email,
-      person.phone,
-      person.website,
-    ].map((s) => s.trim()).where((s) => s.isNotEmpty);
-    final location = [
-      person.postalCode,
-      person.city,
-      person.country,
-    ].map((s) => s.trim()).where((s) => s.isNotEmpty).join(' ');
     return pw.Page(
       pageFormat: PdfPageFormat.a4,
       theme: fonts,
@@ -73,7 +65,10 @@ class ClassicTemplate implements DocumentTemplate {
                 style.label('BEWERBUNG', 'APPLICATION'),
                 textAlign: pw.TextAlign.center,
                 style: pw.TextStyle(
-                  color: style.onPrimary,
+                  color: style.coverColor(
+                    style.onPrimary,
+                    background: style.primary,
+                  ),
                   fontWeight: pw.FontWeight.bold,
                   fontSize: 21,
                   letterSpacing: 4,
@@ -108,16 +103,26 @@ class ClassicTemplate implements DocumentTemplate {
                           pw.Text(
                             person.fullName,
                             textAlign: pw.TextAlign.center,
-                            style: style.title(32),
+                            style: pw.TextStyle(
+                              fontSize: 32,
+                              fontWeight: pw.FontWeight.bold,
+                              color: style.coverColor(
+                                style.accent,
+                                background: PdfColors.white,
+                              ),
+                            ),
                           ),
                         if (person.jobTitle.trim().isNotEmpty) ...[
                           pw.SizedBox(height: 12),
                           pw.Text(
                             person.jobTitle,
                             textAlign: pw.TextAlign.center,
-                            style: const pw.TextStyle(
+                            style: pw.TextStyle(
                               fontSize: 18,
-                              color: DocumentStyle.muted,
+                              color: style.coverColor(
+                                DocumentStyle.muted,
+                                background: PdfColors.white,
+                              ),
                             ),
                           ),
                         ],
@@ -127,22 +132,15 @@ class ClassicTemplate implements DocumentTemplate {
                           height: 3,
                           color: style.primary,
                         ),
-                        if (location.isNotEmpty) ...[
-                          pw.SizedBox(height: 20),
-                          pw.Text(
-                            location,
-                            style: DocumentStyle.body,
-                            textAlign: pw.TextAlign.center,
+                        pw.SizedBox(height: 17),
+                        coverContacts(
+                          person,
+                          style: style.coverStyle(
+                            DocumentStyle.body,
+                            background: PdfColors.white,
                           ),
-                        ],
-                        for (final value in contacts) ...[
-                          pw.SizedBox(height: 8),
-                          pw.Text(
-                            value,
-                            style: DocumentStyle.body,
-                            textAlign: pw.TextAlign.center,
-                          ),
-                        ],
+                          centered: true,
+                        ),
                       ],
                     ),
                   ),
@@ -162,56 +160,172 @@ class ClassicTemplate implements DocumentTemplate {
     pw.ThemeData fonts,
     DocumentStyle style,
   ) {
-    final personal = data.personalData;
+    final person = data.personalData;
+    final contacts = ContactInformationBlock.fields(person, style).toList();
     final photo = data.photoBytes == null
         ? null
         : pw.MemoryImage(data.photoBytes!);
-    pw.Widget footer(pw.Context context) =>
-        DocumentFooter.build(context, style: style);
+    final compactIdentity =
+        person.fullName.length < 130 &&
+        person.jobTitle.length < 130 &&
+        contacts.every((item) => item.$2.length < 220);
+    Iterable<ResumeGroup> section(
+      String title,
+      Iterable<List<ResumePart>> entries,
+    ) sync* {
+      var first = true;
+      for (final entry in entries) {
+        yield ResumeGroup([
+          if (first) ResumePart.text(title, style.heading, keepWithNext: true),
+          if (first) ResumePart(pw.SizedBox(height: 8), keepWithNext: true),
+          ...entry,
+        ], gap: first ? 15 : 6);
+        first = false;
+      }
+    }
+
+    List<ResumePart> experience(ExperienceDetails entry) => [
+      ResumePart.text(
+        entry.title,
+        style.title(13),
+        keepWithNext: true,
+        rule: style.primary,
+      ),
+      ResumePart.text(
+        entry.period,
+        style.metadata,
+        gap: 3,
+        keepWithNext: true,
+        rule: style.primary,
+      ),
+      if (entry.company.trim().isNotEmpty)
+        ResumePart.text(
+          entry.company,
+          style.prose,
+          gap: 3,
+          keepWithNext: entry.description.trim().isNotEmpty,
+          rule: style.primary,
+        ),
+      if (entry.description.trim().isNotEmpty)
+        ResumePart.text(
+          entry.description,
+          style.prose,
+          gap: 5,
+          rule: style.primary,
+        ),
+    ];
+
+    final main = [
+      ResumeGroup([
+        ResumePart.text(
+          style.label('LEBENSLAUF', 'CURRICULUM VITAE'),
+          style.title(12).copyWith(letterSpacing: 2),
+          keepWithNext: true,
+        ),
+        if (compactIdentity)
+          ResumePart(
+            PersonalInformationBlock.build(
+              data: person,
+              photo: photo,
+              style: style,
+            ),
+            gap: 12,
+          )
+        else if (person.fullName.isNotEmpty)
+          ResumePart.text(
+            person.fullName,
+            style.title(24),
+            gap: 12,
+            keepWithNext: true,
+          ),
+        if (!compactIdentity && person.jobTitle.trim().isNotEmpty)
+          ResumePart.text(
+            person.jobTitle,
+            style.prose.copyWith(fontSize: 16),
+            gap: 7,
+          ),
+      ]),
+      if (!compactIdentity && photo != null)
+        ResumeGroup([
+          ResumePart(
+            pw.Align(
+              alignment: pw.Alignment.centerRight,
+              child: pw.Image(
+                photo,
+                width: 110,
+                height: 140,
+                fit: pw.BoxFit.contain,
+              ),
+            ),
+          ),
+        ], gap: 8),
+      if (!compactIdentity)
+        for (final (label, value) in contacts)
+          ResumeGroup([
+            ResumePart.text('$label · $value', style.prose),
+          ], gap: 5),
+      ResumeGroup([
+        ResumePart(pw.Divider(color: style.primary, thickness: 1.2)),
+      ], gap: 12),
+      if (person.summary.trim().isNotEmpty)
+        ...section(style.label('Kurzprofil', 'Profile'), [
+          [ResumePart.text(person.summary, style.prose)],
+        ]),
+      ...section(
+        style.label('Technische Kenntnisse', 'Technical Skills'),
+        data.skills.map(
+          (skill) => [ResumePart.text('•  ${skill.name}', style.prose)],
+        ),
+      ),
+      ...section(
+        style.label('Sprachkenntnisse', 'Languages'),
+        data.languages.map(
+          (item) => [
+            ResumePart.text(
+              '${item.name} · ${LanguagesBlock.levelLabel(item.level, style)}',
+              style.prose,
+            ),
+          ],
+        ),
+      ),
+      ...section(
+        style.label('Berufserfahrung', 'Work Experience'),
+        data.experiences.map(
+          (item) => experience(WorkExperienceBlock.details(item, style)),
+        ),
+      ),
+    ];
+    final education = section(
+      style.label('Ausbildung & Weiterbildung', 'Education & Training'),
+      data.educationEntries.map(
+        (item) => experience(EducationBlock.details(item, style)),
+      ),
+    ).toList();
+    final pagination = DocumentPagination();
     return pw.MultiPage(
       pageTheme: letterTheme(fonts, style),
-      footer: footer,
-      maxPages:
-          30 +
-          data.customSections.fold<int>(0, (limit, item) {
-            final size = (item.title.length + item.text.length) ~/ 500;
-            return size > limit ? size : limit;
-          }),
-      build: (_) => [
-        pw.Text(
-          style.label('LEBENSLAUF', 'CURRICULUM VITAE'),
-          style: style.title(12).copyWith(letterSpacing: 2),
+      footer: (context) => DocumentFooter.build(context, style: style),
+      build: (context) => pagination.build(
+        context,
+        style: style,
+        margin: DocumentStyle.margin,
+        resume: main,
+        education: education,
+        additional: DocumentPagination.additional(
+          data,
+          style,
+          style.subheading,
+          style.prose,
+          section,
         ),
-        pw.SizedBox(height: DocumentStyle.headingGap),
-        PersonalInformationBlock.build(
-          data: personal,
-          photo: photo,
-          style: style,
+        projects: DocumentPagination.projects(
+          data,
+          style,
+          style.subheading,
+          style.prose,
+          DocumentPagination.separated(section),
         ),
-        pw.SizedBox(height: DocumentStyle.headingGap),
-        pw.Divider(color: style.primary, thickness: 1.2),
-        pw.SizedBox(height: DocumentStyle.headingGap),
-        ...ProfileSummaryBlock.build(summary: personal.summary, style: style),
-        ...SkillsBlock.build(skills: data.skills, style: style),
-        ...LanguagesBlock.build(languages: data.languages, style: style),
-        ...WorkExperienceBlock.build(
-          experiences: data.experiences,
-          style: style,
-        ),
-        ...EducationBlock.build(entries: data.educationEntries, style: style),
-        ...ProjectsBlock.build(
-          projects: data.projects,
-          projectImages: data.projectImages,
-          style: style,
-        ),
-        ...CustomSectionsBlock.build(
-          sections: data.customSections,
-          languageCode: data.languageCode,
-          margin: DocumentStyle.margin,
-          footer: footer,
-          style: style,
-        ),
-      ],
+      ),
     );
   }
 }

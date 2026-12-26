@@ -2,6 +2,13 @@ import '../theme/document_style.dart';
 
 import 'package:pdf/widgets.dart' as pw;
 
+typedef ExperienceDetails = ({
+  String title,
+  String company,
+  String period,
+  String description,
+});
+
 // ==================================================
 // SECTION: Experience Entry
 // ==================================================

@@ -15,6 +15,7 @@
 - Preserve saved/draft separation, explicit Speichern/Discard, active state and manual ordering. Export only saved active entries in their intended order; don't duplicate professional data across applications.
 - Use saved isActive flags and manual order for professional data. Keep the current cover letter in application.json and the reusable signing identity in the profile. Treat original and processed signature images as private data.
 - Maintain safe serialized JSON writes and managed file references; don't remove files still referenced by saved state. Do not commit real CVs, certificates, photos, credentials or runtime profile files.
+- Future PDF templates use the shared DocumentPagination and cover contact layout. Respect the order Deckblatt, Anschreiben, Lebenslauf/Berufserfahrung, Ausbildung & Weiterbildung, Weitere Angaben, Projekte, Zeugnisse. Start Education, Additional Information and Projects on fresh pages. Two-column layouts pair personal and contact information with Work Experience, then Technical Skills followed by Languages with Education. Finish each sidebar within its own section and omit empty pages. Use full-width layouts for Additional Information and Projects. Preserve the order of active entries and use the shared sidebar typography and spacing tokens.
 
 ## Verification and handoff
 - Small UI changes: local visual/targeted checks; features: targeted unit/widget tests plus relevant regression; shared storage or PDF pipeline changes: broader checks.

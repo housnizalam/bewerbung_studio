@@ -18,50 +18,31 @@ abstract final class ContactInformationBlock {
     DocumentStyle style = const DocumentStyle(),
     required PersonalData data,
   }) {
-    final address = _buildAddress(data);
-
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
-
       children: [
-        if (data.birthDate != null)
-          _buildContactItem(
-            label: style.label('Geburtsdatum', 'Date of birth'),
-            value: DateFormat('dd.MM.yyyy').format(data.birthDate!),
-          ),
-
-        if (address.isNotEmpty)
-          _buildContactItem(
-            label: style.label('Adresse', 'Address'),
-            value: address,
-          ),
-
-        if (data.phone.trim().isNotEmpty)
-          _buildContactItem(
-            label: style.label('Telefon', 'Phone'),
-            value: data.phone,
-          ),
-
-        if (data.email.trim().isNotEmpty)
-          _buildContactItem(
-            label: style.label('E-Mail', 'Email'),
-            value: data.email,
-          ),
-
-        if (data.website.trim().isNotEmpty)
-          _buildContactItem(
-            label: style.label('Webseite', 'Website'),
-            value: data.website,
-          ),
-
-        if (data.linkedIn.trim().isNotEmpty)
-          _buildContactItem(label: 'LinkedIn', value: data.linkedIn),
-
-        if (data.github.trim().isNotEmpty)
-          _buildContactItem(label: 'GitHub', value: data.github),
+        for (final (label, value) in fields(data, style))
+          _buildContactItem(label: label, value: value, style: style),
       ],
     );
   }
+
+  static Iterable<(String, String)> fields(
+    PersonalData data,
+    DocumentStyle style,
+  ) => [
+    if (data.birthDate != null)
+      (
+        style.label('Geburtsdatum', 'Date of birth'),
+        DateFormat('dd.MM.yyyy').format(data.birthDate!),
+      ),
+    (style.label('Adresse', 'Address'), _buildAddress(data)),
+    (style.label('Telefon', 'Phone'), data.phone),
+    (style.label('E-Mail', 'Email'), data.email),
+    (style.label('Webseite', 'Website'), data.website),
+    ('LinkedIn', data.linkedIn),
+    ('GitHub', data.github),
+  ].where((field) => field.$2.trim().isNotEmpty);
 
   // ==================================================
   // SECTION: Contact Item
@@ -70,6 +51,7 @@ abstract final class ContactInformationBlock {
   static pw.Widget _buildContactItem({
     required String label,
     required String value,
+    required DocumentStyle style,
   }) {
     return pw.Padding(
       padding: const pw.EdgeInsets.only(bottom: 6),
@@ -77,11 +59,8 @@ abstract final class ContactInformationBlock {
       child: pw.Row(
         crossAxisAlignment: pw.CrossAxisAlignment.start,
         children: [
-          pw.SizedBox(
-            width: 88,
-            child: pw.Text(label, style: DocumentStyle.detail),
-          ),
-          pw.Expanded(child: pw.Text(value, style: DocumentStyle.body)),
+          pw.SizedBox(width: 88, child: pw.Text(label, style: style.metadata)),
+          pw.Expanded(child: pw.Text(value, style: style.prose)),
         ],
       ),
     );

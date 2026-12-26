@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/pdf.dart';
@@ -29,7 +27,7 @@ class DesignPreview extends ConsumerStatefulWidget {
 }
 
 class _DesignPreviewState extends ConsumerState<DesignPreview> {
-  late Future<Uint8List> preview = _render();
+  late Future<GeneratedPdf> preview = _render();
   @override
   void didUpdateWidget(DesignPreview old) {
     super.didUpdateWidget(old);
@@ -41,18 +39,14 @@ class _DesignPreviewState extends ConsumerState<DesignPreview> {
     }
   }
 
-  Future<Uint8List> _render() async {
+  Future<GeneratedPdf> _render() async {
     final design = widget.design;
     final repo = ref.read(designRepositoryProvider);
     final data = await loadSavedDocument(ref, widget.language);
     final custom = design.mode == CoverMode.custom
         ? await repo.prepare(design.cover!)
         : null;
-    return (await PdfService().generate(
-      data,
-      design,
-      customPage: custom,
-    )).bytes;
+    return PdfService().generate(data, design, customPage: custom);
   }
 
   @override
@@ -61,7 +55,7 @@ class _DesignPreviewState extends ConsumerState<DesignPreview> {
     if (widget.design.mode == CoverMode.custom && widget.design.cover == null) {
       return Center(child: Text(l.designMissing));
     }
-    return FutureBuilder<Uint8List>(
+    return FutureBuilder<GeneratedPdf>(
       key: ObjectKey(widget.design),
       future: preview,
       builder: (context, snapshot) {
@@ -83,17 +77,32 @@ class _DesignPreviewState extends ConsumerState<DesignPreview> {
         if (!snapshot.hasData) {
           return const Center(child: CircularProgressIndicator());
         }
-        return PdfPreview(
-          key: ObjectKey(snapshot.requireData),
-          build: (_) => snapshot.requireData,
-          initialPageFormat: PdfPageFormat.a4,
-          useActions: false,
-          canDebug: false,
-          allowPrinting: false,
-          allowSharing: false,
-          canChangeOrientation: false,
-          canChangePageFormat: false,
-          dpi: 110,
+        final result = snapshot.requireData;
+        return Column(
+          children: [
+            if (result.lowContrast)
+              Padding(
+                padding: const EdgeInsets.all(AppDimensions.spacingSm),
+                child: Text(
+                  l.designContrastWarning,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            Expanded(
+              child: PdfPreview(
+                key: ObjectKey(result.bytes),
+                build: (_) => result.bytes,
+                initialPageFormat: PdfPageFormat.a4,
+                useActions: false,
+                canDebug: false,
+                allowPrinting: false,
+                allowSharing: false,
+                canChangeOrientation: false,
+                canChangePageFormat: false,
+                dpi: 110,
+              ),
+            ),
+          ],
         );
       },
     );

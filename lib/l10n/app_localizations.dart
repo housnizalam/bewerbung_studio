@@ -233,8 +233,50 @@ abstract class AppLocalizations {
   /// No description provided for @designReset.
   ///
   /// In de, this message translates to:
-  /// **'Standardfarbe wiederherstellen'**
+  /// **'Farbpalette zurücksetzen'**
   String get designReset;
+
+  /// No description provided for @designPrimary.
+  ///
+  /// In de, this message translates to:
+  /// **'Primärfarbe'**
+  String get designPrimary;
+
+  /// No description provided for @designSecondary.
+  ///
+  /// In de, this message translates to:
+  /// **'Sekundärfarbe'**
+  String get designSecondary;
+
+  /// No description provided for @designCoverText.
+  ///
+  /// In de, this message translates to:
+  /// **'Deckblatttext'**
+  String get designCoverText;
+
+  /// No description provided for @designHeadingText.
+  ///
+  /// In de, this message translates to:
+  /// **'Abschnittsüberschriften'**
+  String get designHeadingText;
+
+  /// No description provided for @designBodyText.
+  ///
+  /// In de, this message translates to:
+  /// **'Fließtext'**
+  String get designBodyText;
+
+  /// No description provided for @designAutomatic.
+  ///
+  /// In de, this message translates to:
+  /// **'Automatischer Kontrast'**
+  String get designAutomatic;
+
+  /// No description provided for @designContrastWarning.
+  ///
+  /// In de, this message translates to:
+  /// **'Einige gewählte Textfarben haben einen geringen Kontrast zum Hintergrund. Speichern und Exportieren sind weiterhin möglich.'**
+  String get designContrastWarning;
 
   /// No description provided for @designHex.
   ///

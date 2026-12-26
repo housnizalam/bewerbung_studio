@@ -10,6 +10,7 @@ import 'package:bewerbung_studio/features/projects/models/project_entry.dart';
 import 'package:bewerbung_studio/features/projects/models/project_image_format.dart';
 
 import 'package:bewerbung_studio/document_engine/components/projects_block.dart';
+import 'package:bewerbung_studio/document_engine/components/project_document_entry.dart';
 import 'package:bewerbung_studio/document_engine/theme/document_theme.dart';
 
 // ==================================================
@@ -44,6 +45,32 @@ void main() {
     title: 'Inactive Project',
     isActive: false,
   );
+
+  test('Full-width project image boxes grow and retain each format ratio', () {
+    for (final format in ProjectImageFormat.values) {
+      final project = ProjectEntry(
+        id: 'image',
+        title: 'Image',
+        imageFormat: format,
+      );
+      final legacy =
+          ProjectDocumentEntry.imageFor(project, testImage)! as pw.Center;
+      final enlarged =
+          ProjectDocumentEntry.imageFor(
+                project,
+                testImage,
+                widthLimit: 450,
+                heightLimit: 295,
+              )!
+              as pw.Center;
+      final before = legacy.child! as pw.Image;
+      final after = enlarged.child! as pw.Image;
+      expect(after.width!, greaterThan(before.width!));
+      expect(after.width!, lessThanOrEqualTo(450));
+      expect(after.height!, lessThanOrEqualTo(295));
+      expect(after.width! / after.height!, closeTo(format.aspectRatio, .001));
+    }
+  });
 
   // ==================================================
   // SECTION: Test PDF Generator

@@ -77,7 +77,7 @@ abstract final class LanguagesBlock {
           pw.SizedBox(width: 12),
 
           pw.Text(
-            _levelLabel(language.level, style),
+            levelLabel(language.level, style),
 
             style: const pw.TextStyle(color: DocumentStyle.muted),
           ),
@@ -90,7 +90,7 @@ abstract final class LanguagesBlock {
   // SECTION: German Document Level Labels
   // ==================================================
 
-  static String _levelLabel(LanguageLevel level, DocumentStyle style) {
+  static String levelLabel(LanguageLevel level, DocumentStyle style) {
     return switch (level) {
       LanguageLevel.a1 => 'A1',
       LanguageLevel.a2 => 'A2',

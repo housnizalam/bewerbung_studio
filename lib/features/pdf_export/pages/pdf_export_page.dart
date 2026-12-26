@@ -36,7 +36,7 @@ class PdfExportPage extends ConsumerStatefulWidget {
 class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   final _exportService = PdfExportService();
 
-  late Future<({Uint8List bytes, bool multiple})> _documentFuture;
+  late Future<GeneratedPdf> _documentFuture;
   String? _pdfLanguage;
 
   bool _isSaving = false;
@@ -59,9 +59,7 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   // SECTION: Saved document export
   // ==================================================
 
-  Future<({Uint8List bytes, bool multiple})> _generateDocument(
-    String language,
-  ) async {
+  Future<GeneratedPdf> _generateDocument(String language) async {
     final repo = ref.read(designRepositoryProvider);
     final design = (await ref.read(designProvider.future)).saved;
     if (!mounted) throw StateError('Export closed');
@@ -128,7 +126,7 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return FutureBuilder<({Uint8List bytes, bool multiple})>(
+    return FutureBuilder<GeneratedPdf>(
       key: ValueKey(_pdfLanguage),
       future: _documentFuture,
       builder: (context, snapshot) {
@@ -175,6 +173,14 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
               Padding(
                 padding: const EdgeInsets.all(AppDimensions.spacingSm),
                 child: Text(l10n.letterOverflow, textAlign: TextAlign.center),
+              ),
+            if (snapshot.requireData.lowContrast)
+              Padding(
+                padding: const EdgeInsets.all(AppDimensions.spacingSm),
+                child: Text(
+                  l10n.designContrastWarning,
+                  textAlign: TextAlign.center,
+                ),
               ),
             Expanded(child: _buildPreview(bytes)),
 

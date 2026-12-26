@@ -84,7 +84,29 @@ class AppLocalizationsDe extends AppLocalizations {
   String get designColor => 'Dokumentfarbe';
 
   @override
-  String get designReset => 'Standardfarbe wiederherstellen';
+  String get designReset => 'Farbpalette zurücksetzen';
+
+  @override
+  String get designPrimary => 'Primärfarbe';
+
+  @override
+  String get designSecondary => 'Sekundärfarbe';
+
+  @override
+  String get designCoverText => 'Deckblatttext';
+
+  @override
+  String get designHeadingText => 'Abschnittsüberschriften';
+
+  @override
+  String get designBodyText => 'Fließtext';
+
+  @override
+  String get designAutomatic => 'Automatischer Kontrast';
+
+  @override
+  String get designContrastWarning =>
+      'Einige gewählte Textfarben haben einen geringen Kontrast zum Hintergrund. Speichern und Exportieren sind weiterhin möglich.';
 
   @override
   String get designHex => 'Hex-Farbe';

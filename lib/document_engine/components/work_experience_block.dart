@@ -60,6 +60,20 @@ abstract final class WorkExperienceBlock {
     WorkExperience experience,
     DocumentStyle style,
   ) {
+    final entry = details(experience, style);
+    return ExperienceEntry.build(
+      style: style,
+      title: entry.title,
+      company: entry.company,
+      period: entry.period,
+      description: entry.description,
+    );
+  }
+
+  static ExperienceDetails details(
+    WorkExperience experience,
+    DocumentStyle style,
+  ) {
     final companyLine = experience.location.trim().isEmpty
         ? experience.company
         : '${experience.company} · ${experience.location}';
@@ -72,8 +86,7 @@ abstract final class WorkExperienceBlock {
 
     final period = '$start – $end';
 
-    return ExperienceEntry.build(
-      style: style,
+    return (
       title: experience.jobTitle,
 
       company: companyLine,

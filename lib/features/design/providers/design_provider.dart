@@ -34,13 +34,28 @@ class DesignNotifier extends AsyncNotifier<DesignState> {
   }
 
   void select(String id) {
-    TemplateRegistry.resolve(id);
-    _edit(_draft.copyWith(templateId: id));
+    final selected = TemplateRegistry.resolve(id);
+    final previous = TemplateRegistry.resolve(_draft.templateId);
+    _edit(
+      _draft.copyWith(
+        templateId: id,
+        primary: _draft.primary == previous.defaultColor
+            ? selected.defaultColor
+            : _draft.primary,
+      ),
+    );
   }
 
-  void color(int value) => _edit(_draft.copyWith(primary: value | 0xff000000));
-  void resetColor() =>
-      color(TemplateRegistry.resolve(_draft.templateId).defaultColor);
+  void color(int value, {DocumentColorRole role = DocumentColorRole.primary}) {
+    if (!TemplateRegistry.palette(_draft.templateId).containsKey(role)) return;
+    _edit(_draft.withColor(role, value));
+  }
+
+  void resetColor() => _edit(
+    _draft.resetPalette(
+      TemplateRegistry.resolve(_draft.templateId).defaultColor,
+    ),
+  );
   void mode(CoverMode value) => _edit(_draft.copyWith(mode: value));
   void discard() => _edit(state.requireValue.saved);
   void remove() => _edit(

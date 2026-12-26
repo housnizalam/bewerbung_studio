@@ -112,11 +112,17 @@ class _ColorPickerState extends State<DocumentColorPicker> {
               children: [
                 Text(l.designHue),
                 Expanded(
-                  child: Slider(
-                    value: hsv.hue,
-                    max: 360,
-                    activeColor: hue,
-                    onChanged: (v) => change(hsv.withHue(v)),
+                  child: SliderTheme(
+                    data: SliderTheme.of(context)
+                        .copyWith(trackShape: const _RainbowTrack()),
+                    child: Slider(
+                      value: hsv.hue,
+                      max: 360,
+                      activeColor: hue,
+                      semanticFormatterCallback: (value) =>
+                          '${l.designHue} ${value.round()}°',
+                      onChanged: (v) => change(hsv.withHue(v)),
+                    ),
                   ),
                 ),
               ],
@@ -165,6 +171,47 @@ class _ColorPickerState extends State<DocumentColorPicker> {
           child: Text(l.dialogApply),
         ),
       ],
+    );
+  }
+}
+
+class _RainbowTrack extends RoundedRectSliderTrackShape {
+  const _RainbowTrack();
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset offset, {
+    required RenderBox parentBox,
+    required SliderThemeData sliderTheme,
+    required Animation<double> enableAnimation,
+    required TextDirection textDirection,
+    required Offset thumbCenter,
+    Offset? secondaryOffset,
+    bool isDiscrete = false,
+    bool isEnabled = false,
+    double additionalActiveTrackHeight = 2,
+  }) {
+    final rect = getPreferredRect(
+      parentBox: parentBox,
+      offset: offset,
+      sliderTheme: sliderTheme,
+      isEnabled: isEnabled,
+      isDiscrete: isDiscrete,
+    );
+    if (rect.isEmpty) return;
+    final reversed = textDirection == TextDirection.rtl;
+    final spectrum = LinearGradient(
+      begin: reversed ? Alignment.centerRight : Alignment.centerLeft,
+      end: reversed ? Alignment.centerLeft : Alignment.centerRight,
+      colors: [
+        for (var hue = 0; hue <= 360; hue += 60)
+          HSVColor.fromAHSV(1, hue.toDouble(), 1, 1).toColor(),
+      ],
+    );
+    context.canvas.drawRRect(
+      RRect.fromRectAndRadius(rect, Radius.circular(rect.height / 2)),
+      Paint()..shader = spectrum.createShader(rect),
     );
   }
 }

@@ -37,9 +37,11 @@ abstract final class PersonalInformationBlock {
               if (data.jobTitle.isNotEmpty)
                 pw.Text(
                   data.jobTitle,
-                  style: const pw.TextStyle(
-                    fontSize: 16,
-                    color: DocumentStyle.muted,
+                  style: style.bodyStyle(
+                    const pw.TextStyle(
+                      fontSize: 16,
+                      color: DocumentStyle.muted,
+                    ),
                   ),
                 ),
 

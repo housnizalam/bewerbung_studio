@@ -78,12 +78,12 @@ class _DesignPageState extends ConsumerState<DesignPage> {
     if (mounted && confirmed == true) notifier.discard();
   }
 
-  Future<void> color(int initial) async {
+  Future<void> color(DocumentColorRole role, int initial) async {
     final value = await showDialog<int>(
       context: context,
       builder: (_) => DocumentColorPicker(initial: initial),
     );
-    if (mounted && value != null) notifier.color(value);
+    if (mounted && value != null) notifier.color(value, role: role);
   }
 
   @override
@@ -171,17 +171,47 @@ class _DesignPageState extends ConsumerState<DesignPage> {
     const SizedBox(height: AppDimensions.spacingLg),
     Text(l.designColor, style: Theme.of(context).textTheme.titleMedium),
     const SizedBox(height: AppDimensions.spacingSm),
-    OutlinedButton.icon(
-      onPressed: () => color(draft.primary),
-      icon: CircleAvatar(radius: 10, backgroundColor: Color(draft.primary)),
-      label: Text('${l.designPick}  #${colorHex(draft.primary)}'),
-    ),
+    for (final entry in TemplateRegistry.palette(draft.templateId).entries)
+      _colorControl(draft, entry.key, entry.value),
     TextButton.icon(
       onPressed: notifier.resetColor,
       icon: const Icon(Icons.restart_alt),
       label: Text(l.designReset),
     ),
   ];
+
+  Widget _colorControl(
+    DocumentDesign draft,
+    DocumentColorRole role,
+    int fallback,
+  ) {
+    final chosen = role == DocumentColorRole.primary
+        ? draft.primary
+        : draft.colorOverride(role);
+    final value = chosen ?? fallback;
+    final label = switch (role) {
+      DocumentColorRole.primary => l.designPrimary,
+      DocumentColorRole.secondary => l.designSecondary,
+      DocumentColorRole.coverText => l.designCoverText,
+      DocumentColorRole.headingText => l.designHeadingText,
+      DocumentColorRole.bodyText => l.designBodyText,
+    };
+    final automatic = chosen == null && role != DocumentColorRole.secondary;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppDimensions.spacingXs),
+      child: OutlinedButton.icon(
+        key: ValueKey(role),
+        onPressed: () => color(role, value),
+        icon: CircleAvatar(radius: 10, backgroundColor: Color(value)),
+        label: Text(
+          [
+            '$label  #${colorHex(value)}',
+            if (automatic) l.designAutomatic,
+          ].join('\n'),
+        ),
+      ),
+    );
+  }
 
   // SECTION: Independent cover selection
   Widget _controls(DocumentDesign draft, bool busy) {
