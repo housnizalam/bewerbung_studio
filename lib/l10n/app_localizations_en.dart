@@ -19,6 +19,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myData => 'My Data';
 
   @override
+  String get dashboardProfile => 'My Profile';
+
+  @override
+  String get dashboardEditProfile => 'Edit personal information';
+
+  @override
+  String get dashboardProfileEmpty =>
+      'Add your name, professional title, and contact details.';
+
+  @override
+  String get dashboardProfileUnavailable => 'Could not load your profile.';
+
+  @override
+  String get dashboardDesign => 'Current Design';
+
+  @override
+  String get dashboardChangeDesign => 'Change design';
+
+  @override
+  String get dashboardTemplateSample =>
+      'Sample cover for the selected template';
+
+  @override
+  String get dashboardQuickActions => 'Quick Actions';
+
+  @override
+  String get dashboardEditLetter => 'Edit cover letter';
+
+  @override
+  String get dashboardPreviewApplication => 'Preview application';
+
+  @override
+  String get dashboardLoading => 'Loading…';
+
+  @override
+  String get dashboardCountsUnavailable => 'Counts unavailable';
+
+  @override
+  String dashboardDataCount(int total, int active) {
+    return '$total total · $active active';
+  }
+
+  @override
   String get application => 'Cover Letter';
 
   @override

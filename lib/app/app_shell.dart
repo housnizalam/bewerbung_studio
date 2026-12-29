@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../core/theme/app_colors.dart';
 import '../features/cover_letter/pages/cover_letter_page.dart';
 import '../features/design/pages/design_page.dart';
+import '../features/dashboard/pages/dashboard_page.dart';
+import '../features/personal_data/navigation/personal_data_section.dart';
 import '../core/theme/app_dimensions.dart';
 import '../l10n/app_localizations.dart';
 import 'navigation/app_destination.dart';
@@ -31,6 +33,8 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   AppDestination _selectedDestination = AppDestination.dashboard;
+  PersonalDataSection _initialDataSection = PersonalDataSection.personal;
+  bool _savePdfOnOpen = false;
 
   // ==================================================
   // SECTION: Navigation State
@@ -43,6 +47,22 @@ class _AppShellState extends State<AppShell> {
 
     setState(() {
       _selectedDestination = destination;
+      _initialDataSection = PersonalDataSection.personal;
+      _savePdfOnOpen = false;
+    });
+  }
+
+  void _openDataSection(PersonalDataSection section) {
+    setState(() {
+      _initialDataSection = section;
+      _selectedDestination = AppDestination.myData;
+    });
+  }
+
+  void _exportFromDashboard() {
+    setState(() {
+      _savePdfOnOpen = true;
+      _selectedDestination = AppDestination.exportPdf;
     });
   }
 
@@ -83,8 +103,18 @@ class _AppShellState extends State<AppShell> {
   // ==================================================
 
   Widget _buildPageContent(BuildContext context) {
+    if (_selectedDestination == AppDestination.dashboard) {
+      return DashboardPage(
+        openDataSection: _openDataSection,
+        openLetter: () => _selectDestination(AppDestination.application),
+        openDesign: () => _selectDestination(AppDestination.design),
+        openPreview: () => _selectDestination(AppDestination.exportPdf),
+        exportPdf: _exportFromDashboard,
+      );
+    }
+
     if (_selectedDestination == AppDestination.exportPdf) {
-      return const PdfExportPage();
+      return PdfExportPage(saveOnOpen: _savePdfOnOpen);
     }
 
     if (_selectedDestination == AppDestination.design) {
@@ -95,7 +125,7 @@ class _AppShellState extends State<AppShell> {
     }
 
     if (_selectedDestination == AppDestination.myData) {
-      return const MyDataPage();
+      return MyDataPage(initialSection: _initialDataSection);
     }
 
     final l10n = AppLocalizations.of(context)!;

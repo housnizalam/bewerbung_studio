@@ -2,6 +2,25 @@
   "@@locale": "en",
   "appTitle": "Bewerbung Studio",
   "dashboard": "Dashboard",
+  "dashboardProfile": "My Profile",
+  "dashboardEditProfile": "Edit personal information",
+  "dashboardProfileEmpty": "Add your name, professional title, and contact details.",
+  "dashboardProfileUnavailable": "Could not load your profile.",
+  "dashboardDesign": "Current Design",
+  "dashboardChangeDesign": "Change design",
+  "dashboardTemplateSample": "Sample cover for the selected template",
+  "dashboardQuickActions": "Quick Actions",
+  "dashboardEditLetter": "Edit cover letter",
+  "dashboardPreviewApplication": "Preview application",
+  "dashboardLoading": "Loading…",
+  "dashboardCountsUnavailable": "Counts unavailable",
+  "dashboardDataCount": "{total} total · {active} active",
+  "@dashboardDataCount": {
+    "placeholders": {
+      "total": {"type": "int"},
+      "active": {"type": "int"}
+    }
+  },
   "myData": "My Data",
   "application": "Cover Letter",
   "letterHint": "Type or paste your letter here. Your signature and name are added automatically.",

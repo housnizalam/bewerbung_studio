@@ -18,14 +18,18 @@ import '../../projects/pages/projects_page.dart';
 // ==================================================
 
 class MyDataPage extends StatefulWidget {
-  const MyDataPage({super.key});
+  final PersonalDataSection initialSection;
+  const MyDataPage({
+    super.key,
+    this.initialSection = PersonalDataSection.personal,
+  });
 
   @override
   State<MyDataPage> createState() => _MyDataPageState();
 }
 
 class _MyDataPageState extends State<MyDataPage> {
-  PersonalDataSection _selectedSection = PersonalDataSection.personal;
+  late PersonalDataSection _selectedSection = widget.initialSection;
 
   // ==================================================
   // SECTION: Internal Navigation

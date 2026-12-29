@@ -19,6 +19,50 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myData => 'Meine Daten';
 
   @override
+  String get dashboardProfile => 'Mein Profil';
+
+  @override
+  String get dashboardEditProfile => 'Persönliche Daten bearbeiten';
+
+  @override
+  String get dashboardProfileEmpty =>
+      'Fügen Sie Ihren Namen, Ihre Berufsbezeichnung und Ihre Kontaktdaten hinzu.';
+
+  @override
+  String get dashboardProfileUnavailable =>
+      'Das Profil konnte nicht geladen werden.';
+
+  @override
+  String get dashboardDesign => 'Aktuelles Design';
+
+  @override
+  String get dashboardChangeDesign => 'Design ändern';
+
+  @override
+  String get dashboardTemplateSample =>
+      'Beispieldeckblatt der ausgewählten Vorlage';
+
+  @override
+  String get dashboardQuickActions => 'Schnellaktionen';
+
+  @override
+  String get dashboardEditLetter => 'Anschreiben bearbeiten';
+
+  @override
+  String get dashboardPreviewApplication => 'Bewerbung ansehen';
+
+  @override
+  String get dashboardLoading => 'Wird geladen…';
+
+  @override
+  String get dashboardCountsUnavailable => 'Anzahl nicht verfügbar';
+
+  @override
+  String dashboardDataCount(int total, int active) {
+    return '$total gesamt · $active aktiv';
+  }
+
+  @override
   String get application => 'Anschreiben';
 
   @override

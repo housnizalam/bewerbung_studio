@@ -35,10 +35,15 @@
 - [x] القبول اليدوي لقوالب الدفعة الأخيرة في Windows Design/PDF Export.
 - [x] تخصيص ألوان القوالب والنصوص — **Completed — Manual Acceptance Passed**.
 
-## 5. MVP verification & release — مخططة
-- [ ] إكمال Dashboard/Settings بالحد الضروري، إن احتاجهما MVP.
+## 5. Dashboard / Home — مكتملة ومقبولة يدويًا
+- [x] Dashboard / Home — **Completed — Manual Acceptance Passed**. يشمل القبول الوظائف والتحسين المرئي.
+
+## 6. Settings & Backup — المرحلة التالية
+- [ ] Settings & Backup.
+
+## 7. MVP verification & release — مخططة
 - [ ] اختبار مسار كامل: إدخال البيانات وحفظها، تحرير الخطاب، اختيار التصميم، معاينة PDF ودمج الشهادات والحفظ على Windows.
 - [ ] Regression وتحليل الكود، فحص اللغة والتخزين والملفات وسلامة PDF وتجهيز إصدار Windows بموافقة المستخدم.
 
 ## Later — ليست جزءًا من MVP
-- نسخ احتياطي/استعادة، عدة طلبات/Profiles محفوظة، منصات أخرى، محرر تصميم حر أو إضافات آلية؛ لا تنفذ دون قرار جديد.
+- عدة طلبات/Profiles محفوظة، منصات أخرى، محرر تصميم حر أو إضافات آلية؛ لا تنفذ دون قرار جديد.

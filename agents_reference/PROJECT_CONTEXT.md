@@ -27,7 +27,8 @@
 
 ## بنية التطبيق الحالية
 - Flutter/Dart، Riverpod AsyncNotifier للميزات، Flutter localization (DE/EN)، PDF/printing/pdf_combiner وfile_selector؛ التخزين محلي عبر path_provider.
-- `lib/app/`: Root app, AppShell والتنقل (Dashboard, My Data, Cover Letter, Design, Export PDF, Settings). المحتوى الوظيفي الأساسي حاليًا My Data وCover Letter وDesign وExport PDF؛ باقي الوجهات في AppShell تعرض عناصر مؤقتة.
+- `lib/app/`: Root app وAppShell والتنقل (Dashboard, My Data, Cover Letter, Design, Export PDF, Settings). تعرض Settings عنصرًا مؤقتًا.
+- تقرأ Dashboard البيانات المحفوظة من Riverpod، وتحسب الإجمالي والنشط من قوائم Save. تعرض عينة Deckblatt مرسومة من القالب المختار وتعرض وضع الغلاف المحفوظ بصورة مستقلة. تفتح اختصارات My Data القسم المطلوب، ويستخدم زر التصدير PdfExportPage لتوليد الطلب الكامل ثم فتح مربع الحفظ.
 - `lib/core/`: Theme/Dimensions/Colors, StoragePaths، JsonStorageService، ProfileStorageService، providers؛ التخزين في Application Support Directory تحت storage/data وstorage/media. ProfileStorageService يحفظ الأقسام بتسلسل عمليات الكتابة وschemaVersion.
 - `lib/features/`: وحدات وظيفية حسب المجال (models، repositories، providers، pages، widgets، services حسب الحاجة). Model/Repository/Provider/UI؛ استخدام Saved/Draft states في القوائم المدعومة.
 - `lib/shared/`: مكونات مشتركة للقوائم والنماذج والإحصائيات والحفظ والحذف وغيرها. تجنب تكرارها أو تغييرها دون مراعاة أثر التغيير على الميزات الموجودة.

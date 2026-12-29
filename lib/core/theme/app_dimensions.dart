@@ -63,4 +63,14 @@ abstract final class AppDimensions {
   // ==================================================
 
   static const double formMaxWidth = 1100;
+
+  // SECTION: Dashboard layout
+  static const double dashboardSplitBreakpoint = 720;
+  static const double dashboardDataCardWidth = 220;
+  static const double dashboardPhotoWidth = 116;
+  static const double dashboardPhotoHeight = 148;
+  static const double dashboardPreviewWidth = 105;
+  static const double dashboardPreviewHeight = 148;
+  static const double dashboardActionWidth = 190;
+  static const double dashboardActionHeight = 48;
 }

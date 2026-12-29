@@ -116,6 +116,84 @@ abstract class AppLocalizations {
   /// **'Meine Daten'**
   String get myData;
 
+  /// No description provided for @dashboardProfile.
+  ///
+  /// In de, this message translates to:
+  /// **'Mein Profil'**
+  String get dashboardProfile;
+
+  /// No description provided for @dashboardEditProfile.
+  ///
+  /// In de, this message translates to:
+  /// **'Persönliche Daten bearbeiten'**
+  String get dashboardEditProfile;
+
+  /// No description provided for @dashboardProfileEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Fügen Sie Ihren Namen, Ihre Berufsbezeichnung und Ihre Kontaktdaten hinzu.'**
+  String get dashboardProfileEmpty;
+
+  /// No description provided for @dashboardProfileUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Profil konnte nicht geladen werden.'**
+  String get dashboardProfileUnavailable;
+
+  /// No description provided for @dashboardDesign.
+  ///
+  /// In de, this message translates to:
+  /// **'Aktuelles Design'**
+  String get dashboardDesign;
+
+  /// No description provided for @dashboardChangeDesign.
+  ///
+  /// In de, this message translates to:
+  /// **'Design ändern'**
+  String get dashboardChangeDesign;
+
+  /// No description provided for @dashboardTemplateSample.
+  ///
+  /// In de, this message translates to:
+  /// **'Beispieldeckblatt der ausgewählten Vorlage'**
+  String get dashboardTemplateSample;
+
+  /// No description provided for @dashboardQuickActions.
+  ///
+  /// In de, this message translates to:
+  /// **'Schnellaktionen'**
+  String get dashboardQuickActions;
+
+  /// No description provided for @dashboardEditLetter.
+  ///
+  /// In de, this message translates to:
+  /// **'Anschreiben bearbeiten'**
+  String get dashboardEditLetter;
+
+  /// No description provided for @dashboardPreviewApplication.
+  ///
+  /// In de, this message translates to:
+  /// **'Bewerbung ansehen'**
+  String get dashboardPreviewApplication;
+
+  /// No description provided for @dashboardLoading.
+  ///
+  /// In de, this message translates to:
+  /// **'Wird geladen…'**
+  String get dashboardLoading;
+
+  /// No description provided for @dashboardCountsUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Anzahl nicht verfügbar'**
+  String get dashboardCountsUnavailable;
+
+  /// No description provided for @dashboardDataCount.
+  ///
+  /// In de, this message translates to:
+  /// **'{total} gesamt · {active} aktiv'**
+  String dashboardDataCount(int total, int active);
+
   /// No description provided for @application.
   ///
   /// In de, this message translates to:

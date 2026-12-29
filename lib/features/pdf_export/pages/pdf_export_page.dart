@@ -1,5 +1,4 @@
-import '../../cover_letter/models/cover_letter.dart';
-
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -11,6 +10,7 @@ import 'package:pdf/pdf.dart';
 import 'package:printing/printing.dart';
 
 import '../../../core/theme/app_dimensions.dart';
+import '../../cover_letter/models/cover_letter.dart';
 import '../../../document_engine/services/pdf_service.dart';
 import '../../../document_engine/services/custom_cover_document.dart';
 import '../../design/providers/design_provider.dart';
@@ -27,14 +27,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 // ==================================================
 
 class PdfExportPage extends ConsumerStatefulWidget {
-  const PdfExportPage({super.key});
+  final bool saveOnOpen;
+  const PdfExportPage({super.key, this.saveOnOpen = false});
 
   @override
   ConsumerState<PdfExportPage> createState() => _PdfExportPageState();
 }
 
+final pdfExportServiceProvider = Provider((ref) => PdfExportService());
+
 class _PdfExportPageState extends ConsumerState<PdfExportPage> {
-  final _exportService = PdfExportService();
+  late bool _savePending = widget.saveOnOpen;
 
   late Future<GeneratedPdf> _documentFuture;
   String? _pdfLanguage;
@@ -52,6 +55,7 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     if (_pdfLanguage != language) {
       _pdfLanguage = language;
       _documentFuture = _generateDocument(language);
+      if (_savePending) unawaited(_saveWhenReady(_documentFuture));
     }
   }
 
@@ -80,6 +84,18 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
   // ==================================================
   // SECTION: Save PDF
   // ==================================================
+  Future<void> _saveWhenReady(Future<GeneratedPdf> pending) async {
+    final GeneratedPdf document;
+    try {
+      document = await pending;
+    } catch (_) {
+      // FutureBuilder presents generation errors.
+      return;
+    }
+    if (!mounted || !_savePending || pending != _documentFuture) return;
+    _savePending = false;
+    await _savePdf(document.bytes);
+  }
 
   Future<void> _savePdf(Uint8List bytes) async {
     if (_isSaving) return;
@@ -89,10 +105,9 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     });
 
     try {
-      final filePath = await _exportService.savePdf(
-        bytes: bytes,
-        suggestedName: 'Bewerbung.pdf',
-      );
+      final filePath = await ref
+          .read(pdfExportServiceProvider)
+          .savePdf(bytes: bytes, suggestedName: 'Bewerbung.pdf');
 
       if (!mounted || filePath == null) return;
 

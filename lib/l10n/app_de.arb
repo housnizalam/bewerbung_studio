@@ -3,6 +3,25 @@
   "appTitle": "Bewerbung Studio",
   "dashboard": "Übersicht",
   "myData": "Meine Daten",
+  "dashboardProfile": "Mein Profil",
+  "dashboardEditProfile": "Persönliche Daten bearbeiten",
+  "dashboardProfileEmpty": "Fügen Sie Ihren Namen, Ihre Berufsbezeichnung und Ihre Kontaktdaten hinzu.",
+  "dashboardProfileUnavailable": "Das Profil konnte nicht geladen werden.",
+  "dashboardDesign": "Aktuelles Design",
+  "dashboardChangeDesign": "Design ändern",
+  "dashboardTemplateSample": "Beispieldeckblatt der ausgewählten Vorlage",
+  "dashboardQuickActions": "Schnellaktionen",
+  "dashboardEditLetter": "Anschreiben bearbeiten",
+  "dashboardPreviewApplication": "Bewerbung ansehen",
+  "dashboardLoading": "Wird geladen…",
+  "dashboardCountsUnavailable": "Anzahl nicht verfügbar",
+  "dashboardDataCount": "{total} gesamt · {active} aktiv",
+  "@dashboardDataCount": {
+    "placeholders": {
+      "total": {"type": "int"},
+      "active": {"type": "int"}
+    }
+  },
   "application": "Anschreiben",
   "letterHint": "Anschreiben hier eingeben oder einfügen. Name und Unterschrift werden automatisch ergänzt.",
   "letterUnsaved": "Nicht gespeicherte Änderungen",
