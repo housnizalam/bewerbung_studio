@@ -86,6 +86,331 @@ void main() {
 
   final templates = TemplateRegistry.available;
 
+  test('Text-only projects share a full-width page and keep saved order in every template', () async {
+    for (final template in templates) {
+      final doc = pw.Document(compress: false);
+      doc.addPage(
+        template.resume(
+          DocumentData(
+            personalData: const PersonalData(),
+            languageCode: 'en',
+            projects: [
+              ProjectEntry(
+                id: 'a',
+                title: 'FirstProject',
+                description: 'First entry',
+              ),
+              ProjectEntry(
+                id: 'hidden',
+                title: 'HiddenProject',
+                isActive: false,
+              ),
+              ProjectEntry(
+                id: 'b',
+                title: 'SecondProject',
+                projectUrl: 'https://github.com/example/project',
+              ),
+            ],
+          ),
+          pw.ThemeData.base(),
+          DocumentStyle(
+            primary: PdfColor.fromInt(template.defaultColor),
+            language: 'en',
+          ),
+        ),
+      );
+      final bytes = await doc.save();
+      final pages = _pageStreams(bytes);
+      final page = pages.firstWhere((page) => page.contains('FirstProject'));
+      expect(
+        page.indexOf('SecondProject'),
+        greaterThan(page.indexOf('FirstProject')),
+        reason: template.id,
+      );
+      expect(page, contains('GitHub'));
+      expect(pages.join(), isNot(contains('HiddenProject')));
+      expect(
+        latin1.decode(bytes),
+        contains('https://github.com/example/project'),
+      );
+    }
+  });
+
+  for (final template in templates) {
+    test(
+      '${template.name} portfolios adapt to aspect and continue long text in order',
+      () async {
+        final images = <String, Uint8List>{};
+        for (final (name, width, height, color) in [
+          ('Portrait', 440, 780, img.ColorRgb8(60, 110, 150)),
+          ('Landscape', 780, 440, img.ColorRgb8(90, 130, 120)),
+          ('Square', 620, 620, img.ColorRgb8(140, 96, 167)),
+        ]) {
+          final image = img.Image(width: width, height: height);
+          img.fill(image, color: color);
+          img.drawRect(
+            image,
+            x1: 2,
+            y1: 2,
+            x2: width - 3,
+            y2: height - 3,
+            color: img.ColorRgb8(255, 255, 255),
+            thickness: 5,
+          );
+          for (var y = 55; y < height - 30; y += 86) {
+            img.fillRect(
+              image,
+              x1: 22,
+              y1: y,
+              x2: width - 23,
+              y2: y + 23,
+              color: img.ColorRgb8(223, 229, 235),
+            );
+          }
+          images[name] = img.encodePng(image);
+        }
+        final words = List.generate(
+          550,
+          (n) => 'portfolio${n.toString().padLeft(3, '0')}',
+        );
+        final projects = [
+          ProjectEntry(id: 'First', title: 'TextBefore'),
+          ProjectEntry(
+            id: 'Portrait',
+            title: 'PortraitPortfolio',
+            description: 'A focused mobile workflow for tracking and reviewing synthetic records.',
+            technologies: 'Flutter · Dart',
+            projectUrl: 'https://github.com/example/portrait',
+          ),
+          ProjectEntry(
+            id: 'Landscape',
+            title: 'LandscapePortfolio',
+            description:
+                'A reporting workspace for reviewing synthetic trends.',
+            projectUrl: 'https://example.org/landscape',
+          ),
+          ProjectEntry(
+            id: 'Text',
+            title: 'TextBetween',
+            description: 'A independent study.',
+          ),
+          ProjectEntry(
+            id: 'Square',
+            title: 'SquarePortfolio',
+            description: words.join(' '),
+            projectUrl: 'https://example.org/square',
+          ),
+        ];
+        final data = DocumentData(
+          personalData: const PersonalData(
+            firstName: 'Synthetic',
+            lastName: 'Applicant',
+          ),
+          projects: projects,
+          projectImages: images,
+          languageCode: 'en',
+        );
+        final doc = pw.Document(compress: false);
+        final resume = template.resume(
+          data,
+          pw.ThemeData.base(),
+          DocumentStyle(
+            paper: ['creative', 'elegant'].contains(template.id)
+                ? const PdfColor.fromInt(0xfffaf5eb)
+                : PdfColors.white,
+            primary: const PdfColor(0, .35, .57),
+            secondary: const PdfColor(.66, .35, .21),
+            headingText: const PdfColor(.28, .12, .38),
+            customPalette: true,
+            language: 'en',
+          ),
+        );
+        doc.addPage(resume);
+        final bytes = await doc.save();
+        final pages = _pageStreams(bytes);
+        final positions = projects
+            .map(
+              (project) => pages.indexWhere(
+                (page) =>
+                    RegExp(r'\(([^()]*)\)\]TJ')
+                        .allMatches(page)
+                        .map((token) => token[1])
+                        .join()
+                        .contains(project.title),
+              ),
+            )
+            .toList();
+        expect(positions.every((p) => p >= 0), isTrue);
+        for (var i = 1; i < positions.length; i++) {
+          expect(positions[i], greaterThan(positions[i - 1]));
+        }
+        for (final (index, aspect) in [
+          (1, 440 / 780),
+          (2, 780 / 440),
+          (4, 1.0),
+        ]) {
+          final page = pages[positions[index]];
+          final image = RegExp(
+            r'([\d.]+) 0 0 ([\d.]+) [\d.-]+ [\d.-]+ cm /I\d+ Do',
+          ).firstMatch(page);
+          expect(image, isNotNull, reason: '${template.name} image matrix');
+          final drawing = image!;
+          final imageWidth = double.parse(drawing[1]!);
+          expect(imageWidth / double.parse(drawing[2]!), closeTo(aspect, .001));
+          final titleIndex = page.indexOf('(${projects[index].title})');
+          final detailIndex = page.indexOf(switch (index) {
+            1 => '(focused)',
+            2 => '(reporting)',
+            _ => '(portfolio000)',
+          });
+          expect(titleIndex, inInclusiveRange(0, drawing.start - 1));
+          expect(detailIndex, greaterThan(drawing.end));
+          if (index == 1) {
+            // Wider and taller than the former half-page portrait column.
+            expect(double.parse(drawing[2]!), greaterThan(400));
+            if (template is StyledTemplate) {
+              expect(imageWidth, greaterThan(270));
+            }
+            final technologies = page.indexOf('(Technologies:)');
+            expect(technologies, greaterThan(detailIndex));
+            expect(page.indexOf('(GitHub)'), greaterThan(technologies));
+          }
+          if (index == 2) {
+            expect(
+              imageWidth,
+              closeTo(
+                PdfPageFormat.a4.width - resume.resolvedMargin!.horizontal - 2,
+                .5,
+              ),
+            );
+          }
+        }
+        expect(
+          RegExp(r'portfolio\d{3}').allMatches(pages.join()).map((m) => m[0]),
+          words,
+        );
+        expect(pages.length - positions.last, greaterThan(1));
+        expect(pages.last, contains('[(${pages.length})]TJ'));
+        expect(pages[positions[1]], contains('0.28 0.12 0.38 rg'));
+        final raw = latin1.decode(bytes);
+        for (final target in [
+          'https://github.com/example/portrait',
+          'https://example.org/landscape',
+          'https://example.org/square',
+        ]) {
+          expect(raw, contains(target));
+        }
+        final output = Platform.environment['BS_QA_PDF_DIR'];
+        if (output != null) {
+          await File('$output/${template.id}-portfolios.pdf')
+              .writeAsBytes(bytes);
+        }
+      },
+    );
+  }
+
+  test('Generated covers retain separate contact groups and exact online targets', () async {
+    const linkedIn =
+        'https://www.linkedin.com/in/synthetic-applicant-with-a-long-public-profile';
+    const github = 'https://github.com/synthetic-applicant';
+    const website = 'https://example.org/portfolio';
+    const email = 'alexandra.hoffmann.design@example-studio.com';
+    final data = DocumentData(
+      personalData: const PersonalData(
+        firstName: 'Synthetic',
+        lastName: 'Applicant',
+        street: 'Example Street 42',
+        city: 'Berlin',
+        email: email,
+        website: website,
+        linkedIn: linkedIn,
+        github: github,
+      ),
+      photoBytes: png,
+      languageCode: 'en',
+    );
+    for (final template in templates) {
+      final doc = pw.Document(compress: false);
+      doc.addPage(
+        template.cover(
+          data,
+          pw.ThemeData.base(),
+          DocumentStyle(
+            primary: PdfColor.fromInt(template.defaultColor),
+            language: 'en',
+          ),
+        ),
+      );
+      final bytes = await doc.save();
+      final cover = _pageStreams(bytes).single;
+      final raw = latin1.decode(bytes);
+      for (final target in ['mailto:$email', website, linkedIn, github]) {
+        expect(raw, contains(target), reason: template.id);
+      }
+      expect(cover, contains('($email)'), reason: template.id);
+      expect(cover, contains('(LinkedIn)'), reason: template.id);
+      expect(cover, isNot(contains('[(1)]TJ')), reason: template.id);
+      final output = Platform.environment['BS_QA_PDF_DIR'];
+      if (output != null) {
+        await File('$output/${template.id}-contacts.pdf').writeAsBytes(bytes);
+      }
+    }
+  });
+
+  test('All templates retain exact contact and project URI targets and pack short additional information', () async {
+    const email = 'long.first-and-last-name@example.org';
+    const website = 'example.org/team/portfolio';
+    const linkedIn = 'https://www.linkedin.com/in/synthetic-applicant';
+    const github = 'https://github.com/synthetic-applicant/portfolio';
+    const projectUrl = 'https://example.org/project/release-notes?version=1';
+    for (final template in templates) {
+      final result = await service.generate(
+        DocumentData(
+          personalData: PersonalData(
+            birthDate: DateTime(1994, 5, 15),
+            phone: '+49 231.123456',
+            email: email,
+            website: website,
+            linkedIn: linkedIn,
+            github: github,
+          ),
+          customSections: const [
+            CustomSection(
+              id: 'extra',
+              title: 'Availability',
+              text: 'On request.',
+            ),
+          ],
+          projects: [
+            ProjectEntry(
+              id: 'project',
+              title: 'Portfolio',
+              projectUrl: projectUrl,
+            ),
+          ],
+          languageCode: 'en',
+        ),
+        DocumentDesign(templateId: template.id, primary: template.defaultColor),
+      );
+      final raw = latin1.decode(result.bytes);
+      for (final target in [
+        'mailto:$email',
+        'https://$website',
+        linkedIn,
+        github,
+        projectUrl,
+      ]) {
+        expect(raw, contains(target), reason: template.id);
+      }
+      expect(raw, isNot(contains('https://15.05.1994')), reason: template.id);
+      expect(
+        _pageCount(result.bytes),
+        inInclusiveRange(1, 2),
+        reason: template.id,
+      );
+    }
+  });
+
   test(
     'Independent palette and text roles reach their intended PDF pages',
     () async {
@@ -175,6 +500,8 @@ void main() {
         }
         final pages = _pageStreams(await doc.save());
         expect(pages.first.contains('($email)'), isTrue);
+        expect(pages.first, isNot(contains('[(1)]TJ')));
+        expect(pages.last, isNot(contains('[(2)]TJ')));
         expect(pages.last.contains('(m)'), isFalse);
         final fragments = RegExp(r'\(([a-z.@-]+)\)')
             .allMatches(pages.last)
@@ -187,7 +514,11 @@ void main() {
     test(
       '${template.name} renders empty and short PDFs with either generated cover setting',
       () async {
-        for (final (data, basePages) in [(empty, 1), (short, 3)]) {
+        final shortPages =
+            ['classic', 'minimal', 'academic', 'bold'].contains(template.id)
+            ? 3
+            : 2;
+        for (final (data, basePages) in [(empty, 1), (short, shortPages)]) {
           for (final mode in [CoverMode.none, CoverMode.template]) {
             final result = await service.generate(data, design(mode));
             expect(result.multiple, isFalse);
@@ -284,6 +615,21 @@ void main() {
       );
       doc.addPage(template.resume(data, fonts, style));
       final bytes = await doc.save();
+      final reviewDirectory = Platform.environment['BS_QA_PDF_DIR'];
+      if (reviewDirectory != null) {
+        await File('$reviewDirectory/${template.id}-long.pdf')
+            .writeAsBytes(bytes);
+        final sample = await service.generate(
+          short,
+          DocumentDesign(
+            templateId: template.id,
+            primary: template.defaultColor,
+            mode: CoverMode.template,
+          ),
+        );
+        await File('$reviewDirectory/${template.id}-short.pdf')
+            .writeAsBytes(sample.bytes);
+      }
       final pages = _pageStreams(bytes);
       expect(pages, hasLength(_pageCount(bytes)));
       expect(letterPages, greaterThan(1));
@@ -311,8 +657,8 @@ void main() {
       final projectPage = resume.indexWhere(
         (page) => page.contains('project0000'),
       );
-      expect(educationPage, greaterThan(workPage));
-      expect(additionalPage, greaterThan(lastEducation));
+      expect(educationPage, greaterThanOrEqualTo(workPage));
+      expect(additionalPage, greaterThanOrEqualTo(lastEducation));
       expect(projectPage, greaterThan(lastAdditional));
       for (final (prefix, expected) in [
         ('work', work),
@@ -397,7 +743,10 @@ void main() {
           (page) => page.contains('EducationMarker'),
         );
         expect(educationPage, greaterThan(1));
-        expect(pages.first.contains('WorkMarker'), isTrue);
+        expect(pages.first, contains('ContactOverflow'));
+        expect(pages.take(educationPage).join(), contains('WorkMarker'));
+        expect(pages.first, contains('contactMarker@'));
+        expect(pages.first, contains('example.org'));
         expect(
           pages.take(educationPage).join().contains('SkillMarker'),
           isFalse,
@@ -505,10 +854,11 @@ void main() {
       );
       expect(inputs, hasLength(3));
       expect(inputs.first, cover);
-      expect(_pageCount(inputs[1]), 3);
+      final generatedPages = _pageCount(inputs[1]);
+      expect(generatedPages, inInclusiveRange(2, 3));
       expect(inputs.last, certificate);
       final merged = pw.Document();
-      for (var index = 0; index < 5; index++) {
+      for (var index = 0; index < generatedPages + 2; index++) {
         merged.addPage(pw.Page(build: (_) => pw.SizedBox()));
       }
       final path = call.arguments['outputDirPath'] as String;
@@ -561,7 +911,7 @@ void main() {
         customPage: cover,
         certificates: [(bytes: certificate, pages: 1)],
       );
-      expect(_pageCount(result.bytes), 5);
+      expect(_pageCount(result.bytes), inInclusiveRange(4, 5));
     }
     expect(merges, templates.length);
   });

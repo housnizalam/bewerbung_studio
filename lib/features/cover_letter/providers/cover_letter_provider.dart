@@ -21,27 +21,66 @@ final coverLetterProvider =
 class CoverLetterNotifier extends AsyncNotifier<CoverLetterState> {
   @override
   Future<CoverLetterState> build() async {
-    final saved = await ref.watch(coverLetterRepositoryProvider).loadText();
-    return CoverLetterState(saved, saved);
+    final repository = ref.watch(coverLetterRepositoryProvider);
+    final [saved, company] = await Future.wait([
+      repository.loadText(),
+      repository.loadCompany(),
+    ]);
+    return CoverLetterState(
+      saved,
+      saved,
+      savedCompany: company,
+      draftCompany: company,
+    );
   }
 
-  void edit(String text) {
+  void edit(String text) => _edit(text: text);
+  void editCompany(String company) => _edit(company: company);
+
+  void _edit({String? text, String? company}) {
     final current = state.requireValue;
     if (!current.saving) {
-      state = AsyncData(CoverLetterState(current.saved, text));
+      state = AsyncData(
+        CoverLetterState(
+          current.saved,
+          text ?? current.draft,
+          savedCompany: current.savedCompany,
+          draftCompany: company ?? current.draftCompany,
+        ),
+      );
     }
   }
 
-  void discard() => edit(state.requireValue.saved);
+  void discard() {
+    final current = state.requireValue;
+    _edit(text: current.saved, company: current.savedCompany);
+  }
+
   Future<void> save() async {
     final current = state.requireValue;
     if (current.saving || !current.dirty) return;
+    final company = current.draftCompany.trim();
     state = AsyncData(
-      CoverLetterState(current.saved, current.draft, saving: true),
+      CoverLetterState(
+        current.saved,
+        current.draft,
+        saving: true,
+        savedCompany: current.savedCompany,
+        draftCompany: current.draftCompany,
+      ),
     );
     try {
-      await ref.read(coverLetterRepositoryProvider).saveText(current.draft);
-      state = AsyncData(CoverLetterState(current.draft, current.draft));
+      await ref
+          .read(coverLetterRepositoryProvider)
+          .saveLetter(current.draft, company);
+      state = AsyncData(
+        CoverLetterState(
+          current.draft,
+          current.draft,
+          savedCompany: company,
+          draftCompany: company,
+        ),
+      );
     } catch (_) {
       state = AsyncData(current);
       rethrow;

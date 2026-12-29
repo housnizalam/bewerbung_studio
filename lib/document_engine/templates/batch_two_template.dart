@@ -4,6 +4,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../components/cover_contacts.dart';
 
 import '../components/contact_information_block.dart';
+import '../components/document_links.dart';
 import '../components/document_footer.dart';
 import '../components/education_block.dart';
 import '../components/experience_entry.dart';
@@ -14,6 +15,7 @@ import '../components/work_experience_block.dart';
 import '../models/document_data.dart';
 import '../theme/document_style.dart';
 import 'document_template.dart';
+import 'additional_project_design.dart';
 import 'reference_cover.dart' show mix, polygon;
 
 enum BatchTwoTemplate implements DocumentTemplate {
@@ -67,6 +69,8 @@ enum BatchTwoTemplate implements DocumentTemplate {
     PdfPoint s,
     DocumentStyle style, {
     required bool cover,
+    bool compactHeader = false,
+    bool hasPortrait = false,
   }) {
     final dark = _dark(style);
     final tint = _tint(style);
@@ -103,7 +107,9 @@ enum BatchTwoTemplate implements DocumentTemplate {
 
     rect(cover && _grid ? dark : _paper, 0, 0, 1, 1);
     if (!cover) {
-      if (_grid) {
+      if (compactHeader) {
+        rect(dark, 0, 0, 1, (_margin.top + 23) / s.y);
+      } else if (_grid) {
         rect(dark, 0, 0, 1, .092);
         rect(style.primary, .88, .055, .018, .013);
         rect(_ivory, .54, .061, .46, .001);
@@ -120,11 +126,13 @@ enum BatchTwoTemplate implements DocumentTemplate {
       for (final x in [.065, .925]) {
         rect(mix(dark, PdfColors.white, .65), x, 0, .0013, 1);
       }
-      for (final y in [.16, .263, .46, .604, .89]) {
+      for (final y in [.16, .263, .46, .604, .875]) {
         rect(mix(dark, PdfColors.white, .65), 0, y, 1, .0011);
       }
-      rect(style.primary, .155, .19, .32, .20);
-      rect(style.primary, .52, .505, .335, .18);
+      if (hasPortrait) {
+        rect(style.primary, .155, .19, .32, .20);
+        rect(style.primary, .52, .505, .335, .18);
+      }
     } else if (_oval) {
       wave(tint, .235, (.12, .05, .25, .026, .42, 0));
       wave(dark, .14, (.10, .09, .19, .09, .31, 0));
@@ -233,17 +241,6 @@ enum BatchTwoTemplate implements DocumentTemplate {
       ),
       textAlign: _oval ? pw.TextAlign.center : pw.TextAlign.left,
     );
-    final city = [
-      person.postalCode,
-      person.city,
-      person.country,
-    ].where((value) => value.trim().isNotEmpty).join(' ');
-    final contacts = [
-      city,
-      person.email,
-      person.phone,
-      person.website,
-    ].where((value) => value.trim().isNotEmpty);
     final portrait = photo == null
         ? null
         : pw.Image(photo, fit: pw.BoxFit.cover);
@@ -255,17 +252,25 @@ enum BatchTwoTemplate implements DocumentTemplate {
         : _ivory;
     final identityWidth = this == creative && !creativeWithoutPhoto ? .54 : .79;
     final wideContacts = person.email.length > 65;
-    final contactWidth = this == creative && !wideContacts ? .46 : .81;
+    const contactWidth = .81;
     return pw.Page(
-      pageFormat: size,
-      margin: pw.EdgeInsets.zero,
-      theme: _fonts(fonts),
+      pageTheme: pw.PageTheme(
+        pageFormat: size,
+        margin: pw.EdgeInsets.zero,
+        theme: _fonts(fonts),
+      ),
       build: (_) => pw.Stack(
         children: [
           pw.Positioned.fill(
             child: pw.CustomPaint(
               size: PdfPoint(size.width, size.height),
-              painter: (canvas, size) => _art(canvas, size, style, cover: true),
+              painter: (canvas, size) => _art(
+                canvas,
+                size,
+                style,
+                cover: true,
+                hasPortrait: photo != null,
+              ),
             ),
           ),
           area(
@@ -328,11 +333,11 @@ enum BatchTwoTemplate implements DocumentTemplate {
             ),
           if (person.fullName.isNotEmpty || person.jobTitle.trim().isNotEmpty)
             area(
-              this == creative && !creativeWithoutPhoto ? .40 : .105,
+              this == creative && !creativeWithoutPhoto ? .32 : .105,
               creativeWithoutPhoto
                   ? .30
                   : photo == null
-                  ? .56
+                  ? .42
                   : .705,
               identityWidth,
               creativeWithoutPhoto ? .235 : .165,
@@ -340,12 +345,29 @@ enum BatchTwoTemplate implements DocumentTemplate {
                 identityWidth,
                 [
                   if (person.fullName.isNotEmpty)
-                    title(
-                      person.fullName,
-                      _oval ? 59 : 45,
-                      creativeWithoutPhoto ? dark : light,
-                      background: identityBackground,
-                    ),
+                    if (this == creative && person.fullName.runes.length <= 33)
+                      pw.FittedBox(
+                        fit: pw.BoxFit.scaleDown,
+                        alignment: pw.Alignment.centerLeft,
+                        child: pw.Text(
+                          person.fullName.toUpperCase(),
+                          softWrap: false,
+                          style: _title(
+                            45,
+                            style.coverColor(
+                              creativeWithoutPhoto ? dark : light,
+                              background: identityBackground,
+                            ),
+                          ),
+                        ),
+                      )
+                    else
+                      title(
+                        person.fullName,
+                        _oval ? 59 : 45,
+                        creativeWithoutPhoto ? dark : light,
+                        background: identityBackground,
+                      ),
                   if (person.jobTitle.trim().isNotEmpty) ...[
                     pw.SizedBox(height: 6),
                     pw.Container(
@@ -374,29 +396,39 @@ enum BatchTwoTemplate implements DocumentTemplate {
                 background: creativeWithoutPhoto ? _ivory : null,
               ),
             ),
-          if (contacts.isNotEmpty)
+          if (hasCoverContacts(person))
             area(
               .095,
-              .89,
+              wideContacts ? .835 : .877,
               contactWidth,
-              .10,
-              fit(contactWidth, [
-                pw.Container(
-                  color: wideContacts && !_grid ? _ivory : null,
-                  child: coverContacts(
-                    person,
-                    inline: this != creative,
-                    centered: this != creative,
-                    style: style.coverStyle(
-                      DocumentStyle.body.copyWith(
-                        color: _grid ? _ivory : dark,
-                        fontSize: 12,
+              wideContacts ? .13 : .088,
+              pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.Container(
+                    color: this == creative || (wideContacts && !_grid)
+                        ? _ivory
+                        : null,
+                    padding: const pw.EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    child: coverContacts(
+                      person,
+                      documentStyle: style,
+                      inline: true,
+                      centered: this != creative,
+                      style: style.coverStyle(
+                        DocumentStyle.body.copyWith(
+                          color: _grid ? _ivory : dark,
+                          fontSize: 12,
+                        ),
+                        background: _grid ? dark : _ivory,
                       ),
-                      background: _grid ? dark : _ivory,
                     ),
                   ),
-                ),
-              ]),
+                ],
+              ),
             ),
         ],
       ),
@@ -486,40 +518,60 @@ enum BatchTwoTemplate implements DocumentTemplate {
                 pw.Container(height: .45, color: DocumentStyle.rule),
                 keepWithNext: true,
               ),
+            if (_grid &&
+                !first &&
+                (label == style.label('Berufserfahrung', 'Work Experience') ||
+                    label ==
+                        style.label(
+                          'Ausbildung & Weiterbildung',
+                          'Education & Training',
+                        )))
+              ResumePart(pw.SizedBox(height: 7), keepWithNext: true),
             ...entry,
           ],
+          sectionTitle: label,
           gap: first
-              ? (side ? DocumentStyle.sidebarSectionGap : 13)
+              ? (side
+                    ? DocumentStyle.sidebarSectionGap
+                    : DocumentStyle.sectionGap)
               : side
-              ? DocumentStyle.sidebarFieldGap
-              : 7,
+              ? DocumentStyle.skillGap
+              : label ==
+                    style.label('Technische Kenntnisse', 'Technical Skills')
+              ? DocumentStyle.skillGap
+              : DocumentStyle.entryGap,
         );
         first = false;
       }
     }
 
     List<ResumePart> experience(ExperienceDetails entry) {
-      final indent = _grid ? 125.0 : 97.0;
+      final hasDateColumn = true;
       final date = pw.Text(entry.period, style: style.metadata);
       return [
         if (entry.title.length < 150)
           ResumePart(
-            pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.SizedBox(width: indent, child: date),
-                pw.Expanded(
-                  child: pw.Container(
-                    padding: const pw.EdgeInsets.only(left: 8),
-                    decoration: pw.BoxDecoration(
-                      border: pw.Border(
-                        left: pw.BorderSide(color: style.accent, width: 1),
+            pw.LayoutBuilder(
+              builder: (_, constraints) {
+                final indent = DocumentStyle.dateColumn(constraints!.maxWidth);
+                return pw.Row(
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    pw.SizedBox(width: indent, child: date),
+                    pw.Expanded(
+                      child: pw.Container(
+                        padding: const pw.EdgeInsets.only(left: 8),
+                        decoration: pw.BoxDecoration(
+                          border: pw.Border(
+                            left: pw.BorderSide(color: style.accent, width: 1),
+                          ),
+                        ),
+                        child: pw.Text(entry.title, style: entryTitle),
                       ),
                     ),
-                    child: pw.Text(entry.title, style: entryTitle),
-                  ),
-                ),
-              ],
+                  ],
+                );
+              },
             ),
             keepWithNext: true,
           )
@@ -528,21 +580,29 @@ enum BatchTwoTemplate implements DocumentTemplate {
           ResumePart.text(
             entry.title,
             entryTitle,
-            gap: 2,
+            gap: DocumentStyle.entryDetailGap,
             keepWithNext: true,
-            indent: indent + 8,
+            indent: 8,
+            dateIndent: hasDateColumn,
           ),
         ],
         if (entry.company.trim().isNotEmpty)
           ResumePart.text(
             entry.company,
             style.metadata,
-            indent: indent + 8,
-            gap: 2,
+            indent: 8,
+            dateIndent: hasDateColumn,
+            gap: DocumentStyle.entryDetailGap,
             keepWithNext: entry.description.trim().isNotEmpty,
           ),
         if (entry.description.trim().isNotEmpty)
-          ResumePart.text(entry.description, body, indent: indent + 8, gap: 3),
+          ...ResumePart.paragraphs(
+            entry.description,
+            body,
+            indent: 8,
+            dateIndent: hasDateColumn,
+            gap: 3,
+          ),
       ];
     }
 
@@ -621,37 +681,27 @@ enum BatchTwoTemplate implements DocumentTemplate {
                     DocumentStyle.sidebarBody,
                     background: _oval ? tinted : null,
                   ),
+                  link: contact.$3,
                   gap: 4,
                 ),
               ] else
                 ResumePart.text(
                   '${contact.$1} · ${contact.$2.replaceAll('\n', ', ')}',
                   body,
+                  link: contact.$3,
                 ),
             ],
           ),
           side: hasSidebar,
         ),
-      if (hasSidebar && person.summary.trim().isNotEmpty)
-        ...section(style.label('Kurzprofil', 'Profile'), [
-          [
-            ResumePart.text(
-              person.summary,
-              style.bodyStyle(
-                DocumentStyle.sidebarBody,
-                background: _oval ? tinted : null,
-              ),
-            ),
-          ],
-        ], side: true),
     ];
     final capabilities = [
       ...section(
         style.label('Technische Kenntnisse', 'Technical Skills'),
-        data.skills.map(
-          (skill) => [
-            ResumePart.text(skill.name, hasSidebar ? sidebarBody : body),
-          ],
+        DocumentPagination.skills(
+          data.skills.map((skill) => skill.name),
+          hasSidebar ? sidebarBody : body,
+          sidebar: hasSidebar,
         ),
         side: hasSidebar,
         coral: true,
@@ -705,10 +755,11 @@ enum BatchTwoTemplate implements DocumentTemplate {
                           spacing: 12,
                           runSpacing: 4,
                           children: [
-                            for (final (label, value) in contacts)
-                              pw.Text(
+                            for (final (label, value, link) in contacts)
+                              DocumentLinks.text(
                                 '$label · ${value.replaceAll('\n', ', ')}',
-                                style: style.metadata,
+                                style.metadata,
+                                link: link,
                               ),
                           ],
                         ),
@@ -729,9 +780,10 @@ enum BatchTwoTemplate implements DocumentTemplate {
             ),
           ], gap: 7),
       ],
-      if (!hasSidebar && person.summary.trim().isNotEmpty)
+      if (!hasSidebar) ...side,
+      if (person.summary.trim().isNotEmpty)
         ...section(style.label('Kurzprofil', 'Profile'), [
-          [ResumePart.text(person.summary, body)],
+          ResumePart.paragraphs(person.summary, body),
         ]),
       ...section(
         style.label('Berufserfahrung', 'Work Experience'),
@@ -740,7 +792,6 @@ enum BatchTwoTemplate implements DocumentTemplate {
         ),
         coral: true,
       ),
-      if (!hasSidebar) ...[...side, ...capabilities],
     ];
     final education = [
       ...section(
@@ -749,8 +800,16 @@ enum BatchTwoTemplate implements DocumentTemplate {
           (item) => experience(EducationBlock.details(item, style)),
         ),
       ),
+      if (!hasSidebar && data.educationEntries.isNotEmpty) ...capabilities,
     ];
     final pagination = DocumentPagination();
+    final projectDesign = switch (this) {
+      creative => AdditionalProjectDesign.creative,
+      technical => AdditionalProjectDesign.technical,
+      elegant => AdditionalProjectDesign.elegant,
+    };
+    final projectAccent = this == creative ? _coral(style) : style.primary;
+    final projectInk = _grid ? DocumentStyle.ink : dark;
     Iterable<ResumeGroup> layout(
       String title,
       Iterable<List<ResumePart>> entries,
@@ -768,10 +827,21 @@ enum BatchTwoTemplate implements DocumentTemplate {
       entryTitle,
       body,
       DocumentPagination.separated(layout),
+      appearance: projectDesign.appearance(
+        style,
+        primaryInk: projectInk,
+        panel: dark,
+        accent: projectAccent,
+        type: _title(24, projectInk),
+      ),
     );
     // The title lives in a recurring band. Both columns independently consume
     // their flow, and main content can rewrap across the full sheet afterward.
-    final headerHeight = _grid ? 66.0 : 90.0;
+    final headerHeight = _grid
+        ? 66.0
+        : _oval
+        ? 99.0
+        : 90.0;
     return pw.MultiPage(
       pageTheme: pw.PageTheme(
         pageFormat: PdfPageFormat.a4,
@@ -782,39 +852,65 @@ enum BatchTwoTemplate implements DocumentTemplate {
           child: pw.CustomPaint(
             size: PdfPoint(PdfPageFormat.a4.width, PdfPageFormat.a4.height),
             painter: (canvas, size) {
-              _art(canvas, size, style, cover: false);
+              if (pagination.isPortfolio(context)) {
+                projectDesign.paint(
+                  canvas,
+                  size,
+                  style,
+                  primaryInk: projectInk,
+                  panel: dark,
+                  accent: projectAccent,
+                );
+                return;
+              }
+              final first = pagination.isFirst(context);
+              _art(canvas, size, style, cover: false, compactHeader: !first);
+              final sidebarStart =
+                  (pagination.sidebarTop(context) ??
+                      (first ? .148 * size.y : _margin.top + 23)) /
+                  size.y;
+              final sidebarEnd =
+                  (pagination.sidebarBottom(context) ?? size.y) / size.y;
               if (_oval && pagination.hasSidebar(context)) {
                 polygon(canvas, size, tinted, [
-                  (0, .148),
-                  ((_margin.left + _sideWidth + 6) / size.x, .148),
-                  ((_margin.left + _sideWidth + 6) / size.x, 1),
-                  (0, 1),
+                  (0, sidebarStart),
+                  ((_margin.left + _sideWidth + 6) / size.x, sidebarStart),
+                  ((_margin.left + _sideWidth + 6) / size.x, sidebarEnd),
+                  (0, sidebarEnd),
                 ]);
               }
             },
           ),
         ),
       ),
-      header: (context) => pw.SizedBox(
-        height: headerHeight,
-        child: pw.Align(
-          alignment: _oval ? pw.Alignment.topRight : pw.Alignment.topLeft,
-          child: pw.Text(
-            pagination.isSupplementary(context)
-                ? (_oval
-                      ? style.label('Bewerbung', 'Application')
-                      : style.label('BEWERBUNG', 'APPLICATION'))
-                : _oval
-                ? style.label('Lebenslauf', 'Curriculum Vitae')
-                : style.label('LEBENSLAUF', 'CURRICULUM VITAE'),
-            style: _title(32, style.headingColor(_ivory, background: dark)),
-          ),
-        ),
-      ),
+      header: (context) => pagination.isPortfolio(context)
+          ? pw.SizedBox()
+          : pw.SizedBox(
+              height: pagination.isFirst(context) ? headerHeight : 31,
+              child: pw.Align(
+                alignment: _oval ? pw.Alignment.topRight : pw.Alignment.topLeft,
+                child: pw.Text(
+                  pagination.isSupplementary(context)
+                      ? (_oval
+                            ? style.label('Bewerbung', 'Application')
+                            : style.label('BEWERBUNG', 'APPLICATION'))
+                      : _oval
+                      ? style.label('Lebenslauf', 'Curriculum Vitae')
+                      : style.label('LEBENSLAUF', 'CURRICULUM VITAE'),
+                  style: _title(
+                    pagination.isFirst(context) ? 32 : 16,
+                    style.headingColor(_ivory, background: dark),
+                  ),
+                ),
+              ),
+            ),
       footer: (context) => DocumentFooter.build(
         context,
         style: style,
-        labelBackground: _oval && pagination.hasSidebar(context)
+        labelBackground:
+            _oval &&
+                pagination.hasSidebar(context) &&
+                pagination.sidebarBottom(context) == null
             ? tinted
             : null,
       ),
@@ -822,16 +918,23 @@ enum BatchTwoTemplate implements DocumentTemplate {
         context,
         style: style,
         margin: _margin,
-        resume: main,
+        resume: !hasSidebar && data.educationEntries.isEmpty
+            ? [...main, ...capabilities]
+            : main,
         education: education,
         additional: additional,
         projects: projects,
         personalSidebar: hasSidebar ? side : [],
         educationSidebar: hasSidebar ? capabilities : [],
-        skipEmptyResume: !_grid && side.isEmpty && data.experiences.isEmpty,
+        skipEmptyResume:
+            !_grid &&
+            side.isEmpty &&
+            person.summary.trim().isEmpty &&
+            data.experiences.isEmpty,
         sidebarWidth: _sideWidth,
         gutter: _gutter,
         headerHeight: headerHeight,
+        continuationHeaderHeight: 31,
       ),
     );
   }

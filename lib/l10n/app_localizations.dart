@@ -98,6 +98,18 @@ abstract class AppLocalizations {
     Locale('en'),
   ];
 
+  /// No description provided for @personalDataUnsavedChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Ungespeicherte Änderungen'**
+  String get personalDataUnsavedChanges;
+
+  /// No description provided for @companyName.
+  ///
+  /// In de, this message translates to:
+  /// **'Unternehmensname'**
+  String get companyName;
+
   /// No description provided for @appTitle.
   ///
   /// In de, this message translates to:

@@ -1,4 +1,6 @@
 {
+  "personalDataUnsavedChanges": "Unsaved changes",
+  "companyName": "Company name",
   "@@locale": "en",
   "appTitle": "Bewerbung Studio",
   "dashboard": "Dashboard",

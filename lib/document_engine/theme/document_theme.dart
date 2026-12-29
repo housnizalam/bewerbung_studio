@@ -8,7 +8,7 @@ import 'package:pdf/widgets.dart' as pw;
 abstract final class DocumentTheme {
   static const double letterMinFont = 10;
   static const double letterDefaultFont = 11;
-  static const double letterMaxFont = 12;
+  static const double letterMaxFont = 13;
   static const double letterTargetOccupancy = 0.75;
   static const double letterFontStep = 0.25;
   // ==================================================

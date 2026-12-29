@@ -12,6 +12,7 @@ import '../../features/education/models/education_entry.dart';
 import '../../features/projects/models/project_entry.dart';
 import '../../features/custom_sections/models/custom_section.dart';
 import '../components/cover_letter_document.dart';
+import '../components/document_footer.dart';
 import '../models/document_data.dart';
 import '../templates/template_registry.dart';
 import '../theme/document_style.dart';
@@ -60,6 +61,7 @@ class PdfService {
       onLowContrast: () => lowContrast = true,
       language: data.languageCode,
       precedingPages: design.mode == CoverMode.custom ? 1 : 0,
+      followingPages: certificates.fold(0, (total, item) => total + item.pages),
     );
     final document = pw.Document();
     final custom = design.mode == CoverMode.custom;
@@ -70,7 +72,10 @@ class PdfService {
     final letterPages = CoverLetterDocument.add(
       document,
       fonts,
-      pageTheme: template.letterTheme(fonts, style),
+      pageTheme: DocumentFooter.numbered(
+        template.letterTheme(fonts, style),
+        style,
+      ),
       text: data.coverLetter,
       name: data.signatureName,
       signature: data.signaturePng,

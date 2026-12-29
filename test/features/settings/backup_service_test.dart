@@ -133,6 +133,7 @@ void main() {
       final application = {
         'schemaVersion': 1,
         'coverLetter': 'Saved synthetic cover letter',
+        'companyName': 'Synthetic Company',
         'design': const DocumentDesign(
           templateId: 'creative',
           primary: 0xff123456,

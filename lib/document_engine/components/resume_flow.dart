@@ -1,9 +1,14 @@
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import 'document_links.dart';
+import '../theme/document_style.dart';
+
 // SECTION: Measured flow for a resume column
 class ResumeFlow {
-  ResumeFlow(this.groups);
+  ResumeFlow(this.groups, {this.keepSections = const {}});
+
+  final Set<String> keepSections;
 
   final List<ResumeGroup> groups;
   int _group = 0;
@@ -11,27 +16,72 @@ class ResumeFlow {
   _FlowParagraph? _continuation;
 
   bool get done => _group == groups.length;
+  String? get continuationTitle {
+    if (done) return null;
+    final title = groups[_group].sectionTitle;
+    return _part > 0 || (_group > 0 && groups[_group - 1].sectionTitle == title)
+        ? title
+        : null;
+  }
 
-  List<pw.Widget> takePage(pw.Context context, double width, double capacity) {
-    final children = <pw.Widget>[];
-    var remaining = capacity;
+  List<pw.Widget> takePage(
+    pw.Context context,
+    double width,
+    double capacity, {
+    List<pw.Widget> leading = const [],
+    double leadingHeight = 0,
+    bool omitFirstGap = false,
+  }) {
+    final children = <pw.Widget>[...leading];
+    var remaining = capacity - leadingHeight;
     while (!done) {
       final group = groups[_group];
       final part = group.parts[_part];
+      final continuing = _continuation != null;
       final child = _continuation ?? part.child;
-      final gap = children.isEmpty ? 0.0 : (_part == 0 ? group.gap : part.gap);
+      final gap =
+          children.isEmpty ||
+              (omitFirstGap && children.length == leading.length)
+          ? 0.0
+          : (_part == 0 ? group.gap : part.gap);
       final available = remaining - gap;
       if (available <= 0) break;
 
-      double measure(ResumePart part, pw.Widget child) {
+      double measure(
+        ResumePart part,
+        pw.Widget child, {
+        bool continued = false,
+      }) {
         child.layout(
           context,
-          pw.BoxConstraints.tightFor(width: width - part.inset),
+          pw.BoxConstraints.tightFor(
+            width: width - part.insetFor(width, continued: continued),
+          ),
         );
         return child.box!.height;
       }
 
-      final height = measure(part, child);
+      final title = group.sectionTitle;
+      if (_part == 0 &&
+          !continuing &&
+          children.isNotEmpty &&
+          title != null &&
+          keepSections.contains(title) &&
+          (_group == 0 || groups[_group - 1].sectionTitle != title)) {
+        var total = 0.0;
+        for (var index = _group; index < groups.length; index++) {
+          final next = groups[index];
+          if (next.sectionTitle != title) break;
+          if (index != _group) total += next.gap;
+          for (final (position, item) in next.parts.indexed) {
+            total += measure(item, item.child);
+            if (position != 0) total += item.gap;
+          }
+          if (total > capacity) break;
+        }
+        if (total <= capacity && total > available) break;
+      }
+      final height = measure(part, child, continued: continuing);
       if (children.isNotEmpty && _continuation == null) {
         // Keep compact entries together. For larger entries, keep the heading
         // and metadata with the first lines of the following paragraph.
@@ -65,12 +115,12 @@ class ResumeFlow {
         }
         final (head, tail) = child.split(
           context,
-          width - part.inset,
+          width - part.insetFor(width, continued: continuing),
           available,
         );
         _continuation = tail;
         fragment = head;
-        used = measure(part, head);
+        used = measure(part, head, continued: continuing);
       } else {
         _continuation = null;
         if (++_part == group.parts.length) {
@@ -79,7 +129,7 @@ class ResumeFlow {
         }
       }
       if (gap > 0) children.add(pw.SizedBox(height: gap));
-      children.add(part.decorate(fragment));
+      children.add(part.decorate(fragment, width, continued: continuing));
       remaining -= gap + used;
       if (_continuation != null) break;
     }
@@ -88,7 +138,9 @@ class ResumeFlow {
 }
 
 class ResumeGroup {
-  const ResumeGroup(this.parts, {this.gap = 0});
+  const ResumeGroup(this.parts, {this.gap = 0, this.sectionTitle});
+
+  final String? sectionTitle;
 
   final List<ResumePart> parts;
   final double gap;
@@ -101,6 +153,7 @@ class ResumePart {
     this.keepWithNext = false,
     this.rule,
     this.indent = 0,
+    this.dateIndent = false,
     this.marker = false,
   });
 
@@ -113,15 +166,45 @@ class ResumePart {
     this.keepWithNext = false,
     this.rule,
     this.indent = 0,
+    this.dateIndent = false,
     this.marker = false,
   }) : child = _FlowParagraph(
          pw.TextSpan(
            text: value.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),
-           style: style,
+           style: DocumentLinks.canBreak(value, linked: link != null)
+               ? style.copyWith(wordSpacing: 0)
+               : style,
            annotation: link,
          ),
          align,
        );
+
+  static List<ResumePart> paragraphs(
+    String value,
+    pw.TextStyle style, {
+    double gap = DocumentStyle.entryDetailGap,
+    PdfColor? rule,
+    double indent = 0,
+    bool dateIndent = false,
+  }) {
+    final paragraphs = value
+        .replaceAll('\r\n', '\n')
+        .replaceAll('\r', '\n')
+        .trim()
+        .split(RegExp(r'\n[ \t]*\n(?:[ \t]*\n)*'));
+    return [
+      for (final (index, paragraph) in paragraphs.indexed)
+        if (paragraph.trim().isNotEmpty)
+          ResumePart.text(
+            paragraph.trimRight(),
+            style,
+            gap: index == 0 ? gap : DocumentStyle.entryDetailGap,
+            rule: rule,
+            indent: indent,
+            dateIndent: dateIndent,
+          ),
+    ];
+  }
 
   final pw.Widget child;
   final double gap;
@@ -130,7 +213,13 @@ class ResumePart {
   final double indent;
   final bool marker;
 
-  double get inset => indent + (rule == null ? 0 : 11);
+  final bool dateIndent;
+
+  double insetFor(double width, {bool continued = false}) =>
+      (continued
+          ? 0
+          : indent + (dateIndent ? DocumentStyle.dateColumn(width) : 0)) +
+      (rule == null ? 0 : 11);
 
   double startHeight(double height) {
     final paragraph = child;
@@ -140,9 +229,15 @@ class ResumePart {
     return height < twoLines ? height : twoLines;
   }
 
-  pw.Widget decorate(pw.Widget fragment) => rule == null
+  pw.Widget decorate(
+    pw.Widget fragment,
+    double width, {
+    bool continued = false,
+  }) => rule == null
       ? pw.Padding(
-          padding: pw.EdgeInsets.only(left: indent),
+          padding: pw.EdgeInsets.only(
+            left: insetFor(width, continued: continued),
+          ),
           child: fragment,
         )
       : pw.CustomPaint(
@@ -151,14 +246,16 @@ class ResumePart {
               ..setFillColor(rule!)
               ..drawRect(0, 0, .7, size.y)
               ..fillPath();
-            if (marker) {
+            if (marker && !continued) {
               canvas
                 ..drawEllipse(.35, size.y - 5, 2.4, 2.4)
                 ..fillPath();
             }
           },
           child: pw.Padding(
-            padding: pw.EdgeInsets.only(left: inset),
+            padding: pw.EdgeInsets.only(
+              left: insetFor(width, continued: continued),
+            ),
             child: fragment,
           ),
         );
@@ -167,7 +264,14 @@ class ResumePart {
 // Measure a source boundary so the remainder can reflow at a different width.
 class _FlowParagraph extends pw.RichText {
   _FlowParagraph(pw.TextSpan text, pw.TextAlign align)
-    : super(text: text, textAlign: align);
+    : super(
+        text: text,
+        textAlign: align,
+        lineSplitter:
+            DocumentLinks.canBreak(text.text!, linked: text.annotation != null)
+            ? DocumentLinks.breakToken
+            : null,
+      );
 
   (_FlowParagraph, _FlowParagraph) split(
     pw.Context context,
@@ -198,6 +302,12 @@ class _FlowParagraph extends pw.RichText {
     var end = runeBoundary(low);
     final boundary = value.lastIndexOf(RegExp(r'\s'), end - 1);
     if (boundary > 0 && end - boundary < 48) end = boundary + 1;
+    final tail = piece(value.substring(end))..layout(context, constraints);
+    final oneLine = piece('Ag')..layout(context, constraints);
+    if (tail.box!.height <= oneLine.box!.height + .1 && end > 0) {
+      final previous = value.lastIndexOf(RegExp(r'\s'), end - 2);
+      if (previous > 0 && end - previous < 60) end = previous + 1;
+    }
     if (end <= 0) throw StateError('Resume paragraph did not advance');
     return (piece(value.substring(0, end)), piece(value.substring(end)));
   }

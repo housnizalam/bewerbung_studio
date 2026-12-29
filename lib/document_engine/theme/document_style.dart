@@ -10,6 +10,7 @@ class DocumentStyle {
   final void Function()? onLowContrast;
   final String language;
   final int precedingPages;
+  final int followingPages;
   const DocumentStyle({
     this.primary = PdfColors.blue800,
     this.secondary,
@@ -21,10 +22,14 @@ class DocumentStyle {
     this.onLowContrast,
     this.language = 'de',
     this.precedingPages = 0,
+    this.followingPages = 0,
   });
   String label(String de, String en) => language == 'en' ? en : de;
   static const margin = pw.EdgeInsets.all(2 * PdfPageFormat.cm);
   static const sectionGap = 24.0, headingGap = 12.0, bodyGap = 8.0;
+  static const entryGap = 16.0, entryDetailGap = 5.0, skillGap = 5.0;
+  static double dateColumn(double entryWidth) =>
+      (entryWidth * .15).clamp(50, 86).toDouble();
   static const ink = PdfColor.fromInt(0xff202e39);
   static const muted = PdfColor.fromInt(0xff52616d);
   static const rule = PdfColor.fromInt(0xffcad3d9);

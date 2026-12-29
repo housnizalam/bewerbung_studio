@@ -116,17 +116,6 @@ pw.Widget referenceCover(
           lineSpacing: 2,
         ),
       );
-  final city = [
-    person.postalCode,
-    person.city,
-    person.country,
-  ].where((value) => value.trim().isNotEmpty).join(' ');
-  final contacts = [
-    city,
-    person.email,
-    person.phone,
-    person.website,
-  ].where((value) => value.trim().isNotEmpty).toList();
   final coverTitle = style.label('Bewerbung', 'Application');
   final hasRole = person.jobTitle.trim().isNotEmpty;
   final identityTop = photo != null
@@ -197,10 +186,6 @@ pw.Widget referenceCover(
             ),
             pw.SizedBox(height: 8),
             rule(formal ? 290 : 490, line),
-            if (formal && hasRole) ...[
-              pw.SizedBox(height: 7),
-              role(ivory, 22, background: dark),
-            ],
           ]),
         ),
       if (modern || person.fullName.isNotEmpty || hasRole)
@@ -237,28 +222,36 @@ pw.Widget referenceCover(
             ],
           ]),
         ),
-      if (contacts.isNotEmpty)
+      if (hasCoverContacts(person))
         area(
           .09,
-          modern ? .90 : .865,
-          modern ? .84 : .70,
-          modern ? .083 : .115,
-          fit(modern ? .84 : .70, [
-            if (!modern) rule(formal ? 315 : 480, line),
-            if (!modern) pw.SizedBox(height: 8),
-            pw.Container(
-              color: formal && person.email.length > 65 ? ivory : null,
-              child: coverContacts(
-                person,
-                style: style.coverStyle(
-                  DocumentStyle.body.copyWith(fontSize: 13),
-                  background: paper,
+          person.email.length > 65 ? .825 : (modern ? .873 : .85),
+          formal && person.email.length <= 65 ? .53 : .82,
+          person.email.length > 65 ? .14 : (modern ? .094 : .116),
+          pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              if (!modern) rule(formal ? 315 : 480, line),
+              if (!modern) pw.SizedBox(height: 8),
+              pw.Container(
+                color: formal && person.email.length > 65 ? ivory : null,
+                padding: const pw.EdgeInsets.symmetric(
+                  horizontal: 6,
+                  vertical: 3,
                 ),
-                inline: modern,
-                centered: modern,
+                child: coverContacts(
+                  person,
+                  documentStyle: style,
+                  style: style.coverStyle(
+                    DocumentStyle.body.copyWith(fontSize: 11.5),
+                    background: paper,
+                  ),
+                  inline: true,
+                  centered: modern,
+                ),
               ),
-            ),
-          ]),
+            ],
+          ),
         ),
     ],
   );

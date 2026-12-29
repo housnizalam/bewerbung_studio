@@ -275,6 +275,10 @@ class BackupService {
         application['coverLetter'] is! String) {
       throw const FormatException('Invalid cover letter.');
     }
+    if (application['companyName'] != null &&
+        application['companyName'] is! String) {
+      throw const FormatException('Invalid company name.');
+    }
     final design = application['design'] as Map<String, dynamic>?;
     if (design != null) {
       final saved = DocumentDesign.fromJson(design);

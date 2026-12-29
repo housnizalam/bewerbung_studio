@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -53,12 +54,15 @@ void main() {
         title: 'Image',
         imageFormat: format,
       );
+      final source = img.encodePng(
+        img.Image(width: (720 * format.aspectRatio).round(), height: 720),
+      );
       final legacy =
-          ProjectDocumentEntry.imageFor(project, testImage)! as pw.Center;
+          ProjectDocumentEntry.imageFor(project, source)! as pw.Center;
       final enlarged =
           ProjectDocumentEntry.imageFor(
                 project,
-                testImage,
+                source,
                 widthLimit: 450,
                 heightLimit: 295,
               )!

@@ -21,10 +21,13 @@ class ApplicationStorageService {
     return (await _read())[section];
   }
 
-  Future<void> write(String section, Object value) {
+  Future<void> write(String section, Object value) =>
+      writeSections({section: value});
+
+  Future<void> writeSections(Map<String, Object> values) {
     final operation = _queue.then((_) async {
       final data = await _read();
-      data[section] = value;
+      data.addAll(values);
       await json.write(file, data);
     });
     _queue = operation.catchError((Object _) {});

@@ -111,7 +111,6 @@ abstract final class ProjectDocumentEntry {
 
     try {
       return _buildImage(
-        project: project,
         image: pw.MemoryImage(bytes),
         heightLimit: heightLimit,
         widthLimit: widthLimit,
@@ -127,14 +126,16 @@ abstract final class ProjectDocumentEntry {
   // ==================================================
 
   static pw.Widget _buildImage({
-    required ProjectEntry project,
     required pw.ImageProvider image,
     required double heightLimit,
     required double widthLimit,
   }) {
-    final aspectRatio = project.imageFormat.aspectRatio;
-
-    final width = math.min(widthLimit, heightLimit * aspectRatio);
+    final aspectRatio = image.width! / image.height!;
+    final resolutionWidth = image.width! * .75;
+    final width = math.min(
+      math.min(widthLimit, resolutionWidth),
+      heightLimit * aspectRatio,
+    );
 
     final height = width / aspectRatio;
 

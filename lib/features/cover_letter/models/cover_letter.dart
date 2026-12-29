@@ -5,8 +5,16 @@ class CoverLetterState {
   final String saved;
   final String draft;
   final bool saving;
-  const CoverLetterState(this.saved, this.draft, {this.saving = false});
-  bool get dirty => saved != draft;
+  final String savedCompany;
+  final String draftCompany;
+  const CoverLetterState(
+    this.saved,
+    this.draft, {
+    this.saving = false,
+    this.savedCompany = '',
+    this.draftCompany = '',
+  });
+  bool get dirty => saved != draft || savedCompany != draftCompany;
 }
 
 // SECTION: Reusable profile signature

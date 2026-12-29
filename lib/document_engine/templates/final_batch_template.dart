@@ -1,8 +1,8 @@
-import 'package:intl/intl.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../components/contact_information_block.dart';
+import '../components/document_links.dart';
 import '../components/cover_contacts.dart';
 import '../components/document_footer.dart';
 import '../components/document_pagination.dart';
@@ -14,6 +14,7 @@ import '../components/work_experience_block.dart';
 import '../models/document_data.dart';
 import '../theme/document_style.dart';
 import 'document_template.dart';
+import 'additional_project_design.dart';
 import 'reference_cover.dart' show mix, polygon;
 
 enum FinalBatchTemplate implements DocumentTemplate {
@@ -80,6 +81,9 @@ enum FinalBatchTemplate implements DocumentTemplate {
     bool sidebar = false,
     bool photo = false,
     bool wideContact = false,
+    bool compactHeader = false,
+    double? sidebarTop,
+    double? sidebarBottom,
   }) {
     final strong = _strong(style);
     final mint = _tint(style);
@@ -116,7 +120,6 @@ enum FinalBatchTemplate implements DocumentTemplate {
         rect(strong, 0, 0, 1, .18);
         if (photo) rect(mint, 0, .18, .445, .475);
         rect(mix(style.primary, PdfColors.white, .62), .10, .875, .80, .007);
-        rect(DocumentStyle.rule, 0, .918, 1, .001);
       } else if (_editorial) {
         rect(strong, 0, 0, 1, .071);
         rect(PdfColors.white, .124, .030, .002, .041);
@@ -139,8 +142,25 @@ enum FinalBatchTemplate implements DocumentTemplate {
       }
       return;
     }
+    final bandEnd = compactHeader ? (_margin.top + 22) / size.y : .11;
     if (sidebar) {
-      rect(mint, 0, .11, (_margin.left + _sidebarWidth + 12) / size.x, .89);
+      final top = sidebarTop == null ? bandEnd : sidebarTop / size.y;
+      final bottom = sidebarBottom == null ? 1.0 : sidebarBottom / size.y;
+      rect(
+        mint,
+        0,
+        top,
+        (_margin.left + _sidebarWidth + 12) / size.x,
+        bottom - top,
+      );
+    }
+    if (compactHeader) {
+      if (this == bold) {
+        rect(strong, .88, 0, .12, bandEnd);
+      } else {
+        rect(strong, 0, 0, 1, bandEnd);
+      }
+      return;
     }
     if (_columns) {
       rect(strong, 0, 0, 1, .11);
@@ -186,15 +206,7 @@ enum FinalBatchTemplate implements DocumentTemplate {
         : pw.MemoryImage(data.photoBytes!);
     final strong = _strong(style);
     final textColor = this == bold ? PdfColors.white : strong;
-    final contacts = [
-      person.city,
-      person.postalCode,
-      person.country,
-      person.email,
-      person.phone,
-      person.website,
-    ].any((value) => value.trim().isNotEmpty);
-    final birth = !_columns ? person.birthDate : null;
+    final contacts = hasCoverContacts(person);
     final title = style.label('Bewerbung', 'Application');
     pw.Widget area(double x, double y, double w, double h, pw.Widget child) =>
         pw.Positioned(
@@ -252,9 +264,11 @@ enum FinalBatchTemplate implements DocumentTemplate {
       background: this == bold ? strong : PdfColors.white,
     );
     return pw.Page(
-      pageFormat: PdfPageFormat.a4,
-      margin: pw.EdgeInsets.zero,
-      theme: _fonts(fonts),
+      pageTheme: pw.PageTheme(
+        pageFormat: PdfPageFormat.a4,
+        margin: pw.EdgeInsets.zero,
+        theme: _fonts(fonts),
+      ),
       build: (_) => pw.Stack(
         children: [
           pw.Positioned.fill(
@@ -399,43 +413,44 @@ enum FinalBatchTemplate implements DocumentTemplate {
                 ],
               ]),
             ),
-          if (contacts || birth != null)
+          if (contacts)
             area(
               _columns ? .055 : nameX,
               _columns
-                  ? .934
+                  ? (wideEmail ? .845 : .899)
                   : _editorial
                   ? .765
                   : .797,
               contactWidth,
               _columns
-                  ? .059
+                  ? (wideEmail ? .125 : .07)
                   : _editorial
                   ? .197
                   : .174,
-              fit(contactWidth, [
-                if (_editorial) ...[
-                  pw.Container(width: 275, height: 1, color: strong),
-                  pw.SizedBox(height: 11),
-                ],
-                if (contacts)
-                  pw.Container(
-                    color: this == bold && wideEmail ? strong : null,
-                    child: coverContacts(
-                      person,
-                      style: contactStyle,
-                      inline: _columns,
-                      centered: _columns,
+              pw.Column(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  if (_editorial) ...[
+                    pw.Container(width: 275, height: 1, color: strong),
+                    pw.SizedBox(height: 11),
+                  ],
+                  if (contacts)
+                    pw.Container(
+                      color: this == bold && wideEmail ? strong : null,
+                      padding: const pw.EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 3,
+                      ),
+                      child: coverContacts(
+                        person,
+                        documentStyle: style,
+                        style: contactStyle,
+                        inline: true,
+                        centered: _columns,
+                      ),
                     ),
-                  ),
-                if (birth != null) ...[
-                  if (contacts) pw.SizedBox(height: 4),
-                  pw.Text(
-                    DateFormat('dd.MM.yyyy').format(birth),
-                    style: contactStyle,
-                  ),
                 ],
-              ]),
+              ),
             ),
         ],
       ),
@@ -522,7 +537,10 @@ enum FinalBatchTemplate implements DocumentTemplate {
                 keepWithNext: true,
               ),
             if (first) ResumePart(pw.SizedBox(height: 9), keepWithNext: true),
-            if (!first && !side)
+            if (!first &&
+                !side &&
+                label !=
+                    style.label('Technische Kenntnisse', 'Technical Skills'))
               ResumePart(
                 pw.Container(
                   color: _columns
@@ -536,22 +554,24 @@ enum FinalBatchTemplate implements DocumentTemplate {
               ),
             ...entry,
           ],
+          sectionTitle: label,
           gap: first
-              ? (side ? DocumentStyle.sidebarSectionGap : 16)
+              ? (side
+                    ? DocumentStyle.sidebarSectionGap
+                    : DocumentStyle.sectionGap)
               : side
-              ? DocumentStyle.sidebarFieldGap
-              : 12,
+              ? DocumentStyle.skillGap
+              : label ==
+                    style.label('Technische Kenntnisse', 'Technical Skills')
+              ? DocumentStyle.skillGap
+              : DocumentStyle.entryGap,
         );
         first = false;
       }
     }
 
     List<ResumePart> experience(ExperienceDetails entry) {
-      final indent = this == bold
-          ? 0.0
-          : _columns
-          ? 75.0
-          : 96.0;
+      final hasDateColumn = this != bold;
       final date = pw.Text(
         entry.period,
         style: style.bodyStyle(
@@ -566,60 +586,73 @@ enum FinalBatchTemplate implements DocumentTemplate {
       return [
         if (entry.title.length < 150 && !entry.title.contains('\n'))
           ResumePart(
-            pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                if (indent > 0)
-                  pw.SizedBox(
-                    width: indent,
-                    child: pw.Padding(
-                      padding: const pw.EdgeInsets.only(right: 8),
-                      child: date,
+            pw.LayoutBuilder(
+              builder: (_, constraints) {
+                final indent = DocumentStyle.dateColumn(constraints!.maxWidth);
+                return pw.Row(
+                  crossAxisAlignment: pw.CrossAxisAlignment.start,
+                  children: [
+                    if (hasDateColumn)
+                      pw.SizedBox(
+                        width: indent,
+                        child: pw.Padding(
+                          padding: const pw.EdgeInsets.only(right: 3),
+                          child: date,
+                        ),
+                      ),
+                    pw.Expanded(
+                      child: pw.Container(
+                        padding: pw.EdgeInsets.only(
+                          left: hasDateColumn ? 9 : 0,
+                        ),
+                        decoration: hasDateColumn
+                            ? pw.BoxDecoration(
+                                border: pw.Border(
+                                  left: pw.BorderSide(color: strong, width: .9),
+                                ),
+                              )
+                            : null,
+                        child: pw.Text(entry.title, style: entryTitle),
+                      ),
                     ),
-                  ),
-                pw.Expanded(
-                  child: pw.Container(
-                    padding: pw.EdgeInsets.only(left: indent > 0 ? 9 : 0),
-                    decoration: indent > 0
-                        ? pw.BoxDecoration(
-                            border: pw.Border(
-                              left: pw.BorderSide(color: strong, width: .9),
-                            ),
-                          )
-                        : null,
-                    child: pw.Text(entry.title, style: entryTitle),
-                  ),
-                ),
-                if (this == bold) ...[pw.SizedBox(width: 11), date],
-              ],
+                    if (this == bold) ...[pw.SizedBox(width: 11), date],
+                  ],
+                );
+              },
             ),
-            gap: 5,
+            gap: DocumentStyle.entryDetailGap,
             keepWithNext: true,
           )
         else ...[
-          ResumePart(date, gap: 5, keepWithNext: true),
+          ResumePart(
+            date,
+            gap: DocumentStyle.entryDetailGap,
+            keepWithNext: true,
+          ),
           ResumePart.text(
             entry.title,
             entryTitle,
             gap: 4,
             keepWithNext: true,
-            indent: indent,
+            dateIndent: hasDateColumn,
           ),
         ],
         if (entry.company.trim().isNotEmpty)
           ResumePart.text(
             entry.company,
             body,
-            gap: 3,
-            indent: indent > 0 ? indent + 9 : 0,
+            gap: DocumentStyle.entryDetailGap,
+            indent: hasDateColumn ? 9 : 0,
+            dateIndent: hasDateColumn,
             keepWithNext: entry.description.trim().isNotEmpty,
           ),
         if (entry.description.trim().isNotEmpty)
-          ResumePart.text(
+          ...ResumePart.paragraphs(
             entry.description,
             body,
-            gap: 5,
-            indent: indent > 0 ? indent + 9 : 0,
+            gap: DocumentStyle.entryDetailGap,
+            indent: hasDateColumn ? 9 : 0,
+            dateIndent: hasDateColumn,
           ),
       ];
     }
@@ -652,13 +685,10 @@ enum FinalBatchTemplate implements DocumentTemplate {
     final capabilities = [
       ...section(
         style.label('Technische Kenntnisse', 'Technical Skills'),
-        data.skills.map(
-          (skill) => [
-            ResumePart.text(
-              skill.name,
-              _columns ? style.bodyStyle(DocumentStyle.sidebarBody) : body,
-            ),
-          ],
+        DocumentPagination.skills(
+          data.skills.map((skill) => skill.name),
+          _columns ? style.bodyStyle(DocumentStyle.sidebarBody) : body,
+          sidebar: _columns,
         ),
         side: _columns,
       ),
@@ -682,7 +712,7 @@ enum FinalBatchTemplate implements DocumentTemplate {
         );
     final contactGroups = section(
       style.label('Kontakt', 'Contact'),
-      compactContacts && contacts.isNotEmpty
+      (compactContacts && contacts.isNotEmpty)
           ? [
               [
                 ResumePart(
@@ -690,10 +720,11 @@ enum FinalBatchTemplate implements DocumentTemplate {
                     spacing: 17,
                     runSpacing: 4,
                     children: [
-                      for (final (label, value) in contacts)
-                        pw.Text(
+                      for (final (label, value, link) in contacts)
+                        DocumentLinks.text(
                           '$label · ${value.replaceAll('\n', ', ')}',
-                          style: body,
+                          body,
+                          link: link,
                         ),
                     ],
                   ),
@@ -717,6 +748,7 @@ enum FinalBatchTemplate implements DocumentTemplate {
                 ResumePart.text(
                   contact.$2,
                   _columns ? style.bodyStyle(DocumentStyle.sidebarBody) : body,
+                  link: contact.$3,
                   gap: 4,
                 ),
               ],
@@ -726,19 +758,9 @@ enum FinalBatchTemplate implements DocumentTemplate {
     ).toList();
     final profile = [
       if (person.summary.trim().isNotEmpty)
-        ...section(
-          style.label('Kurzprofil', 'Profile'),
-          [
-            [
-              ResumePart.text(
-                person.summary,
-                _columns ? style.bodyStyle(DocumentStyle.sidebarBody) : body,
-              ),
-            ],
-          ],
-          side: _columns,
-          quiet: this == bold,
-        ),
+        ...section(style.label('Kurzprofil', 'Profile'), [
+          ResumePart.paragraphs(person.summary, body),
+        ], quiet: this == bold),
     ];
     final personal = [
       if (_columns && photo != null)
@@ -754,30 +776,39 @@ enum FinalBatchTemplate implements DocumentTemplate {
         ]),
       if (identity.isNotEmpty) ResumeGroup(identity, gap: 12),
       ...contactGroups,
-      ...profile,
     ];
     final main = [
       if (!_columns) ...personal,
+      ...profile,
       ...section(
         style.label('Berufserfahrung', 'Work Experience'),
         data.experiences.map(
           (item) => experience(WorkExperienceBlock.details(item, style)),
         ),
       ),
-      if (!_columns) ...capabilities,
     ];
-    final education = section(
-      style.label('Ausbildung & Weiterbildung', 'Education & Training'),
-      data.educationEntries.map(
-        (item) => experience(EducationBlock.details(item, style)),
+    final education = [
+      ...section(
+        style.label('Ausbildung & Weiterbildung', 'Education & Training'),
+        data.educationEntries.map(
+          (item) => experience(EducationBlock.details(item, style)),
+        ),
       ),
-    ).toList();
+      if (!_columns && data.educationEntries.isNotEmpty) ...capabilities,
+    ];
     final pagination = DocumentPagination();
+    final projectDesign = switch (this) {
+      corporate => AdditionalProjectDesign.corporate,
+      academic => AdditionalProjectDesign.academic,
+      bold => AdditionalProjectDesign.bold,
+    };
+    final projectPanel = this == bold ? _boldSurface(style) : strong;
+    final projectAccent = _columns ? _tint(style) : style.primary;
     final headerHeight = _columns
         ? 84.0
         : _editorial
         ? 64.0
-        : 69.0;
+        : PdfPageFormat.a4.height * .13 - _margin.top + 8;
     Iterable<ResumeGroup> layout(
       String title,
       Iterable<List<ResumePart>> entries,
@@ -791,44 +822,67 @@ enum FinalBatchTemplate implements DocumentTemplate {
           ignoreMargins: true,
           child: pw.CustomPaint(
             size: _pageSize,
-            painter: (canvas, size) => _art(
-              canvas,
-              size,
-              style,
-              sidebar: _columns && pagination.hasSidebar(context),
-            ),
+            painter: (canvas, size) {
+              if (pagination.isPortfolio(context)) {
+                projectDesign.paint(
+                  canvas,
+                  size,
+                  style,
+                  primaryInk: strong,
+                  panel: projectPanel,
+                  accent: projectAccent,
+                );
+                return;
+              }
+              _art(
+                canvas,
+                size,
+                style,
+                sidebar: _columns && pagination.hasSidebar(context),
+                compactHeader: !pagination.isFirst(context),
+                sidebarTop: pagination.sidebarTop(context),
+                sidebarBottom: pagination.sidebarBottom(context),
+              );
+            },
           ),
         ),
       ),
-      header: (context) => pw.SizedBox(
-        height: headerHeight,
-        child: pw.Align(
-          alignment: pw.Alignment.topLeft,
-          child: pw.Padding(
-            padding: pw.EdgeInsets.only(left: _editorial ? 14 : 0),
-            child: pw.Text(
-              pagination.isSupplementary(context)
-                  ? style.label('Bewerbung', 'Application')
-                  : style.label('Lebenslauf', 'Curriculum Vitae'),
-              style: _display(
-                _columns
-                    ? 43
-                    : _editorial
-                    ? 38
-                    : 43,
-                style.headingColor(
-                  this == bold ? _charcoal : PdfColors.white,
-                  background: this == bold ? PdfColors.white : strong,
+      header: (context) => pagination.isPortfolio(context)
+          ? pw.SizedBox()
+          : pw.SizedBox(
+              height: pagination.isFirst(context) ? headerHeight : 30,
+              child: pw.Align(
+                alignment: pw.Alignment.topLeft,
+                child: pw.Padding(
+                  padding: pw.EdgeInsets.only(left: _editorial ? 14 : 0),
+                  child: pw.Text(
+                    pagination.isSupplementary(context)
+                        ? style.label('Bewerbung', 'Application')
+                        : style.label('Lebenslauf', 'Curriculum Vitae'),
+                    style: _display(
+                      !pagination.isFirst(context)
+                          ? 16
+                          : _columns
+                          ? 43
+                          : _editorial
+                          ? 38
+                          : 43,
+                      style.headingColor(
+                        this == bold ? _charcoal : PdfColors.white,
+                        background: this == bold ? PdfColors.white : strong,
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
-        ),
-      ),
       footer: (context) => DocumentFooter.build(
         context,
         style: style,
-        labelBackground: _columns && pagination.hasSidebar(context)
+        labelBackground:
+            _columns &&
+                pagination.hasSidebar(context) &&
+                pagination.sidebarBottom(context) == null
             ? _tint(style)
             : null,
       ),
@@ -836,7 +890,9 @@ enum FinalBatchTemplate implements DocumentTemplate {
         context,
         style: style,
         margin: _margin,
-        resume: main,
+        resume: !_columns && data.educationEntries.isEmpty
+            ? [...main, ...capabilities]
+            : main,
         education: education,
         additional: DocumentPagination.additional(
           data,
@@ -851,14 +907,25 @@ enum FinalBatchTemplate implements DocumentTemplate {
           entryTitle,
           body,
           DocumentPagination.separated(layout),
+          appearance: projectDesign.appearance(
+            style,
+            primaryInk: strong,
+            panel: projectPanel,
+            accent: projectAccent,
+            type: _display(24, strong),
+          ),
         ),
         personalSidebar: _columns ? personal : [],
         educationSidebar: _columns ? capabilities : [],
         skipEmptyResume:
-            _columns && personal.isEmpty && data.experiences.isEmpty,
+            _columns &&
+            personal.isEmpty &&
+            profile.isEmpty &&
+            data.experiences.isEmpty,
         sidebarWidth: _sidebarWidth,
         gutter: _gutter,
         headerHeight: headerHeight,
+        continuationHeaderHeight: 30,
       ),
     );
   }

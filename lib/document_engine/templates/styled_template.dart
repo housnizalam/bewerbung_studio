@@ -2,6 +2,7 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../components/contact_information_block.dart';
+import '../components/document_links.dart';
 import '../components/document_footer.dart';
 import '../components/education_block.dart';
 import '../components/experience_entry.dart';
@@ -13,6 +14,7 @@ import '../models/document_data.dart';
 import '../theme/document_style.dart';
 import 'document_template.dart';
 import 'reference_cover.dart';
+import 'reference_project.dart';
 
 enum StyledTemplate implements DocumentTemplate {
   modern('modern', 'Modern', 0xff2563eb),
@@ -35,6 +37,11 @@ enum StyledTemplate implements DocumentTemplate {
 
   bool get _hasSidebar => this == modern;
   bool get _formal => this == executive;
+  ReferenceProjectDesign get _projectDesign => switch (this) {
+    modern => ReferenceProjectDesign.modern,
+    minimal => ReferenceProjectDesign.minimal,
+    executive => ReferenceProjectDesign.executive,
+  };
 
   pw.TextStyle _display(
     DocumentStyle style,
@@ -64,7 +71,7 @@ enum StyledTemplate implements DocumentTemplate {
   pw.TextStyle _sectionStyle(DocumentStyle style) => switch (this) {
     modern => style.title(17, fallback: DocumentStyle.ink),
     minimal => _display(style, 17),
-    executive => _display(style, 16),
+    executive => _display(style, 19),
   };
 
   pw.TextStyle _entryTitle(DocumentStyle style) => switch (this) {
@@ -79,7 +86,7 @@ enum StyledTemplate implements DocumentTemplate {
     pw.ThemeData fonts,
     DocumentStyle style, {
     bool resume = false,
-    bool Function(pw.Context)? sidebar,
+    DocumentPagination? pagination,
   }) => pw.PageTheme(
     pageFormat: PdfPageFormat.a4,
     margin: resume ? _cvMargin : DocumentStyle.margin,
@@ -95,7 +102,9 @@ enum StyledTemplate implements DocumentTemplate {
       child: pw.CustomPaint(
         size: PdfPoint(PdfPageFormat.a4.width, PdfPageFormat.a4.height),
         painter: (canvas, size) {
-          if (_formal) {
+          if (pagination?.isPortfolio(context) == true) {
+            _projectDesign.paint(canvas, size, style);
+          } else if (_formal) {
             polygon(canvas, size, ivory, [(0, 0), (1, 0), (1, 1), (0, 1)]);
             if (!resume) {
               polygon(canvas, size, champagne(style), [
@@ -112,30 +121,38 @@ enum StyledTemplate implements DocumentTemplate {
               ]);
             }
           } else if (_hasSidebar) {
-            final wide = sidebar?.call(context) == true;
+            final wide = pagination?.hasSidebar(context) == true;
             final edge = (_cvMargin.left + _sidebarWidth + 12) / size.x;
             if (wide) {
+              final top = (pagination?.sidebarTop(context) ?? 0) / size.y;
+              final bottom =
+                  (pagination?.sidebarBottom(context) ?? size.y) / size.y;
               polygon(canvas, size, deepAccent(style), [
-                (0, 0),
-                (edge, 0),
-                (edge, 1),
-                (0, 1),
+                (0, top),
+                (edge, top),
+                (edge, bottom),
+                (0, bottom),
               ]);
-              polygon(canvas, size, style.accent, [
-                (0, 0),
-                (edge, 0),
-                (0, .062),
-              ]);
-              polygon(canvas, size, mix(style.primary, PdfColors.white, .65), [
-                (0, 1),
-                (edge, .936),
-                (edge, 1),
-              ]);
-              polygon(canvas, size, style.accent, [
-                (.12, 1),
-                (edge, .976),
-                (edge, 1),
-              ]);
+              if (top == 0) {
+                polygon(canvas, size, style.accent, [
+                  (0, 0),
+                  (edge, 0),
+                  (0, .062),
+                ]);
+              }
+              if (bottom == 1) {
+                polygon(
+                  canvas,
+                  size,
+                  mix(style.primary, PdfColors.white, .65),
+                  [(0, 1), (edge, .936), (edge, 1)],
+                );
+                polygon(canvas, size, style.accent, [
+                  (.12, 1),
+                  (edge, .976),
+                  (edge, 1),
+                ]);
+              }
             } else {
               polygon(canvas, size, style.accent, [
                 (0, 0),
@@ -168,9 +185,11 @@ enum StyledTemplate implements DocumentTemplate {
   @override
   pw.Page cover(DocumentData data, pw.ThemeData fonts, DocumentStyle style) =>
       pw.Page(
-        pageFormat: PdfPageFormat.a4,
-        margin: pw.EdgeInsets.zero,
-        theme: fonts,
+        pageTheme: pw.PageTheme(
+          pageFormat: PdfPageFormat.a4,
+          margin: pw.EdgeInsets.zero,
+          theme: fonts,
+        ),
         build: (_) => referenceCover(this, data, style, fonts),
       );
   @override
@@ -207,8 +226,9 @@ enum StyledTemplate implements DocumentTemplate {
     List<ResumePart> attribute(
       String label,
       String value,
-      pw.TextStyle labelStyle,
-    ) => hasSidebar
+      pw.TextStyle labelStyle, {
+      pw.AnnotationUrl? link,
+    }) => hasSidebar
         ? [
             ResumePart.text(
               label,
@@ -228,6 +248,7 @@ enum StyledTemplate implements DocumentTemplate {
                 DocumentStyle.sidebarBody.copyWith(color: PdfColors.white),
                 background: deepAccent(style),
               ),
+              link: link,
               gap: 4,
             ),
           ]
@@ -235,6 +256,7 @@ enum StyledTemplate implements DocumentTemplate {
             ResumePart.text(
               '$label  ·  ${value.replaceAll('\n', ', ')}',
               style.metadata,
+              link: link,
             ),
           ];
     final contactGroups = [
@@ -258,10 +280,11 @@ enum StyledTemplate implements DocumentTemplate {
                     spacing: 15,
                     runSpacing: 4,
                     children: [
-                      for (final (label, value) in contacts)
-                        pw.Text(
+                      for (final (label, value, link) in contacts)
+                        DocumentLinks.text(
                           '$label · ${value.replaceAll('\n', ', ')}',
-                          style: style.metadata,
+                          style.metadata,
+                          link: link,
                         ),
                     ],
                   ),
@@ -274,11 +297,12 @@ enum StyledTemplate implements DocumentTemplate {
         ..._section(
           style.label('Kontakt', 'Contact'),
           [
-            for (final (label, value) in contacts)
+            for (final (label, value, link) in contacts)
               attribute(
                 label,
                 value,
                 const pw.TextStyle(fontWeight: pw.FontWeight.bold),
+                link: link,
               ),
           ],
           style,
@@ -286,40 +310,20 @@ enum StyledTemplate implements DocumentTemplate {
           entryGap: hasSidebar ? DocumentStyle.sidebarFieldGap : 4,
         ),
     ];
-    final groupedCapabilities =
-        _formal &&
-        data.skills.isNotEmpty &&
-        data.languages.isNotEmpty &&
-        data.skills.length <= 8 &&
-        data.languages.length <= 6 &&
-        data.skills.every((item) => item.name.length <= 70) &&
-        data.languages.every((item) => item.name.length <= 40);
-    pw.Widget capabilityColumn(String heading, Iterable<String> items) =>
-        pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.start,
-          children: [
-            pw.Text(heading, style: _sectionStyle(style)),
-            pw.SizedBox(height: 4),
-            for (final item in items) pw.Text('•  $item', style: style.prose),
-          ],
-        );
     final capabilities = [
       ..._section(
         style.label('Technische Kenntnisse', 'Technical Skills'),
-        [
-          for (final skill in data.skills)
-            [
-              ResumePart.text(
-                hasSidebar ? '•  ${skill.name}' : skill.name,
-                style.bodyStyle(
-                  DocumentStyle.body.copyWith(
-                    color: hasSidebar ? PdfColors.white : DocumentStyle.ink,
-                  ),
-                  background: hasSidebar ? deepAccent(style) : null,
-                ),
-              ),
-            ],
-        ],
+        DocumentPagination.skills(
+          data.skills.map((skill) => skill.name),
+          style.bodyStyle(
+            DocumentStyle.body.copyWith(
+              color: hasSidebar ? PdfColors.white : DocumentStyle.ink,
+            ),
+            background: hasSidebar ? deepAccent(style) : null,
+          ),
+          sidebar: hasSidebar,
+          bullets: hasSidebar,
+        ),
         style,
         sidebar: hasSidebar,
       ),
@@ -448,9 +452,9 @@ enum StyledTemplate implements DocumentTemplate {
             ResumePart.text(person.jobTitle, style.prose, gap: 4),
         ], gap: 8),
       if (!hasSidebar) ...contactGroups,
-      if (!hasSidebar && person.summary.trim().isNotEmpty)
+      if (person.summary.trim().isNotEmpty)
         ..._section(style.label('Kurzprofil', 'Profile'), [
-          [ResumePart.text(person.summary, style.prose)],
+          ResumePart.paragraphs(person.summary, style.prose),
         ], style),
       ..._section(
         style.label('Berufserfahrung', 'Work Experience'),
@@ -460,52 +464,6 @@ enum StyledTemplate implements DocumentTemplate {
         ),
         style,
       ),
-      if (groupedCapabilities)
-        ResumeGroup([
-          ResumePart(
-            pw.Container(height: .65, color: champagne(style)),
-            keepWithNext: true,
-          ),
-          ResumePart(
-            pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                pw.Expanded(
-                  flex: 3,
-                  child: capabilityColumn(
-                    style.label('Technische Kenntnisse', 'Technical Skills'),
-                    data.skills.map((item) => item.name),
-                  ),
-                ),
-                pw.SizedBox(width: 20),
-                pw.Expanded(
-                  flex: 2,
-                  child: pw.Container(
-                    padding: const pw.EdgeInsets.only(left: 14),
-                    decoration: pw.BoxDecoration(
-                      border: pw.Border(
-                        left: pw.BorderSide(
-                          color: champagne(style),
-                          width: .65,
-                        ),
-                      ),
-                    ),
-                    child: capabilityColumn(
-                      style.label('Sprachkenntnisse', 'Languages'),
-                      data.languages.map(
-                        (item) =>
-                            '${item.name} · ${LanguagesBlock.levelLabel(item.level, style)}',
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            gap: 6,
-          ),
-        ], gap: 15)
-      else if (!hasSidebar)
-        ...capabilities,
     ];
     final education = [
       ..._section(
@@ -515,6 +473,7 @@ enum StyledTemplate implements DocumentTemplate {
         ),
         style,
       ),
+      if (!hasSidebar && data.educationEntries.isNotEmpty) ...capabilities,
     ];
     final pagination = DocumentPagination();
     Iterable<ResumeGroup> layout(
@@ -533,7 +492,8 @@ enum StyledTemplate implements DocumentTemplate {
       style,
       _entryTitle(style),
       style.prose,
-      DocumentPagination.separated(layout),
+      layout,
+      appearance: _projectDesign.appearance(style),
     );
     final sidebar = [
       if (hasSidebar && photo != null)
@@ -566,38 +526,20 @@ enum StyledTemplate implements DocumentTemplate {
             ),
         ], gap: 13),
       ...contactGroups,
-      if (hasSidebar && person.summary.trim().isNotEmpty)
-        ..._section(
-          style.label('Kurzprofil', 'Profile'),
-          [
-            [
-              ResumePart.text(
-                person.summary,
-                style.bodyStyle(
-                  DocumentStyle.sidebarBody.copyWith(color: PdfColors.white),
-                  background: deepAccent(style),
-                ),
-              ),
-            ],
-          ],
-          style,
-          sidebar: true,
-        ),
     ];
     return pw.MultiPage(
-      pageTheme: _pageTheme(
-        fonts,
-        style,
-        resume: true,
-        sidebar: pagination.hasSidebar,
-      ),
+      pageTheme: _pageTheme(fonts, style, resume: true, pagination: pagination),
       footer: (context) => DocumentFooter.build(
         context,
         style: style,
-        labelColor: pagination.hasSidebar(context)
+        labelColor:
+            pagination.hasSidebar(context) &&
+                pagination.sidebarBottom(context) == null
             ? PdfColors.white
             : DocumentStyle.muted,
-        labelBackground: pagination.hasSidebar(context)
+        labelBackground:
+            pagination.hasSidebar(context) &&
+                pagination.sidebarBottom(context) == null
             ? deepAccent(style)
             : null,
       ),
@@ -605,14 +547,26 @@ enum StyledTemplate implements DocumentTemplate {
         context,
         style: style,
         margin: _cvMargin,
-        resume: main,
+        resume: !hasSidebar && data.educationEntries.isEmpty
+            ? [...main, ...capabilities]
+            : main,
         education: education,
         additional: additional,
         projects: projects,
         personalSidebar: hasSidebar ? sidebar : [],
         educationSidebar: hasSidebar ? capabilities : [],
         skipEmptyResume:
-            _hasSidebar && sidebar.isEmpty && data.experiences.isEmpty,
+            _hasSidebar &&
+            sidebar.isEmpty &&
+            person.summary.trim().isEmpty &&
+            data.experiences.isEmpty,
+        sidebarContinuationStyle: hasSidebar
+            ? style.title(
+                DocumentStyle.sidebarHeadingSize,
+                fallback: PdfColors.white,
+                background: deepAccent(style),
+              )
+            : null,
         sidebarWidth: _sidebarWidth,
         gutter: _gutter,
       ),
@@ -658,7 +612,9 @@ enum StyledTemplate implements DocumentTemplate {
                       ),
                     ),
                     pw.SizedBox(width: 8),
-                    pw.Text(title, style: _sectionStyle(style)),
+                    pw.Flexible(
+                      child: pw.Text(title, style: _sectionStyle(style)),
+                    ),
                     pw.SizedBox(width: 8),
                     pw.Expanded(
                       child: pw.Container(height: .55, color: style.accent),
@@ -684,9 +640,20 @@ enum StyledTemplate implements DocumentTemplate {
           ],
           ...entry,
         ],
+        sectionTitle: title,
         gap: first
-            ? (sidebar ? DocumentStyle.sidebarSectionGap : 15)
-            : (entryGap ?? (sidebar ? 7 : 9)),
+            ? (sidebar
+                  ? DocumentStyle.sidebarSectionGap
+                  : DocumentStyle.sectionGap)
+            : (entryGap ??
+                  (sidebar ||
+                          title ==
+                              style.label(
+                                'Technische Kenntnisse',
+                                'Technical Skills',
+                              )
+                      ? DocumentStyle.skillGap
+                      : DocumentStyle.entryGap)),
       );
       first = false;
     }
@@ -694,20 +661,25 @@ enum StyledTemplate implements DocumentTemplate {
 
   List<ResumePart> _experience(ExperienceDetails entry, DocumentStyle style) {
     final rule = _hasSidebar ? style.primary : null;
-    final indent = this == minimal ? 112.0 : 0.0;
+    final hasDateColumn = this == minimal;
     final date = pw.Text(entry.period, style: style.metadata);
     final titleStyle = _entryTitle(style);
     final ordinaryTitle = entry.title.length <= 160;
     return [
       if (ordinaryTitle)
         ResumePart(
-          pw.Row(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              if (this == minimal) pw.SizedBox(width: indent, child: date),
-              pw.Expanded(child: pw.Text(entry.title, style: titleStyle)),
-              if (this != minimal) ...[pw.SizedBox(width: 8), date],
-            ],
+          pw.LayoutBuilder(
+            builder: (_, constraints) {
+              final indent = DocumentStyle.dateColumn(constraints!.maxWidth);
+              return pw.Row(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  if (hasDateColumn) pw.SizedBox(width: indent, child: date),
+                  pw.Expanded(child: pw.Text(entry.title, style: titleStyle)),
+                  if (this != minimal) ...[pw.SizedBox(width: 8), date],
+                ],
+              );
+            },
           ),
           keepWithNext: true,
           rule: rule,
@@ -718,28 +690,28 @@ enum StyledTemplate implements DocumentTemplate {
         ResumePart.text(
           entry.title,
           titleStyle,
-          gap: 3,
+          gap: DocumentStyle.entryDetailGap,
           keepWithNext: true,
           rule: rule,
-          indent: indent,
+          dateIndent: hasDateColumn,
         ),
       ],
       if (entry.company.trim().isNotEmpty)
         ResumePart.text(
           entry.company,
           style.metadata,
-          gap: 2,
+          gap: DocumentStyle.entryDetailGap,
           keepWithNext: entry.description.trim().isNotEmpty,
           rule: rule,
-          indent: indent,
+          dateIndent: hasDateColumn,
         ),
       if (entry.description.trim().isNotEmpty)
-        ResumePart.text(
+        ...ResumePart.paragraphs(
           entry.description,
           style.prose,
-          gap: 3,
+          gap: DocumentStyle.entryDetailGap,
           rule: rule,
-          indent: indent,
+          dateIndent: hasDateColumn,
         ),
     ];
   }

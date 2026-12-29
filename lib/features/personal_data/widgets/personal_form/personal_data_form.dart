@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_dimensions.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../../shared/widgets/app_save_toolbar.dart';
 
 import '../../models/personal_data.dart';
 import '../../providers/personal_data_provider.dart';
@@ -30,7 +31,7 @@ class PersonalDataForm extends ConsumerStatefulWidget {
 }
 
 class PersonalDataFormState extends ConsumerState<PersonalDataForm> {
-  final _formKey = GlobalKey<FormState>();
+  var _formKey = GlobalKey<FormState>();
 
   final _controllers = PersonalFormControllers();
 
@@ -121,15 +122,17 @@ class PersonalDataFormState extends ConsumerState<PersonalDataForm> {
 
     if (!mounted || selectedDate == null) return;
 
-    _birthDate = selectedDate;
-
-    _updateBirthDateText();
+    setState(() {
+      _birthDate = selectedDate;
+      _updateBirthDateText();
+    });
   }
 
   void _clearBirthDate() {
-    _birthDate = null;
-
-    _controllers.birthDate.clear();
+    setState(() {
+      _birthDate = null;
+      _controllers.birthDate.clear();
+    });
   }
 
   void _updateBirthDateText() {
@@ -327,6 +330,7 @@ class PersonalDataFormState extends ConsumerState<PersonalDataForm> {
 
               child: Form(
                 key: _formKey,
+                onChanged: () => setState(() {}),
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -377,37 +381,25 @@ class PersonalDataFormState extends ConsumerState<PersonalDataForm> {
   // SECTION: Form Toolbar
   // ==================================================
 
+  void _discardChanges() {
+    final saved = ref.read(personalDataProvider).requireValue;
+    setState(() {
+      _formKey = GlobalKey<FormState>();
+      _controllers.loadFrom(saved);
+      _birthDate = saved.birthDate;
+      _updateBirthDateText();
+      _photoDraft = ProfilePhotoDraft(savedPath: saved.photoPath);
+    });
+  }
+
   Widget _buildFormToolbar(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-
-    return Card(
-      margin: EdgeInsets.zero,
-
-      child: Padding(
-        padding: const EdgeInsets.all(AppDimensions.spacingMd),
-
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-
-          children: [
-            ElevatedButton.icon(
-              onPressed: (_isSaving || _isSelectingPhoto)
-                  ? null
-                  : _savePersonalData,
-
-              icon: _isSaving
-                  ? const SizedBox(
-                      width: AppDimensions.iconSize,
-                      height: AppDimensions.iconSize,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.save_outlined),
-
-              label: Text(_isSaving ? l10n.saving : l10n.save),
-            ),
-          ],
-        ),
-      ),
+    return AppSaveToolbar(
+      hasUnsavedChanges: hasPendingChanges,
+      isSaving: _isSaving,
+      unsavedChangesLabel: l10n.personalDataUnsavedChanges,
+      onSave: isBusy ? null : _savePersonalData,
+      onDiscard: _discardChanges,
     );
   }
 }

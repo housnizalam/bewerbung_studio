@@ -17,6 +17,8 @@ import '../../design/providers/design_provider.dart';
 import '../../design/models/document_design.dart';
 import '../../design/widgets/cover_error_message.dart';
 import '../services/saved_document.dart';
+import '../services/export_filename.dart';
+import '../../cover_letter/providers/cover_letter_provider.dart';
 import '../../../document_engine/services/pdf_export_service.dart';
 import '../../../l10n/app_localizations.dart';
 
@@ -46,6 +48,7 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
 
   late Future<GeneratedPdf> _documentFuture;
   String? _pdfLanguage;
+  String _suggestedName = 'Bewerbung.pdf';
 
   bool _isSaving = false;
 
@@ -74,7 +77,16 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     if (!mounted) throw StateError('Export closed');
     final data = await loadSavedDocument(ref, language);
     if (!mounted) throw StateError('Export closed');
+    final company = (await ref.read(coverLetterProvider.future)).savedCompany;
+    if (!mounted) throw StateError('Export closed');
     final certificates = await loadSavedCertificates(ref);
+    if (mounted && _pdfLanguage == language) {
+      _suggestedName = applicationFilename(
+        language: language,
+        applicant: data.personalData.fullName,
+        company: company,
+      );
+    }
     final custom = design.mode == CoverMode.custom && design.cover != null
         ? await repo.prepare(design.cover!)
         : null;
@@ -114,7 +126,7 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
           .read(pdfExportServiceProvider)
           .savePdf(
             bytes: bytes,
-            suggestedName: 'Bewerbung.pdf',
+            suggestedName: _suggestedName,
             initialDirectory: widget.initialDirectory,
           );
 

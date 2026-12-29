@@ -10,6 +10,12 @@ class AppLocalizationsDe extends AppLocalizations {
   AppLocalizationsDe([String locale = 'de']) : super(locale);
 
   @override
+  String get personalDataUnsavedChanges => 'Ungespeicherte Änderungen';
+
+  @override
+  String get companyName => 'Unternehmensname';
+
+  @override
   String get appTitle => 'Bewerbung Studio';
 
   @override

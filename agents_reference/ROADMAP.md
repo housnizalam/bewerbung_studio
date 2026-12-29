@@ -42,10 +42,18 @@
 - [x] Settings, Backup & Restore — **Completed — Manual Acceptance Passed**.
 - [x] اكتمل التطوير الوظيفي لـV1.0.
 
-## 7. Final Quality Assurance — المرحلة التالية
+## 7. Final Quality Assurance — تحسينات PDF مقبولة يدويًا
+- [x] Final QA Improvements — **Completed — Manual Acceptance Passed**.
+- [x] Final QA — Second Refinement Round — **Completed — Manual Acceptance Passed**.
+- [x] Final QA — Third PDF Layout Refinement — **Completed — Manual Acceptance Passed**.
+- [x] Projects Page Design — Phase 1 (Modern, Minimal, Executive) — **Completed — Manual Acceptance Passed**.
+- [x] Projects Page Design — Phase 2 (Classic, Creative, Technical, Elegant, Corporate, Academic, Bold) — **Completed — Manual Acceptance Passed**.
 - [ ] التحقق من استعادة نسخة ZIP أُنشئت على جهاز إلى جهاز Windows آخر ضمن الاختبارات النهائية لإصدار Windows.
 - [ ] اختبار مسار كامل: إدخال البيانات وحفظها، تحرير الخطاب، اختيار التصميم، معاينة PDF ودمج الشهادات والحفظ على Windows.
 - [ ] Regression وتحليل الكود، فحص اللغة والتخزين والملفات وسلامة PDF وتجهيز إصدار Windows بموافقة المستخدم.
+
+## 8. Next development task
+- [ ] **Skill Categories** — تصنيف اختياري للمهارات، إدارة التصنيفات، تخزين متوافق مع البيانات القديمة، وعرض مصنّف في PDF للقوالب العشرة. راجع `PROJECT_CONTEXT.md` لمسارات التنفيذ الحالية.
 
 ## Later — ليست جزءًا من MVP
 - عدة طلبات/Profiles محفوظة، منصات أخرى، محرر تصميم حر أو إضافات آلية؛ لا تنفذ دون قرار جديد.

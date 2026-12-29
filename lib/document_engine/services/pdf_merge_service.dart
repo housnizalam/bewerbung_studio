@@ -39,11 +39,16 @@ class PdfMergeService {
       // SECTION: Prepare Merge Inputs
       // ==================================================
 
-      final inputs = [
-        MergeInput.bytes(mainDocument),
-
-        ...attachments.map((attachment) => MergeInput.bytes(attachment)),
-      ];
+      // Feed the native page importer the exact source PDFs. The image
+      // certificate conversion, when needed, has already happened upstream.
+      final inputs = <MergeInput>[];
+      for (final (index, bytes) in [mainDocument, ...attachments].indexed) {
+        final file = File(
+          '${tempDirectory.path}${Platform.pathSeparator}source_$index.pdf',
+        );
+        await file.writeAsBytes(bytes);
+        inputs.add(MergeInput.path(file.path));
+      }
 
       // ==================================================
       // SECTION: Execute PDF Merge

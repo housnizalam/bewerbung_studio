@@ -7,6 +7,7 @@ import '../../features/design/models/document_design.dart';
 import '../models/document_data.dart';
 import '../theme/document_style.dart';
 import 'document_template.dart';
+import 'additional_project_design.dart';
 import '../components/contact_information_block.dart';
 import '../components/document_pagination.dart';
 import '../components/experience_entry.dart';
@@ -47,9 +48,11 @@ class ClassicTemplate implements DocumentTemplate {
   pw.Page cover(DocumentData data, pw.ThemeData fonts, DocumentStyle style) {
     final person = data.personalData;
     return pw.Page(
-      pageFormat: PdfPageFormat.a4,
-      theme: fonts,
-      margin: pw.EdgeInsets.zero,
+      pageTheme: pw.PageTheme(
+        pageFormat: PdfPageFormat.a4,
+        theme: fonts,
+        margin: pw.EdgeInsets.zero,
+      ),
       build: (_) => pw.Container(
         color: PdfColors.white,
         child: pw.Column(
@@ -92,8 +95,8 @@ class ClassicTemplate implements DocumentTemplate {
                             ),
                             child: pw.Image(
                               pw.MemoryImage(data.photoBytes!),
-                              width: 170,
-                              height: 218,
+                              width: 194,
+                              height: 248,
                               fit: pw.BoxFit.contain,
                             ),
                           ),
@@ -135,6 +138,7 @@ class ClassicTemplate implements DocumentTemplate {
                         pw.SizedBox(height: 17),
                         coverContacts(
                           person,
+                          documentStyle: style,
                           style: style.coverStyle(
                             DocumentStyle.body,
                             background: PdfColors.white,
@@ -175,11 +179,25 @@ class ClassicTemplate implements DocumentTemplate {
     ) sync* {
       var first = true;
       for (final entry in entries) {
-        yield ResumeGroup([
-          if (first) ResumePart.text(title, style.heading, keepWithNext: true),
-          if (first) ResumePart(pw.SizedBox(height: 8), keepWithNext: true),
-          ...entry,
-        ], gap: first ? 15 : 6);
+        yield ResumeGroup(
+          [
+            if (first)
+              ResumePart.text(title, style.heading, keepWithNext: true),
+            if (first) ResumePart(pw.SizedBox(height: 8), keepWithNext: true),
+            ...entry,
+          ],
+          gap: first
+              ? DocumentStyle.sectionGap
+              : title ==
+                        style.label(
+                          'Technische Kenntnisse',
+                          'Technical Skills',
+                        ) ||
+                    title == style.label('Sprachkenntnisse', 'Languages')
+              ? DocumentStyle.skillGap
+              : DocumentStyle.entryGap,
+          sectionTitle: title,
+        );
         first = false;
       }
     }
@@ -194,7 +212,7 @@ class ClassicTemplate implements DocumentTemplate {
       ResumePart.text(
         entry.period,
         style.metadata,
-        gap: 3,
+        gap: DocumentStyle.entryDetailGap,
         keepWithNext: true,
         rule: style.primary,
       ),
@@ -202,15 +220,15 @@ class ClassicTemplate implements DocumentTemplate {
         ResumePart.text(
           entry.company,
           style.prose,
-          gap: 3,
+          gap: DocumentStyle.entryDetailGap,
           keepWithNext: entry.description.trim().isNotEmpty,
           rule: style.primary,
         ),
       if (entry.description.trim().isNotEmpty)
-        ResumePart.text(
+        ...ResumePart.paragraphs(
           entry.description,
           style.prose,
-          gap: 5,
+          gap: DocumentStyle.entryDetailGap,
           rule: style.primary,
         ),
     ];
@@ -260,21 +278,31 @@ class ClassicTemplate implements DocumentTemplate {
           ),
         ], gap: 8),
       if (!compactIdentity)
-        for (final (label, value) in contacts)
+        for (final (label, value, link) in contacts)
           ResumeGroup([
-            ResumePart.text('$label · $value', style.prose),
+            ResumePart.text('$label · $value', style.prose, link: link),
           ], gap: 5),
       ResumeGroup([
         ResumePart(pw.Divider(color: style.primary, thickness: 1.2)),
       ], gap: 12),
       if (person.summary.trim().isNotEmpty)
         ...section(style.label('Kurzprofil', 'Profile'), [
-          [ResumePart.text(person.summary, style.prose)],
+          ResumePart.paragraphs(person.summary, style.prose),
         ]),
       ...section(
+        style.label('Berufserfahrung', 'Work Experience'),
+        data.experiences.map(
+          (item) => experience(WorkExperienceBlock.details(item, style)),
+        ),
+      ),
+    ];
+    final capabilities = [
+      ...section(
         style.label('Technische Kenntnisse', 'Technical Skills'),
-        data.skills.map(
-          (skill) => [ResumePart.text('•  ${skill.name}', style.prose)],
+        DocumentPagination.skills(
+          data.skills.map((skill) => skill.name),
+          style.prose,
+          bullets: true,
         ),
       ),
       ...section(
@@ -288,28 +316,49 @@ class ClassicTemplate implements DocumentTemplate {
           ],
         ),
       ),
+    ];
+    final education = [
       ...section(
-        style.label('Berufserfahrung', 'Work Experience'),
-        data.experiences.map(
-          (item) => experience(WorkExperienceBlock.details(item, style)),
+        style.label('Ausbildung & Weiterbildung', 'Education & Training'),
+        data.educationEntries.map(
+          (item) => experience(EducationBlock.details(item, style)),
         ),
       ),
+      if (data.educationEntries.isNotEmpty) ...capabilities,
     ];
-    final education = section(
-      style.label('Ausbildung & Weiterbildung', 'Education & Training'),
-      data.educationEntries.map(
-        (item) => experience(EducationBlock.details(item, style)),
-      ),
-    ).toList();
     final pagination = DocumentPagination();
+    const projectDesign = AdditionalProjectDesign.classic;
+    final resumeTheme = letterTheme(fonts, style);
     return pw.MultiPage(
-      pageTheme: letterTheme(fonts, style),
+      pageTheme: resumeTheme.copyWith(
+        buildBackground: (context) => pagination.isPortfolio(context)
+            ? pw.FullPage(
+                ignoreMargins: true,
+                child: pw.CustomPaint(
+                  size: PdfPoint(
+                    PdfPageFormat.a4.width,
+                    PdfPageFormat.a4.height,
+                  ),
+                  painter: (canvas, size) => projectDesign.paint(
+                    canvas,
+                    size,
+                    style,
+                    primaryInk: style.accent,
+                    panel: style.accent,
+                    accent: style.primary,
+                  ),
+                ),
+              )
+            : resumeTheme.buildBackground!(context),
+      ),
       footer: (context) => DocumentFooter.build(context, style: style),
       build: (context) => pagination.build(
         context,
         style: style,
         margin: DocumentStyle.margin,
-        resume: main,
+        resume: data.educationEntries.isEmpty
+            ? [...main, ...capabilities]
+            : main,
         education: education,
         additional: DocumentPagination.additional(
           data,
@@ -324,6 +373,13 @@ class ClassicTemplate implements DocumentTemplate {
           style.subheading,
           style.prose,
           DocumentPagination.separated(section),
+          appearance: projectDesign.appearance(
+            style,
+            primaryInk: style.accent,
+            panel: style.accent,
+            accent: style.primary,
+            type: style.heading,
+          ),
         ),
       ),
     );

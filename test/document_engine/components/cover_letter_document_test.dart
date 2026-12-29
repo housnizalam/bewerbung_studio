@@ -110,7 +110,7 @@ void main() {
       expect(unsigned((usable / lineHeight(11)).floor()), 11);
       expect(unsigned((usable / lineHeight(11)).ceil()), lessThan(11));
       final sizes = List.generate(72, (i) => size(i + 1));
-      expect(sizes.first, 12);
+      expect(sizes.first, 13);
       expect(sizes, containsAll([11.25, 11, 10.75, 10.5, 10.25, 10]));
       expect(sizes.last, 10);
       for (int i = 1; i < sizes.length; i++) {

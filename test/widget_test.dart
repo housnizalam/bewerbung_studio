@@ -333,8 +333,12 @@ void main() {
   // SECTION: Personal Data Save Test
   // ==================================================
 
-  testWidgets('Saves personal data through the form', (tester) async {
+  testWidgets('Saves and discards personal data through the form', (tester) async {
     await openPersonalData(tester);
+    final save = find.widgetWithText(ElevatedButton, 'Speichern');
+    final discard = find.widgetWithText(OutlinedButton, 'Verwerfen');
+    expect(tester.widget<ElevatedButton>(save).onPressed, isNull);
+    expect(tester.widget<OutlinedButton>(discard).onPressed, isNull);
 
     await enterPersonalField(tester, 'Vorname', 'Max');
 
@@ -359,6 +363,14 @@ void main() {
     expect(savedData?.firstName, 'Max');
     expect(savedData?.lastName, 'Müller');
     expect(savedData?.email, 'max@example.com');
+    expect(tester.widget<ElevatedButton>(save).onPressed, isNull);
+    await enterPersonalField(tester, 'Vorname', 'Unsaved');
+    expect(tester.widget<OutlinedButton>(discard).onPressed, isNotNull);
+    await tester.tap(discard);
+    await tester.pumpAndSettle();
+    expect(find.text('Max'), findsOneWidget);
+    expect(tester.widget<ElevatedButton>(save).onPressed, isNull);
+    expect(tester.widget<OutlinedButton>(discard).onPressed, isNull);
   });
 
   // ==================================================

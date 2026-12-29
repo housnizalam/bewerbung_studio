@@ -56,6 +56,7 @@ class _Editor extends ConsumerStatefulWidget {
 
 class _EditorState extends ConsumerState<_Editor> {
   late final controller = TextEditingController(text: widget.letter.draft);
+  late final company = TextEditingController(text: widget.letter.draftCompany);
   Timer? _timer;
   bool overflow = false;
   bool measurementError = false;
@@ -72,6 +73,9 @@ class _EditorState extends ConsumerState<_Editor> {
     if (controller.text != widget.letter.draft) {
       controller.text = widget.letter.draft;
     }
+    if (company.text != widget.letter.draftCompany) {
+      company.text = widget.letter.draftCompany;
+    }
     if (oldWidget.letter.draft != widget.letter.draft ||
         oldWidget.signature != widget.signature) {
       _check();
@@ -82,6 +86,7 @@ class _EditorState extends ConsumerState<_Editor> {
   void dispose() {
     _timer?.cancel();
     controller.dispose();
+    company.dispose();
     super.dispose();
   }
 
@@ -179,6 +184,22 @@ class _EditorState extends ConsumerState<_Editor> {
                       AppListHeader(
                         title: l.application,
                         icon: Icons.description_outlined,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppDimensions.spacingMd,
+                          AppDimensions.spacingMd,
+                          AppDimensions.spacingMd,
+                          0,
+                        ),
+                        child: TextField(
+                          controller: company,
+                          enabled: !state.saving,
+                          decoration: InputDecoration(labelText: l.companyName),
+                          onChanged: ref
+                              .read(coverLetterProvider.notifier)
+                              .editCompany,
+                        ),
                       ),
                       Expanded(
                         child: Padding(

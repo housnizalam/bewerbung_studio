@@ -17,6 +17,11 @@ class CoverLetterRepository {
   Future<String> loadText() async =>
       await application.read('coverLetter') as String? ?? '';
   Future<void> saveText(String text) => application.write('coverLetter', text);
+  Future<String> loadCompany() async =>
+      await application.read('companyName') as String? ?? '';
+
+  Future<void> saveLetter(String text, String company) =>
+      application.writeSections({'coverLetter': text, 'companyName': company});
 
   Directory _folder(String key) {
     if (!RegExp(r'^signature_[a-zA-Z0-9_-]+$').hasMatch(key)) {

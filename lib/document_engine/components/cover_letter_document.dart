@@ -99,7 +99,7 @@ abstract final class CoverLetterDocument {
         color: textColor,
       );
       final signing = <pw.Widget>[
-        if (image != null || name.trim().isNotEmpty) pw.SizedBox(height: 16),
+        if (image != null || name.trim().isNotEmpty) pw.SizedBox(height: 9),
         if (image != null)
           pw.Image(
             image,
@@ -190,7 +190,7 @@ abstract final class CoverLetterDocument {
           children.insert(start, pw.NewPage(freeSpace: required));
         }
       }
-      children.addAll([pw.Spacer(), ...layout.signing]);
+      children.addAll(layout.signing);
     }
     return (size: layout.size, children: children, singlePage: layout.fits);
   }

@@ -8,6 +8,33 @@ import 'package:pdf/widgets.dart' as pw;
 // ==================================================
 
 abstract final class DocumentFooter {
+  static String pageLabel(pw.Context context, DocumentStyle style) =>
+      '${context.pageNumber + style.precedingPages} / '
+      '${context.pagesCount + style.precedingPages + style.followingPages}';
+
+  static pw.PageTheme numbered(
+    pw.PageTheme theme,
+    DocumentStyle style,
+  ) => theme.copyWith(
+    buildForeground: (context) => pw.FullPage(
+      ignoreMargins: true,
+      child: pw.Align(
+        alignment: pw.Alignment.bottomRight,
+        child: pw.Padding(
+          padding: const pw.EdgeInsets.only(right: 15, bottom: 10),
+          child: pw.Container(
+            color: PdfColors.white,
+            padding: const pw.EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+            child: pw.Text(
+              pageLabel(context, style),
+              style: DocumentStyle.caption.copyWith(color: DocumentStyle.ink),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+
   static pw.Widget build(
     pw.Context context, {
     DocumentStyle style = const DocumentStyle(),
@@ -15,8 +42,7 @@ abstract final class DocumentFooter {
     PdfColor? labelBackground,
   }) => content(
     style,
-    '${context.pageNumber + style.precedingPages} / '
-    '${context.pagesCount + style.precedingPages}',
+    pageLabel(context, style),
     labelColor: labelColor,
     labelBackground: labelBackground,
   );

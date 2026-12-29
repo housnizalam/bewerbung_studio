@@ -4,7 +4,7 @@ import 'package:pdf/widgets.dart' as pw;
 import '../models/document_data.dart';
 import '../theme/document_style.dart';
 import 'document_footer.dart';
-import 'project_document_entry.dart';
+import 'project_layout.dart';
 import 'resume_flow.dart';
 
 typedef SectionLayout = Iterable<ResumeGroup> Function(
@@ -15,13 +15,30 @@ typedef SectionLayout = Iterable<ResumeGroup> Function(
 // SECTION: Order and width rules for generated document sections
 class DocumentPagination {
   final _sidebarPages = <int>{};
+  final _sidebarTop = <int, double>{};
+  final _sidebarBottom = <int, double>{};
   final _supplementaryPages = <int>{};
+  final _portfolioPages = <int>{};
   int? _firstPage;
 
   bool hasSidebar(pw.Context context) {
     _firstPage ??= context.pageNumber;
     return _sidebarPages.contains(context.pageNumber - _firstPage!);
   }
+
+  double? sidebarTop(pw.Context context) =>
+      _sidebarTop[context.pageNumber - (_firstPage ??= context.pageNumber)];
+  double? sidebarBottom(pw.Context context) =>
+      _sidebarBottom[context.pageNumber - (_firstPage ??= context.pageNumber)];
+
+  bool isFirst(pw.Context context) {
+    _firstPage ??= context.pageNumber;
+    return context.pageNumber == _firstPage;
+  }
+
+  bool isPortfolio(pw.Context context) => _portfolioPages.contains(
+    context.pageNumber - (_firstPage ??= context.pageNumber),
+  );
 
   bool isSupplementary(pw.Context context) {
     _firstPage ??= context.pageNumber;
@@ -35,27 +52,58 @@ class DocumentPagination {
     required List<ResumeGroup> resume,
     required List<ResumeGroup> education,
     required List<ResumeGroup> additional,
-    required List<ResumeGroup> projects,
+    required List<ProjectLayoutRun> projects,
     List<ResumeGroup> personalSidebar = const [],
     List<ResumeGroup> educationSidebar = const [],
     bool skipEmptyResume = false,
     double sidebarWidth = 0,
     double gutter = 0,
     double headerHeight = 0,
+    double? continuationHeaderHeight,
+    pw.TextStyle? sidebarContinuationStyle,
   }) {
     _sidebarPages.clear();
+    _sidebarTop.clear();
+    _sidebarBottom.clear();
     _supplementaryPages.clear();
+    _portfolioPages.clear();
     final width = PdfPageFormat.a4.width - margin.horizontal;
     final footer = DocumentFooter.content(style, '0 / 0')
       ..layout(context, pw.BoxConstraints(maxWidth: width));
-    final height =
-        PdfPageFormat.a4.height -
-        margin.vertical -
-        headerHeight -
-        footer.box!.height -
-        .25;
+    final printableHeight =
+        PdfPageFormat.a4.height - margin.vertical - footer.box!.height - .25;
     final sheets = <pw.Widget>[];
     var index = 0;
+
+    double measure(pw.Widget widget, double availableWidth) {
+      widget.layout(context, pw.BoxConstraints.tightFor(width: availableWidth));
+      return widget.box!.height;
+    }
+
+    List<pw.Widget> take(
+      ResumeFlow flow,
+      double availableWidth,
+      double height, {
+      pw.TextStyle? headingStyle,
+    }) {
+      final label = flow.continuationTitle;
+      if (label == null) return flow.takePage(context, availableWidth, height);
+      final heading = pw.Padding(
+        padding: const pw.EdgeInsets.only(bottom: 8),
+        child: pw.Text(label, style: headingStyle ?? style.subheading),
+      );
+      final result = flow.takePage(
+        context,
+        availableWidth,
+        height,
+        leading: [heading],
+        leadingHeight: measure(heading, availableWidth),
+      );
+      // A full-height unsplittable entry must still be able to advance.
+      return result.length == 1
+          ? flow.takePage(context, availableWidth, height)
+          : result;
+    }
 
     pw.Widget column(double width, List<pw.Widget> children) => pw.SizedBox(
       width: width,
@@ -65,61 +113,237 @@ class DocumentPagination {
       ),
     );
 
+    double header(int page) =>
+        page == 0 ? headerHeight : continuationHeaderHeight ?? headerHeight;
+    double capacity(int page) => printableHeight - header(page);
+
+    double occupied = 0;
+    bool previousSidebar = false;
+    pw.Widget block(
+      List<pw.Widget> main,
+      List<pw.Widget> side,
+      bool withSidebar,
+    ) => withSidebar
+        ? pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              column(sidebarWidth, side),
+              pw.SizedBox(width: gutter),
+              column(width - sidebarWidth - gutter, main),
+            ],
+          )
+        : column(width, main);
+
+    final compactSections = {
+      style.label('Sprachkenntnisse', 'Languages'),
+      style.label('Weitere Angaben', 'Additional Information'),
+    };
+
     void paginate(
       List<ResumeGroup> groups, {
       List<ResumeGroup> sidebar = const [],
       bool forceSidebarOnFirst = false,
       bool forcePage = false,
       bool supplementary = false,
+      bool joinPrevious = true,
+      bool shortAdditional = false,
     }) {
-      final content = ResumeFlow(groups);
-      final supporting = ResumeFlow(sidebar);
+      var content = ResumeFlow(groups, keepSections: compactSections);
+      var supporting = ResumeFlow(sidebar, keepSections: compactSections);
       var first = true;
+      final withFirstSidebar = sidebar.isNotEmpty || forceSidebarOnFirst;
+      if (joinPrevious &&
+          sheets.isNotEmpty &&
+          (!content.done || !supporting.done)) {
+        final pageHeight = capacity(index - 1);
+        final prefixHeight = occupied + DocumentStyle.sectionGap;
+        final belowHalf = canShareSection(occupied, pageHeight);
+        if (prefixHeight < pageHeight && (belowHalf || shortAdditional)) {
+          final mainWidth = withFirstSidebar
+              ? width - sidebarWidth - gutter
+              : width;
+          // Both columns must make progress before accepting a shared block.
+          // An invisible leading item makes ResumeFlow apply its entry keep rules.
+          List<pw.Widget>? trial(ResumeFlow flow, double columnWidth) {
+            if (flow.done) return [];
+            final items = flow.takePage(
+              context,
+              columnWidth,
+              pageHeight,
+              leading: [pw.SizedBox()],
+              leadingHeight: prefixHeight,
+              omitFirstGap: true,
+            );
+            return items.length == 1 ? null : items.sublist(1);
+          }
+
+          final main = trial(content, mainWidth);
+          final side = trial(supporting, sidebarWidth);
+          if (main != null &&
+              side != null &&
+              (belowHalf || (content.done && supporting.done))) {
+            final next = block(main, side, withFirstSidebar);
+            final previous = sheets.removeLast();
+            sheets.add(
+              column(width, [
+                previous,
+                pw.SizedBox(height: DocumentStyle.sectionGap),
+                next,
+              ]),
+            );
+            final page = index - 1;
+            final contentTop = margin.top + header(page);
+            if (withFirstSidebar && !previousSidebar) {
+              _sidebarTop[page] = contentTop + prefixHeight - 8;
+              _sidebarPages.add(page);
+            } else if (!withFirstSidebar && previousSidebar) {
+              _sidebarBottom[page] = contentTop + occupied + 8;
+            }
+            previousSidebar = withFirstSidebar;
+            occupied = prefixHeight + measure(next, width);
+            first = false;
+          } else {
+            content = ResumeFlow(groups, keepSections: compactSections);
+            supporting = ResumeFlow(sidebar, keepSections: compactSections);
+          }
+        }
+      }
       while (!content.done || !supporting.done || (first && forcePage)) {
         if (sheets.isNotEmpty) sheets.add(pw.NewPage());
         if (supplementary) _supplementaryPages.add(index);
         final withSidebar = !supporting.done || (first && forceSidebarOnFirst);
-        final contentWidth = withSidebar
-            ? width - sidebarWidth - gutter
-            : width;
-        final main = column(
-          contentWidth,
-          content.takePage(context, contentWidth, height),
-        );
-        if (withSidebar) {
-          _sidebarPages.add(index);
-          sheets.add(
-            pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                column(
+        if (withSidebar) _sidebarPages.add(index);
+        final height = capacity(index);
+        final mainWidth = withSidebar ? width - sidebarWidth - gutter : width;
+        final page = block(
+          take(content, mainWidth, height),
+          withSidebar
+              ? take(
+                  supporting,
                   sidebarWidth,
-                  supporting.takePage(context, sidebarWidth, height),
-                ),
-                pw.SizedBox(width: gutter),
-                main,
-              ],
-            ),
-          );
-        } else {
-          sheets.add(main);
-        }
+                  height,
+                  headingStyle: sidebarContinuationStyle,
+                )
+              : [],
+          withSidebar,
+        );
+        occupied = measure(page, width);
+        previousSidebar = withSidebar;
+        sheets.add(page);
         first = false;
         index++;
       }
     }
 
-    if (!skipEmptyResume || (education.isEmpty && educationSidebar.isEmpty)) {
-      paginate(resume, sidebar: personalSidebar, forcePage: true);
+    final skillTitle = style.label('Technische Kenntnisse', 'Technical Skills');
+    final languageTitle = style.label('Sprachkenntnisse', 'Languages');
+    bool capability(ResumeGroup group) =>
+        group.sectionTitle == skillTitle || group.sectionTitle == languageTitle;
+    final hasEducation = education.isNotEmpty || educationSidebar.isNotEmpty;
+    if (!skipEmptyResume || !hasEducation) {
+      paginate(
+        resume.where((group) => !capability(group)).toList(),
+        sidebar: personalSidebar,
+        forcePage: true,
+      );
     }
     paginate(
-      education,
+      education.where((group) => !capability(group)).toList(),
       sidebar: educationSidebar,
       forceSidebarOnFirst: personalSidebar.isNotEmpty,
     );
-    paginate(additional, supplementary: true);
-    paginate(projects, supplementary: true);
+    paginate([...resume.where(capability), ...education.where(capability)]);
+    paginate(additional, supplementary: true, shortAdditional: true);
+    var lastDedicated = false;
+    for (final project in projects) {
+      final portfolio = project.portfolio;
+      if (portfolio != null) {
+        for (final page in portfolio.pages(context, width, printableHeight)) {
+          if (sheets.isNotEmpty) sheets.add(pw.NewPage());
+          _supplementaryPages.add(index);
+          _portfolioPages.add(index++);
+          sheets.add(page);
+        }
+        occupied = capacity(index - 1);
+        previousSidebar = false;
+      } else {
+        paginate(
+          project.groups,
+          supplementary: true,
+          joinPrevious: !project.dedicated && !lastDedicated,
+        );
+      }
+      lastDedicated = project.dedicated;
+    }
     return sheets;
+  }
+
+  static bool canShareSection(double occupied, double usable) =>
+      occupied < usable / 2;
+
+  static Iterable<List<ResumePart>> skills(
+    Iterable<String> names,
+    pw.TextStyle style, {
+    bool sidebar = false,
+    bool bullets = false,
+  }) sync* {
+    final values = names.toList();
+    ResumePart item(String name) {
+      final text = ResumePart.text(name, style);
+      return bullets
+          ? ResumePart(
+              pw.Row(
+                crossAxisAlignment: pw.CrossAxisAlignment.start,
+                children: [
+                  pw.SizedBox(width: 11, child: pw.Text('•', style: style)),
+                  pw.Expanded(child: text.child),
+                ],
+              ),
+            )
+          : text;
+    }
+
+    if (sidebar) {
+      for (final name in values) {
+        yield [item(name)];
+      }
+      return;
+    }
+    final columns =
+        values.length >= 6 && values.every((name) => name.runes.length <= 27)
+        ? 3
+        : 2;
+    var start = 0;
+    while (start < values.length) {
+      if (values[start].runes.length > 44) {
+        yield [item(values[start++])];
+        continue;
+      }
+      var end = start + 1;
+      while (end < values.length &&
+          end - start < columns &&
+          values[end].runes.length <= 44) {
+        end++;
+      }
+      yield [
+        ResumePart(
+          pw.Row(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              for (var index = start; index < start + columns; index++) ...[
+                if (index != start) pw.SizedBox(width: 14),
+                pw.Expanded(
+                  child: index < end
+                      ? item(values[index]).child
+                      : pw.SizedBox(),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ];
+      start = end;
+    }
   }
 
   static List<ResumeGroup> additional(
@@ -134,61 +358,70 @@ class DocumentPagination {
       (item) => [
         ResumePart.text(item.title, title, keepWithNext: true),
         if (item.text.trim().isNotEmpty)
-          ResumePart.text(item.text.trimRight(), body, gap: 5),
+          ...ResumePart.paragraphs(item.text, body),
       ],
     ),
   ).toList();
 
-  static List<ResumeGroup> projects(
+  static List<ProjectLayoutRun> projects(
     DocumentData data,
     DocumentStyle style,
     pw.TextStyle title,
     pw.TextStyle body,
-    SectionLayout layout,
-  ) => layout(
-    style.label('Projekte', 'Projects'),
-    data.projects.map((project) {
-      final image = ProjectDocumentEntry.imageFor(
-        project,
-        data.projectImages[project.id],
-        heightLimit: 295,
-        widthLimit: 450,
-      );
-      return [
-        ResumePart.text(project.title, title, keepWithNext: true),
-        if (project.description.trim().isNotEmpty)
-          ResumePart.text(project.description, body, gap: 5),
-        if (project.technologies.trim().isNotEmpty)
-          ResumePart.text(
-            ProjectDocumentEntry.technologies(project, style),
-            DocumentStyle.detail,
-            gap: 5,
+    SectionLayout layout, {
+    required ProjectPageStyle appearance,
+  }) {
+    final heading = style.label('Projekte', 'Projects');
+    final result = <ProjectLayoutRun>[];
+    final text = <List<ResumePart>>[];
+    void flushText() {
+      if (text.isEmpty) return;
+      result.add(ProjectLayoutRun(layout(heading, text).toList()));
+      text.clear();
+    }
+
+    for (final project in data.projects) {
+      final bytes = data.projectImages[project.id];
+      pw.MemoryImage? source;
+      if (bytes != null && bytes.isNotEmpty) {
+        try {
+          source = pw.MemoryImage(bytes);
+        } on Exception {
+          // Unreadable saved media leaves the project's text available.
+        }
+      }
+      if (source == null) {
+        text.add(projectText(project, style, title, body));
+      } else {
+        flushText();
+        result.add(
+          ProjectLayoutRun(
+            const [],
+            dedicated: true,
+            portfolio: ProjectPortfolio(project, source, appearance),
           ),
-        if (project.projectUrl.trim().isNotEmpty)
-          ResumePart.text(
-            project.projectUrl,
-            style.link,
-            gap: 5,
-            link: ProjectDocumentEntry.hasWebLink(project.projectUrl)
-                ? pw.AnnotationUrl(project.projectUrl)
-                : null,
-          ),
-        if (image != null) ResumePart(image, gap: 10),
-      ];
-    }),
-  ).toList();
+        );
+      }
+    }
+    flushText();
+    return result;
+  }
 
   static SectionLayout separated(SectionLayout layout) =>
       (title, items) => layout(title, items).indexed.map(
         (item) => item.$1 == 0
             ? item.$2
-            : ResumeGroup([
-                ResumePart(
-                  pw.Container(height: .6, color: DocumentStyle.rule),
-                  keepWithNext: true,
-                ),
-                ResumePart(pw.SizedBox(height: 8), keepWithNext: true),
-                ...item.$2.parts,
-              ], gap: 16),
+            : ResumeGroup(
+                [
+                  ResumePart(
+                    pw.Container(height: .6, color: DocumentStyle.rule),
+                    keepWithNext: true,
+                  ),
+                  ResumePart(pw.SizedBox(height: 8), keepWithNext: true),
+                  ...item.$2.parts,
+                ],
+                gap: 13,
+                sectionTitle: item.$2.sectionTitle,
+              ),
       );
 }
