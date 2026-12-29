@@ -38,10 +38,12 @@
 ## 5. Dashboard / Home — مكتملة ومقبولة يدويًا
 - [x] Dashboard / Home — **Completed — Manual Acceptance Passed**. يشمل القبول الوظائف والتحسين المرئي.
 
-## 6. Settings & Backup — المرحلة التالية
-- [ ] Settings & Backup.
+## 6. Settings, Backup & Restore — مكتملة ومقبولة يدويًا
+- [x] Settings, Backup & Restore — **Completed — Manual Acceptance Passed**.
+- [x] اكتمل التطوير الوظيفي لـV1.0.
 
-## 7. MVP verification & release — مخططة
+## 7. Final Quality Assurance — المرحلة التالية
+- [ ] التحقق من استعادة نسخة ZIP أُنشئت على جهاز إلى جهاز Windows آخر ضمن الاختبارات النهائية لإصدار Windows.
 - [ ] اختبار مسار كامل: إدخال البيانات وحفظها، تحرير الخطاب، اختيار التصميم، معاينة PDF ودمج الشهادات والحفظ على Windows.
 - [ ] Regression وتحليل الكود، فحص اللغة والتخزين والملفات وسلامة PDF وتجهيز إصدار Windows بموافقة المستخدم.
 

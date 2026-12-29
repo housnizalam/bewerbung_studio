@@ -26,10 +26,10 @@ class PersonalDataForm extends ConsumerStatefulWidget {
   const PersonalDataForm({super.key, required this.initialData});
 
   @override
-  ConsumerState<PersonalDataForm> createState() => _PersonalDataFormState();
+  ConsumerState<PersonalDataForm> createState() => PersonalDataFormState();
 }
 
-class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
+class PersonalDataFormState extends ConsumerState<PersonalDataForm> {
   final _formKey = GlobalKey<FormState>();
 
   final _controllers = PersonalFormControllers();
@@ -42,6 +42,21 @@ class _PersonalDataFormState extends ConsumerState<PersonalDataForm> {
   final _photoPicker = const ProfilePhotoPicker();
 
   bool _isSelectingPhoto = false;
+
+  bool get isBusy => _isSaving || _isSelectingPhoto;
+
+  bool get hasPendingChanges {
+    if (_photoDraft.hasNewPhoto || _photoDraft.isRemoved) {
+      return true;
+    }
+    final saved = ref.read(personalDataProvider).value ?? widget.initialData;
+    final current = _controllers
+        .toPersonalData(birthDate: _birthDate, photoPath: _photoDraft.savedPath)
+        .toJson();
+    return saved.toJson().entries.any(
+      (entry) => current[entry.key] != entry.value,
+    );
+  }
 
   // ==================================================
   // SECTION: Lifecycle

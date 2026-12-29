@@ -40,6 +40,7 @@ class _LocalExport extends PdfExportService {
   Future<String?> savePdf({
     required Uint8List bytes,
     String suggestedName = 'Bewerbung.pdf',
+    String? initialDirectory,
   }) async {
     ++saves;
     await target.writeAsBytes(bytes);

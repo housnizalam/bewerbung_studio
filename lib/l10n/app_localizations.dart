@@ -1969,6 +1969,186 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Verwerfen'**
   String get projectsDiscardConfirm;
+
+  /// No description provided for @settingsGeneral.
+  ///
+  /// In de, this message translates to:
+  /// **'Allgemein'**
+  String get settingsGeneral;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In de, this message translates to:
+  /// **'Sprache'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsExportDirectory.
+  ///
+  /// In de, this message translates to:
+  /// **'Standardordner für PDF-Exporte'**
+  String get settingsExportDirectory;
+
+  /// No description provided for @settingsSystemDefault.
+  ///
+  /// In de, this message translates to:
+  /// **'Systemstandard verwenden'**
+  String get settingsSystemDefault;
+
+  /// No description provided for @settingsChooseDirectory.
+  ///
+  /// In de, this message translates to:
+  /// **'Ordner auswählen'**
+  String get settingsChooseDirectory;
+
+  /// No description provided for @settingsResetDirectory.
+  ///
+  /// In de, this message translates to:
+  /// **'Ordner zurücksetzen'**
+  String get settingsResetDirectory;
+
+  /// No description provided for @settingsDirectoryUnavailable.
+  ///
+  /// In de, this message translates to:
+  /// **'Der Ordner ist nicht verfügbar.'**
+  String get settingsDirectoryUnavailable;
+
+  /// No description provided for @settingsSaveError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Einstellungen konnten nicht gespeichert werden.'**
+  String get settingsSaveError;
+
+  /// No description provided for @settingsBackupRestore.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherung und Wiederherstellung'**
+  String get settingsBackupRestore;
+
+  /// No description provided for @settingsBackupPrivacy.
+  ///
+  /// In de, this message translates to:
+  /// **'Die ZIP-Sicherung ist unverschlüsselt und enthält personenbezogene Daten. Bewahren Sie sie an einem sicheren Ort auf.'**
+  String get settingsBackupPrivacy;
+
+  /// No description provided for @settingsLastBackup.
+  ///
+  /// In de, this message translates to:
+  /// **'Letzte erfolgreiche Sicherung: {value}'**
+  String settingsLastBackup(String value);
+
+  /// No description provided for @settingsNoBackup.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine'**
+  String get settingsNoBackup;
+
+  /// No description provided for @settingsCreateBackup.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherung erstellen'**
+  String get settingsCreateBackup;
+
+  /// No description provided for @settingsRestore.
+  ///
+  /// In de, this message translates to:
+  /// **'Wiederherstellen'**
+  String get settingsRestore;
+
+  /// No description provided for @settingsBackupCreated.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sicherung wurde erstellt.'**
+  String get settingsBackupCreated;
+
+  /// No description provided for @settingsBackupTimestampError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sicherung wurde erstellt. Der Zeitpunkt konnte nicht gespeichert werden.'**
+  String get settingsBackupTimestampError;
+
+  /// No description provided for @settingsBackupError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sicherung konnte nicht erstellt werden. Prüfen Sie die gespeicherten Dateien und den Zielordner.'**
+  String get settingsBackupError;
+
+  /// No description provided for @settingsPendingChanges.
+  ///
+  /// In de, this message translates to:
+  /// **'Speichern oder verwerfen Sie offene Änderungen, und versuchen Sie es erneut.'**
+  String get settingsPendingChanges;
+
+  /// No description provided for @settingsInvalidBackup.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sicherung ist beschädigt, unsicher oder mit dieser Version nicht kompatibel.'**
+  String get settingsInvalidBackup;
+
+  /// No description provided for @settingsRestoreConfirmTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Gespeicherte Daten ersetzen?'**
+  String get settingsRestoreConfirmTitle;
+
+  /// No description provided for @settingsRestoreConfirmText.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Wiederherstellung ersetzt alle gespeicherten Bewerbungsdaten, Dateien und Einstellungen. Zuvor wird automatisch eine lokale Sicherheitssicherung erstellt.'**
+  String get settingsRestoreConfirmText;
+
+  /// No description provided for @settingsRestoreError.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Wiederherstellung konnte nicht abgeschlossen werden.'**
+  String get settingsRestoreError;
+
+  /// No description provided for @settingsRestored.
+  ///
+  /// In de, this message translates to:
+  /// **'Sicherung wiederhergestellt'**
+  String get settingsRestored;
+
+  /// No description provided for @settingsSafetyLocation.
+  ///
+  /// In de, this message translates to:
+  /// **'Die Sicherung Ihrer vorherigen Daten liegt hier:'**
+  String get settingsSafetyLocation;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In de, this message translates to:
+  /// **'Über die Anwendung'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In de, this message translates to:
+  /// **'Version {value}'**
+  String settingsVersion(String value);
+
+  /// No description provided for @settingsDeveloper.
+  ///
+  /// In de, this message translates to:
+  /// **'Entwickler: Housni Zalam'**
+  String get settingsDeveloper;
+
+  /// No description provided for @settingsRepository.
+  ///
+  /// In de, this message translates to:
+  /// **'GitHub-Repository'**
+  String get settingsRepository;
+
+  /// No description provided for @settingsLinkError.
+  ///
+  /// In de, this message translates to:
+  /// **'Das GitHub-Repository konnte nicht geöffnet werden.'**
+  String get settingsLinkError;
+
+  /// No description provided for @settingsPersonalDraft.
+  ///
+  /// In de, this message translates to:
+  /// **'Ihre persönlichen Daten enthalten ungespeicherte Änderungen. Möchten Sie sie verwerfen, um die Einstellungen zu öffnen?'**
+  String get settingsPersonalDraft;
 }
 
 class _AppLocalizationsDelegate

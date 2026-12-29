@@ -19,9 +19,11 @@ import '../../projects/pages/projects_page.dart';
 
 class MyDataPage extends StatefulWidget {
   final PersonalDataSection initialSection;
+  final GlobalKey? personalFormKey;
   const MyDataPage({
     super.key,
     this.initialSection = PersonalDataSection.personal,
+    this.personalFormKey,
   });
 
   @override
@@ -82,7 +84,9 @@ class _MyDataPageState extends State<MyDataPage> {
   // ==================================================
 
   Widget _buildSectionContent() => switch (_selectedSection) {
-    PersonalDataSection.personal => const PersonalDataContent(),
+    PersonalDataSection.personal => PersonalDataContent(
+      formKey: widget.personalFormKey,
+    ),
     PersonalDataSection.skills => const SkillsPage(),
     PersonalDataSection.languages => const LanguagesPage(),
     PersonalDataSection.experience => const WorkExperiencePage(),

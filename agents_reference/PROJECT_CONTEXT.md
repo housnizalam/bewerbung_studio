@@ -4,7 +4,7 @@
 تطبيق Windows Desktop لإنشاء ملفات التقديم على الوظائف (Bewerbung) بسهولة من مخزون مهني واحد. بدل إعادة كتابة السيرة لكل وظيفة، يخزن المستخدم بياناته مرة واحدة، ثم يختار ويرتب ما يلائم الوظيفة (مثل Backend/Frontend) ويجهز PDF متكاملًا. المطلوب التحكم بالمحتوى وليس إلزام المستخدم بقوالب بيانات جاهزة أو اختيار آلي.
 
 ## القرارات المعتمدة للمشروع
-- MVP: مستخدم محلي واحد وطلب توظيف حالي واحد؛ Windows فقط؛ واجهة ألمانية وإنجليزية؛ لا Backend أو حسابات أو اتصال لازم بالإنترنت. النسخ الاحتياطي وتعدد الطلبات/الملفات الشخصية خارج MVP.
+- MVP: مستخدم محلي واحد وطلب توظيف حالي واحد؛ Windows فقط؛ واجهة ألمانية وإنجليزية؛ لا Backend أو حسابات أو اتصال لازم بالإنترنت. يتضمن MVP النسخ الاحتياطي المحلي والاستعادة. تعدد الطلبات/الملفات الشخصية خارج MVP.
 - إدخال وإدارة البيانات المهنية (Personal Data، Work Experience، Education & Training، Skills، Languages، Projects، Certificates، Custom Sections). البيانات قابلة للتعديل والتفعيل/التعطيل والترتيب حسب الحاجة.
 - الهدف النهائي للطلب: Anschreiben وLebenslauf ومرفقات Zeugnisse/Certificates وغيرها من المحتوى المناسب في PDF DIN A4، مع معاينة وحفظ محلي. المحتوى يختاره المستخدم يدويًا؛ مراعاة ATS والوضوح، دون الادعاء بضمان توافق كل أنظمة ATS.
 - حفظ يدوي عبر Speichern، وإلغاء التعديلات غير المحفوظة. تعطيل عنصر لا يعني حذفه؛ يعاد استخدام البيانات في طلبات لاحقة. لا يدخل Draft في PDF النهائي.
@@ -27,10 +27,11 @@
 
 ## بنية التطبيق الحالية
 - Flutter/Dart، Riverpod AsyncNotifier للميزات، Flutter localization (DE/EN)، PDF/printing/pdf_combiner وfile_selector؛ التخزين محلي عبر path_provider.
-- `lib/app/`: Root app وAppShell والتنقل (Dashboard, My Data, Cover Letter, Design, Export PDF, Settings). تعرض Settings عنصرًا مؤقتًا.
+- `lib/app/`: Root app وAppShell والتنقل (Dashboard, My Data, Cover Letter, Design, Export PDF, Settings). تعيد Settings استخدام حالة اللغة في Root app وخدمة SettingsRepository، وتخزن مجلد تصدير PDF الاختياري وتوقيت آخر نسخة ناجحة ضمن schemaVersion 1. عند عدم توفر المجلد يبقى مربع الحفظ متاحًا بالمسار الافتراضي للنظام.
 - تقرأ Dashboard البيانات المحفوظة من Riverpod، وتحسب الإجمالي والنشط من قوائم Save. تعرض عينة Deckblatt مرسومة من القالب المختار وتعرض وضع الغلاف المحفوظ بصورة مستقلة. تفتح اختصارات My Data القسم المطلوب، ويستخدم زر التصدير PdfExportPage لتوليد الطلب الكامل ثم فتح مربع الحفظ.
 - `lib/core/`: Theme/Dimensions/Colors, StoragePaths، JsonStorageService، ProfileStorageService، providers؛ التخزين في Application Support Directory تحت storage/data وstorage/media. ProfileStorageService يحفظ الأقسام بتسلسل عمليات الكتابة وschemaVersion.
 - `lib/features/`: وحدات وظيفية حسب المجال (models، repositories، providers، pages، widgets، services حسب الحاجة). Model/Repository/Provider/UI؛ استخدام Saved/Draft states في القوائم المدعومة.
+- BackupService: يحتوي ZIP على `manifest.json` بإصدار 1 ووقت UTC وأسماء الملفات وأحجامها، وملفات JSON الثلاثة والوسائط المرتبطة بالبيانات المحفوظة بمسارات نسبية. يتجاهل الأصول غير المشار إليها مثل صور المسودات ويحد الحجم الإجمالي إلى 512 MiB. تتحقق الاستعادة من المسارات والملفات وCRC وإصدارات البيانات. بعد التأكيد تنشئ نسخة أمان في `safety_backups` بجانب التخزين، وتبدّل مجلد التخزين بمجلد مرحلي مع التراجع عند الفشل. تمنع المسودات المعلقة الاستعادة، ويعاد تحميل مخازن التطبيق والملف الشخصي بعد نجاحها.
 - `lib/shared/`: مكونات مشتركة للقوائم والنماذج والإحصائيات والحفظ والحذف وغيرها. تجنب تكرارها أو تغييرها دون مراعاة أثر التغيير على الميزات الموجودة.
 - `lib/document_engine/`: مستقل عن واجهات التطبيق، يتولى Theme ومستند MultiPage A4 والـComponents المتخصصة لكل قسم وPDF generation/merge/export. البيانات المحفوظة → تصفية العناصر حسب isActive → تحميل الوسائط → توليد المستند → دمج المرفقات → معاينة/تصدير.
 - يحمّل loadSavedDocument البيانات والوسائط المحفوظة لتكوين DocumentData. تستخدم معاينة Design مسودة التصميم دون الشهادات. يستخدم PdfExportPage التصميم المحفوظ مع الشهادات عبر PdfService.generate. يُدمج كل PDF محفوظ ونشط بكامل صفحاته حسب ترتيب القائمة، وتحوّل الصورة إلى صفحة A4 مع حفظ النسبة. يتوقف التصدير عند تعذر القراءة أو اختلاف عدد الصفحات بعد الدمج.

@@ -28,7 +28,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class PdfExportPage extends ConsumerStatefulWidget {
   final bool saveOnOpen;
-  const PdfExportPage({super.key, this.saveOnOpen = false});
+  final String? initialDirectory;
+  const PdfExportPage({
+    super.key,
+    this.saveOnOpen = false,
+    this.initialDirectory,
+  });
 
   @override
   ConsumerState<PdfExportPage> createState() => _PdfExportPageState();
@@ -107,7 +112,11 @@ class _PdfExportPageState extends ConsumerState<PdfExportPage> {
     try {
       final filePath = await ref
           .read(pdfExportServiceProvider)
-          .savePdf(bytes: bytes, suggestedName: 'Bewerbung.pdf');
+          .savePdf(
+            bytes: bytes,
+            suggestedName: 'Bewerbung.pdf',
+            initialDirectory: widget.initialDirectory,
+          );
 
       if (!mounted || filePath == null) return;
 

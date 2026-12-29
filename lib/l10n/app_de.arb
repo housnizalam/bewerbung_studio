@@ -352,5 +352,49 @@
   }
 },
 "projectsDiscardTitle": "Änderungen verwerfen?",
-"projectsDiscardConfirm": "Verwerfen"
+"projectsDiscardConfirm": "Verwerfen",
+  "settingsGeneral": "Allgemein",
+  "settingsLanguage": "Sprache",
+  "settingsExportDirectory": "Standardordner für PDF-Exporte",
+  "settingsSystemDefault": "Systemstandard verwenden",
+  "settingsChooseDirectory": "Ordner auswählen",
+  "settingsResetDirectory": "Ordner zurücksetzen",
+  "settingsDirectoryUnavailable": "Der Ordner ist nicht verfügbar.",
+  "settingsSaveError": "Die Einstellungen konnten nicht gespeichert werden.",
+  "settingsBackupRestore": "Sicherung und Wiederherstellung",
+  "settingsBackupPrivacy": "Die ZIP-Sicherung ist unverschlüsselt und enthält personenbezogene Daten. Bewahren Sie sie an einem sicheren Ort auf.",
+  "settingsLastBackup": "Letzte erfolgreiche Sicherung: {value}",
+  "@settingsLastBackup": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsNoBackup": "Noch keine",
+  "settingsCreateBackup": "Sicherung erstellen",
+  "settingsRestore": "Wiederherstellen",
+  "settingsBackupCreated": "Die Sicherung wurde erstellt.",
+  "settingsBackupTimestampError": "Die Sicherung wurde erstellt. Der Zeitpunkt konnte nicht gespeichert werden.",
+  "settingsBackupError": "Die Sicherung konnte nicht erstellt werden. Prüfen Sie die gespeicherten Dateien und den Zielordner.",
+  "settingsPendingChanges": "Speichern oder verwerfen Sie offene Änderungen, und versuchen Sie es erneut.",
+  "settingsInvalidBackup": "Die Sicherung ist beschädigt, unsicher oder mit dieser Version nicht kompatibel.",
+  "settingsRestoreConfirmTitle": "Gespeicherte Daten ersetzen?",
+  "settingsRestoreConfirmText": "Die Wiederherstellung ersetzt alle gespeicherten Bewerbungsdaten, Dateien und Einstellungen. Zuvor wird automatisch eine lokale Sicherheitssicherung erstellt.",
+  "settingsRestoreError": "Die Wiederherstellung konnte nicht abgeschlossen werden.",
+  "settingsRestored": "Sicherung wiederhergestellt",
+  "settingsSafetyLocation": "Die Sicherung Ihrer vorherigen Daten liegt hier:",
+  "settingsAbout": "Über die Anwendung",
+  "settingsVersion": "Version {value}",
+  "@settingsVersion": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDeveloper": "Entwickler: Housni Zalam",
+  "settingsRepository": "GitHub-Repository",
+  "settingsLinkError": "Das GitHub-Repository konnte nicht geöffnet werden.",
+  "settingsPersonalDraft": "Ihre persönlichen Daten enthalten ungespeicherte Änderungen. Möchten Sie sie verwerfen, um die Einstellungen zu öffnen?"
 }

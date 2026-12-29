@@ -57,6 +57,7 @@ final signatureProvider =
 
 class SignatureNotifier extends AsyncNotifier<LetterSignature> {
   bool _saving = false;
+  bool get isSaving => _saving;
   @override
   Future<LetterSignature> build() async {
     final saved = await ref

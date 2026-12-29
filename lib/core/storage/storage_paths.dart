@@ -23,6 +23,10 @@ class StoragePaths {
 
     final storage = StoragePaths(rootDirectory);
 
+    final rollback = storage.restoreRollbackDirectory;
+    if (!await rootDirectory.exists() && await rollback.exists()) {
+      await rollback.rename(rootDirectory.path);
+    }
     await storage.createDirectories();
 
     return storage;
@@ -31,6 +35,9 @@ class StoragePaths {
   // ==================================================
   // SECTION: Data Directories
   // ==================================================
+
+  Directory get restoreRollbackDirectory =>
+      Directory('${rootDirectory.absolute.path}.restore_previous');
 
   Directory get dataDirectory => Directory(p.join(rootDirectory.path, 'data'));
 

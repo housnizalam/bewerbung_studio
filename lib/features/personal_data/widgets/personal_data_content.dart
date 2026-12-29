@@ -11,7 +11,8 @@ import 'personal_form/personal_data_form.dart';
 // ==================================================
 
 class PersonalDataContent extends ConsumerWidget {
-  const PersonalDataContent({super.key});
+  final GlobalKey? formKey;
+  const PersonalDataContent({super.key, this.formKey});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -45,7 +46,7 @@ class PersonalDataContent extends ConsumerWidget {
       ),
 
       // SECTION: Loaded Data
-      data: (data) => PersonalDataForm(initialData: data),
+      data: (data) => PersonalDataForm(key: formKey, initialData: data),
     );
   }
 }

@@ -29,6 +29,20 @@ class _BewerbungStudioAppState extends State<BewerbungStudioApp> {
 
   Future<void> _pendingSave = Future<void>.value();
 
+  Future<void> _updateSettings(AppSettings settings) async {
+    await _pendingSave;
+    final repository = widget.settingsRepository;
+    if (repository == null) {
+      throw StateError('Settings storage is unavailable.');
+    }
+    await repository.save(settings);
+    _applySettings(settings);
+  }
+
+  void _applySettings(AppSettings settings) {
+    if (mounted) setState(() => _settings = settings);
+  }
+
   // ==================================================
   // SECTION: Lifecycle
   // ==================================================
@@ -109,6 +123,10 @@ class _BewerbungStudioAppState extends State<BewerbungStudioApp> {
       home: AppShell(
         currentLocale: _currentLocale,
         onLocaleChanged: _changeLocale,
+        settings: _settings,
+        saveSettings: _updateSettings,
+        flushSettings: () => _pendingSave,
+        onRestored: _applySettings,
       ),
     );
   }

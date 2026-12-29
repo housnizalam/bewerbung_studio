@@ -999,4 +999,109 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get projectsDiscardConfirm => 'Verwerfen';
+
+  @override
+  String get settingsGeneral => 'Allgemein';
+
+  @override
+  String get settingsLanguage => 'Sprache';
+
+  @override
+  String get settingsExportDirectory => 'Standardordner für PDF-Exporte';
+
+  @override
+  String get settingsSystemDefault => 'Systemstandard verwenden';
+
+  @override
+  String get settingsChooseDirectory => 'Ordner auswählen';
+
+  @override
+  String get settingsResetDirectory => 'Ordner zurücksetzen';
+
+  @override
+  String get settingsDirectoryUnavailable => 'Der Ordner ist nicht verfügbar.';
+
+  @override
+  String get settingsSaveError =>
+      'Die Einstellungen konnten nicht gespeichert werden.';
+
+  @override
+  String get settingsBackupRestore => 'Sicherung und Wiederherstellung';
+
+  @override
+  String get settingsBackupPrivacy =>
+      'Die ZIP-Sicherung ist unverschlüsselt und enthält personenbezogene Daten. Bewahren Sie sie an einem sicheren Ort auf.';
+
+  @override
+  String settingsLastBackup(String value) {
+    return 'Letzte erfolgreiche Sicherung: $value';
+  }
+
+  @override
+  String get settingsNoBackup => 'Noch keine';
+
+  @override
+  String get settingsCreateBackup => 'Sicherung erstellen';
+
+  @override
+  String get settingsRestore => 'Wiederherstellen';
+
+  @override
+  String get settingsBackupCreated => 'Die Sicherung wurde erstellt.';
+
+  @override
+  String get settingsBackupTimestampError =>
+      'Die Sicherung wurde erstellt. Der Zeitpunkt konnte nicht gespeichert werden.';
+
+  @override
+  String get settingsBackupError =>
+      'Die Sicherung konnte nicht erstellt werden. Prüfen Sie die gespeicherten Dateien und den Zielordner.';
+
+  @override
+  String get settingsPendingChanges =>
+      'Speichern oder verwerfen Sie offene Änderungen, und versuchen Sie es erneut.';
+
+  @override
+  String get settingsInvalidBackup =>
+      'Die Sicherung ist beschädigt, unsicher oder mit dieser Version nicht kompatibel.';
+
+  @override
+  String get settingsRestoreConfirmTitle => 'Gespeicherte Daten ersetzen?';
+
+  @override
+  String get settingsRestoreConfirmText =>
+      'Die Wiederherstellung ersetzt alle gespeicherten Bewerbungsdaten, Dateien und Einstellungen. Zuvor wird automatisch eine lokale Sicherheitssicherung erstellt.';
+
+  @override
+  String get settingsRestoreError =>
+      'Die Wiederherstellung konnte nicht abgeschlossen werden.';
+
+  @override
+  String get settingsRestored => 'Sicherung wiederhergestellt';
+
+  @override
+  String get settingsSafetyLocation =>
+      'Die Sicherung Ihrer vorherigen Daten liegt hier:';
+
+  @override
+  String get settingsAbout => 'Über die Anwendung';
+
+  @override
+  String settingsVersion(String value) {
+    return 'Version $value';
+  }
+
+  @override
+  String get settingsDeveloper => 'Entwickler: Housni Zalam';
+
+  @override
+  String get settingsRepository => 'GitHub-Repository';
+
+  @override
+  String get settingsLinkError =>
+      'Das GitHub-Repository konnte nicht geöffnet werden.';
+
+  @override
+  String get settingsPersonalDraft =>
+      'Ihre persönlichen Daten enthalten ungespeicherte Änderungen. Möchten Sie sie verwerfen, um die Einstellungen zu öffnen?';
 }

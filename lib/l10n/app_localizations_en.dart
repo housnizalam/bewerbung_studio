@@ -980,4 +980,105 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectsDiscardConfirm => 'Discard';
+
+  @override
+  String get settingsGeneral => 'General';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsExportDirectory => 'Default PDF export folder';
+
+  @override
+  String get settingsSystemDefault => 'Use system default';
+
+  @override
+  String get settingsChooseDirectory => 'Choose folder';
+
+  @override
+  String get settingsResetDirectory => 'Reset folder';
+
+  @override
+  String get settingsDirectoryUnavailable => 'The folder is unavailable.';
+
+  @override
+  String get settingsSaveError => 'Could not save settings.';
+
+  @override
+  String get settingsBackupRestore => 'Backup and restore';
+
+  @override
+  String get settingsBackupPrivacy =>
+      'The ZIP backup is unencrypted and contains personal information. Store it in a safe place.';
+
+  @override
+  String settingsLastBackup(String value) {
+    return 'Last successful backup: $value';
+  }
+
+  @override
+  String get settingsNoBackup => 'None yet';
+
+  @override
+  String get settingsCreateBackup => 'Create backup';
+
+  @override
+  String get settingsRestore => 'Restore';
+
+  @override
+  String get settingsBackupCreated => 'Backup created.';
+
+  @override
+  String get settingsBackupTimestampError =>
+      'Backup created. Its timestamp could not be saved.';
+
+  @override
+  String get settingsBackupError =>
+      'Could not create the backup. Check saved files and the destination folder.';
+
+  @override
+  String get settingsPendingChanges =>
+      'Save or discard pending changes, then try again.';
+
+  @override
+  String get settingsInvalidBackup =>
+      'The backup is damaged, unsafe, or incompatible with this version.';
+
+  @override
+  String get settingsRestoreConfirmTitle => 'Replace saved data?';
+
+  @override
+  String get settingsRestoreConfirmText =>
+      'Restoring replaces all saved application data, files, and settings. A local safety backup is created first.';
+
+  @override
+  String get settingsRestoreError => 'Could not complete the restore.';
+
+  @override
+  String get settingsRestored => 'Backup restored';
+
+  @override
+  String get settingsSafetyLocation => 'Your previous data was backed up here:';
+
+  @override
+  String get settingsAbout => 'About the application';
+
+  @override
+  String settingsVersion(String value) {
+    return 'Version $value';
+  }
+
+  @override
+  String get settingsDeveloper => 'Developer: Housni Zalam';
+
+  @override
+  String get settingsRepository => 'GitHub repository';
+
+  @override
+  String get settingsLinkError => 'Could not open the GitHub repository.';
+
+  @override
+  String get settingsPersonalDraft =>
+      'Your personal data has unsaved changes. Discard these changes to open Settings?';
 }
