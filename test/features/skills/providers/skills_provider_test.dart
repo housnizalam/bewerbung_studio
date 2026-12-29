@@ -23,6 +23,16 @@ void main() {
     return container.read(skillsProvider).asData!.value;
   }
 
+  List<String> skillNames() {
+    return currentState().draftSkills.map((skill) => skill.name).toList();
+  }
+
+  List<String> categoryNames() {
+    return currentState().draftCategories
+        .map((category) => category.name)
+        .toList();
+  }
+
   // ==================================================
   // SECTION: Test Environment
   // ==================================================
@@ -278,5 +288,253 @@ void main() {
     expect(currentState().savedSkills, isEmpty);
 
     expect(currentState().draftSkills.first.name, 'Flutter');
+  });
+
+  // ==================================================
+  // SECTION: Add Category
+  // ==================================================
+
+  test('Adds categories with unique IDs and trimmed names', () {
+    final languages = notifier.addCategory('  Sprachen  ');
+    final tools = notifier.addCategory('Tools');
+
+    final current = currentState();
+
+    expect(categoryNames(), ['Sprachen', 'Tools']);
+    expect(languages.name, 'Sprachen');
+    expect(languages.id, isNot(tools.id));
+    expect(current.savedCategories, isEmpty);
+    expect(current.hasUnsavedChanges, isTrue);
+  });
+
+  test('Rejects empty and duplicate category names', () {
+    notifier.addCategory('Sprachen');
+
+    expect(() => notifier.addCategory('   '), throwsArgumentError);
+    expect(() => notifier.addCategory('sprachen'), throwsArgumentError);
+    expect(categoryNames(), ['Sprachen']);
+  });
+
+  // ==================================================
+  // SECTION: Update Category
+  // ==================================================
+
+  test('Renames a category without changing its ID', () {
+    final languages = notifier.addCategory('Sprachen');
+
+    notifier.updateCategory(id: languages.id, name: ' Sprachen & Tools ');
+
+    final current = currentState();
+
+    expect(current.draftCategories.single.id, languages.id);
+    expect(current.draftCategories.single.name, 'Sprachen & Tools');
+  });
+
+  test('Allows the own name but rejects other duplicates', () {
+    final languages = notifier.addCategory('Sprachen');
+    notifier.addCategory('Daten');
+
+    notifier.updateCategory(id: languages.id, name: 'Sprachen');
+
+    expect(categoryNames(), ['Sprachen', 'Daten']);
+
+    expect(
+      () => notifier.updateCategory(id: languages.id, name: 'daten'),
+      throwsArgumentError,
+    );
+
+    expect(
+      () => notifier.updateCategory(id: 'missing', name: 'Neu'),
+      throwsStateError,
+    );
+  });
+
+  // ==================================================
+  // SECTION: Reorder Categories
+  // ==================================================
+
+  test('Moves categories with ReorderableListView indices', () {
+    final languages = notifier.addCategory('Sprachen');
+    final data = notifier.addCategory('Daten');
+    final tools = notifier.addCategory('Tools');
+
+    notifier.reorderCategories(0, 2);
+
+    expect(categoryNames(), ['Daten', 'Sprachen', 'Tools']);
+
+    notifier.reorderCategories(2, 0);
+
+    final current = currentState();
+
+    expect(categoryNames(), ['Tools', 'Daten', 'Sprachen']);
+    expect(current.hasUnsavedChanges, isTrue);
+
+    expect(
+      current.draftCategories.map((category) => category.id),
+      containsAll([languages.id, data.id, tools.id]),
+    );
+  });
+
+  test('Rejects invalid category positions', () {
+    notifier.addCategory('Sprachen');
+
+    expect(() => notifier.reorderCategories(1, 0), throwsRangeError);
+    expect(() => notifier.reorderCategories(0, 2), throwsRangeError);
+  });
+
+  // ==================================================
+  // SECTION: Assign Skill Category
+  // ==================================================
+
+  test('Assigns and clears a skill category', () {
+    final languages = notifier.addCategory('Sprachen');
+
+    notifier.addSkill('Dart');
+
+    final skillId = currentState().draftSkills.first.id;
+
+    notifier.assignCategory(skillId: skillId, categoryId: languages.id);
+
+    expect(currentState().draftSkills.first.categoryId, languages.id);
+
+    notifier.assignCategory(skillId: skillId, categoryId: '   ');
+
+    expect(currentState().draftSkills.first.categoryId, isNull);
+  });
+
+  test('Rejects unknown category assignments', () {
+    notifier.addSkill('Dart');
+
+    final skillId = currentState().draftSkills.first.id;
+
+    expect(
+      () => notifier.assignCategory(skillId: skillId, categoryId: 'missing'),
+      throwsArgumentError,
+    );
+
+    expect(
+      () => notifier.addSkill('SQL', categoryId: 'missing'),
+      throwsArgumentError,
+    );
+
+    expect(currentState().draftSkills.map((skill) => skill.name).toList(), [
+      'Dart',
+    ]);
+  });
+
+  // ==================================================
+  // SECTION: Grouped Skill Reorder
+  // ==================================================
+
+  test('Reorders skills inside a category without touching other groups', () {
+    final languages = notifier.addCategory('Sprachen');
+    final data = notifier.addCategory('Daten');
+
+    notifier.addSkill('Dart', categoryId: languages.id);
+    notifier.addSkill('Git');
+    notifier.addSkill('SQL', categoryId: languages.id);
+    notifier.addSkill('Excel', categoryId: data.id);
+
+    notifier.reorderSkills(0, 2, categoryId: languages.id);
+
+    expect(skillNames(), ['Git', 'SQL', 'Dart', 'Excel']);
+  });
+
+  test('Reorders uncategorized skills while categories exist', () {
+    final languages = notifier.addCategory('Sprachen');
+
+    notifier.addSkill('Dart', categoryId: languages.id);
+    notifier.addSkill('Git');
+    notifier.addSkill('SQL');
+
+    notifier.reorderSkills(1, 0);
+
+    expect(skillNames(), ['Dart', 'SQL', 'Git']);
+  });
+
+  test('Rejects positions outside the selected group', () {
+    final languages = notifier.addCategory('Sprachen');
+
+    notifier.addSkill('Dart', categoryId: languages.id);
+    notifier.addSkill('Git', categoryId: languages.id);
+
+    expect(
+      () => notifier.reorderSkills(0, 3, categoryId: languages.id),
+      throwsRangeError,
+    );
+  });
+
+  // ==================================================
+  // SECTION: Delete Category
+  // ==================================================
+
+  test('Deleting a category keeps its skills as uncategorized', () {
+    final languages = notifier.addCategory('Sprachen');
+    notifier.addCategory('Daten');
+
+    notifier.addSkill('Dart', categoryId: languages.id);
+    notifier.addSkill('Git');
+
+    notifier.deleteCategory(languages.id);
+
+    final current = currentState();
+
+    expect(categoryNames(), ['Daten']);
+
+    expect(skillNames(), ['Dart', 'Git']);
+
+    expect(current.draftSkills.first.categoryId, isNull);
+  });
+
+  test('Rejects deleting an unknown category', () {
+    expect(() => notifier.deleteCategory('missing'), throwsStateError);
+  });
+
+  // ==================================================
+  // SECTION: Save Categories
+  // ==================================================
+
+  test('Persists categories and assignments only after saving', () async {
+    final languages = notifier.addCategory('Sprachen');
+
+    notifier.addSkill('Dart', categoryId: languages.id);
+
+    expect(await storagePaths.profileFile.exists(), isFalse);
+
+    await notifier.save();
+
+    final current = currentState();
+
+    expect(current.hasUnsavedChanges, isFalse);
+    expect(current.savedCategories.single.name, 'Sprachen');
+
+    final repository = container.read(skillsRepositoryProvider);
+
+    final restoredCategories = await repository.loadCategories();
+    final restoredSkills = await repository.load();
+
+    expect(restoredCategories.single.id, languages.id);
+    expect(restoredSkills.single.categoryId, languages.id);
+  });
+
+  test('Discards unsaved category changes', () async {
+    final languages = notifier.addCategory('Sprachen');
+
+    notifier.addSkill('Dart', categoryId: languages.id);
+
+    await notifier.save();
+
+    notifier.addCategory('Daten');
+    notifier.updateCategory(id: languages.id, name: 'Sprachen & Tools');
+
+    expect(currentState().hasUnsavedChanges, isTrue);
+
+    notifier.discardChanges();
+
+    final current = currentState();
+
+    expect(categoryNames(), ['Sprachen']);
+    expect(current.hasUnsavedChanges, isFalse);
+    expect(current.draftSkills.single.categoryId, languages.id);
   });
 }

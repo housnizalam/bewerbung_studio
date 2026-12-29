@@ -2,10 +2,12 @@ import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../models/document_data.dart';
+import '../../features/skills/models/skill_group.dart';
 import '../theme/document_style.dart';
 import 'document_footer.dart';
 import 'project_layout.dart';
 import 'resume_flow.dart';
+import 'skill_category_block.dart';
 
 typedef SectionLayout = Iterable<ResumeGroup> Function(
   String title,
@@ -286,26 +288,13 @@ class DocumentPagination {
     pw.TextStyle style, {
     bool sidebar = false,
     bool bullets = false,
+    ResumeBlock? block,
   }) sync* {
     final values = names.toList();
-    ResumePart item(String name) {
-      final text = ResumePart.text(name, style);
-      return bullets
-          ? ResumePart(
-              pw.Row(
-                crossAxisAlignment: pw.CrossAxisAlignment.start,
-                children: [
-                  pw.SizedBox(width: 11, child: pw.Text('•', style: style)),
-                  pw.Expanded(child: text.child),
-                ],
-              ),
-            )
-          : text;
-    }
 
     if (sidebar) {
       for (final name in values) {
-        yield [item(name)];
+        yield [_skill(name, style, bullets: bullets, block: block)];
       }
       return;
     }
@@ -316,7 +305,7 @@ class DocumentPagination {
     var start = 0;
     while (start < values.length) {
       if (values[start].runes.length > 44) {
-        yield [item(values[start++])];
+        yield [_skill(values[start++], style, bullets: bullets, block: block)];
         continue;
       }
       var end = start + 1;
@@ -334,15 +323,148 @@ class DocumentPagination {
                 if (index != start) pw.SizedBox(width: 14),
                 pw.Expanded(
                   child: index < end
-                      ? item(values[index]).child
+                      ? _skill(values[index], style, bullets: bullets).child
                       : pw.SizedBox(),
                 ),
               ],
             ],
           ),
+          block: block,
         ),
       ];
       start = end;
+    }
+  }
+
+  static const skillColumns = 2;
+
+  /// Block identity of the trailing skills without a category.
+  static const uncategorizedBlock = '~uncategorized';
+
+  /// Packs skill names into rows of exactly [columns] cells in saved order.
+  static List<List<String>> packRows(
+    List<String> names, {
+    required int columns,
+  }) => [
+    for (var start = 0; start < names.length; start += columns)
+      names.sublist(start, (start + columns).clamp(0, names.length)),
+  ];
+
+  static ResumePart _skill(
+    String name,
+    pw.TextStyle style, {
+    bool bullets = false,
+    ResumeBlock? block,
+  }) {
+    final text = ResumePart.text(name, style, block: block);
+    return bullets
+        ? ResumePart(
+            pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.SizedBox(width: 11, child: pw.Text('•', style: style)),
+                pw.Expanded(child: text.child),
+              ],
+            ),
+            block: block,
+          )
+        : text;
+  }
+
+  static ResumePart _row(
+    List<String> row,
+    pw.TextStyle style, {
+    bool bullets = false,
+    ResumeBlock? block,
+    int columns = skillColumns,
+  }) => ResumePart(
+    pw.Row(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        for (var index = 0; index < columns; index++) ...[
+          if (index != 0) pw.SizedBox(width: 14),
+          pw.Expanded(
+            child: index < row.length
+                ? _skill(row[index], style, bullets: bullets).child
+                : pw.SizedBox(),
+          ),
+        ],
+      ],
+    ),
+    block: block,
+  );
+
+  // ==================================================
+  // SECTION: Grouped Skills
+  // ==================================================
+
+  /// Lays out skills grouped by category. Groups without a heading
+  /// (uncategorized skills, or profiles without categories) keep the flat
+  /// layout. A category forms one measured block with two equal skill columns
+  /// in full width and a single column in a sidebar.
+  static Iterable<List<ResumePart>> skillGroups(
+    List<SkillGroup> groups,
+    pw.TextStyle style, {
+    required SkillCategoryBlock block,
+    bool sidebar = false,
+    bool bullets = false,
+  }) sync* {
+    var first = true;
+    for (final group in groups) {
+      final names = group.skills.map((skill) => skill.name).toList();
+
+      if (names.isEmpty) continue;
+
+      final category = group.category;
+      final title = category?.name;
+
+      if (category == null || title == null) {
+        final entries = skills(
+          names,
+          style,
+          sidebar: sidebar,
+          bullets: bullets,
+          // Uncategorized skills after a category stay together without a
+          // heading of their own, while flat profiles keep the legacy flow.
+          block: first ? null : const ResumeBlock(uncategorizedBlock),
+        ).toList();
+        yield [
+          // Uncategorized skills follow the configured categories without a
+          // heading of their own, so they keep the category spacing.
+          if (!first)
+            ResumePart(
+              pw.SizedBox(height: block.blockGap - DocumentStyle.skillGap),
+            ),
+          ...entries.first,
+        ];
+        yield* entries.skip(1);
+        continue;
+      }
+
+      final marker = ResumeBlock(
+        category.id,
+        continuation: block.build(title, first: false, continued: true),
+      );
+      final rows = sidebar
+          ? [
+              for (final name in names)
+                [_skill(name, style, bullets: bullets, block: marker)],
+            ]
+          : [
+              for (final row in packRows(names, columns: skillColumns))
+                [_row(row, style, bullets: bullets, block: marker)],
+            ];
+
+      yield [
+        ResumePart(
+          block.build(title, first: first, continued: false),
+          keepWithNext: true,
+          block: marker,
+        ),
+        ...rows.first,
+      ];
+      yield* rows.skip(1);
+      first = false;
     }
   }
 

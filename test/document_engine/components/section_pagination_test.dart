@@ -63,6 +63,67 @@ void main() {
     },
   );
 
+  test(
+    'a short category block moves intact, a long one repeats its heading',
+    () {
+      final context = pw.Context(document: pw.Document().document)
+          .inheritFromAll([pw.ThemeData.base()]);
+      ResumeBlock block(String id) => ResumeBlock(
+        id,
+        continuation: pw.Text(
+          'Fortsetzung',
+          style: pw.TextStyle(fontSize: 9, font: pw.Font.helvetica()),
+        ),
+      );
+      ResumeGroup entry(double height, ResumeBlock block) => ResumeGroup([
+        ResumePart(pw.SizedBox(height: height), block: block),
+      ], gap: DocumentStyle.skillGap);
+
+      final short = ResumeFlow([
+        ResumeGroup([ResumePart(pw.SizedBox(height: 85))]),
+        entry(6, block('short')),
+        entry(4, block('short')),
+      ]);
+      expect(short.takePage(context, 200, 100), hasLength(1));
+      final whole = short.takePage(context, 200, 100);
+      expect(whole.whereType<pw.Text>(), isEmpty);
+      expect(whole, hasLength(3));
+      expect(short.done, isTrue);
+
+      final long = ResumeFlow([
+        ResumeGroup([ResumePart(pw.SizedBox(height: 40))]),
+        entry(30, block('long')),
+        entry(30, block('long')),
+        entry(30, block('long')),
+        entry(30, block('long')),
+      ]);
+      long.takePage(context, 200, 100);
+      final continuation = long.takePage(context, 200, 100);
+      expect(continuation.first, isA<pw.Text>());
+      expect((continuation.first as pw.Text).text.toPlainText(), 'Fortsetzung');
+      expect(continuation.length, greaterThan(1));
+    },
+  );
+
+  test('a category heading stays with its first row', () {
+    final context = pw.Context(document: pw.Document().document)
+        .inheritFromAll([pw.ThemeData.base()]);
+    final block = ResumeBlock('heading');
+    final flow = ResumeFlow([
+      ResumeGroup([ResumePart(pw.SizedBox(height: 65))]),
+      ResumeGroup([
+        ResumePart(pw.SizedBox(height: 8), keepWithNext: true, block: block),
+        ResumePart(pw.SizedBox(height: 20), block: block),
+      ], gap: 14),
+    ]);
+    final first = flow.takePage(context, 200, 100);
+    expect(first, hasLength(1));
+    expect(flow.done, isFalse);
+    final second = flow.takePage(context, 200, 100);
+    expect(second, hasLength(2));
+    expect(flow.done, isTrue);
+  });
+
   test('measures exact half-page boundary for both column arrangements', () {
     final context = pw.Context(document: pw.Document().document)
         .inheritFromAll([pw.ThemeData.base()]);

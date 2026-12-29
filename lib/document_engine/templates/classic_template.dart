@@ -12,6 +12,7 @@ import '../components/contact_information_block.dart';
 import '../components/document_pagination.dart';
 import '../components/experience_entry.dart';
 import '../components/resume_flow.dart';
+import '../components/skill_category_block.dart';
 import '../components/document_footer.dart';
 import '../components/work_experience_block.dart';
 import '../components/languages_block.dart';
@@ -299,9 +300,10 @@ class ClassicTemplate implements DocumentTemplate {
     final capabilities = [
       ...section(
         style.label('Technische Kenntnisse', 'Technical Skills'),
-        DocumentPagination.skills(
-          data.skills.map((skill) => skill.name),
+        DocumentPagination.skillGroups(
+          data.skillGroups,
           style.prose,
+          block: _categoryBlock(style),
           bullets: true,
         ),
       ),
@@ -384,4 +386,23 @@ class ClassicTemplate implements DocumentTemplate {
       ),
     );
   }
+
+  // SECTION: Skill category headings keep the plain Classic separators.
+  SkillCategoryBlock _categoryBlock(DocumentStyle style) => SkillCategoryBlock(
+    continuedLabel: style.label('Fortsetzung', 'Continued'),
+    headingGap: 6,
+    header: (title, {required first, required continued}) => pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
+      children: [
+        if (!first) ...[
+          pw.Container(height: .6, color: DocumentStyle.rule),
+          pw.SizedBox(height: 6),
+        ],
+        SkillCategoryBlock.text(
+          title,
+          style.title(12).copyWith(letterSpacing: .2),
+        ),
+      ],
+    ),
+  );
 }

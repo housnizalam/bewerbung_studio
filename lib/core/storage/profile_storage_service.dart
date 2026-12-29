@@ -55,12 +55,24 @@ class ProfileStorageService {
   // ==================================================
 
   Future<void> writeSection({required String section, required Object value}) {
-    _validateSectionName(section);
+    return writeSections({section: value});
+  }
+
+  // ==================================================
+  // SECTION: Write Profile Sections
+  // ==================================================
+
+  /// Writes several sections in one profile write so related data stays
+  /// consistent.
+  Future<void> writeSections(Map<String, Object> sections) {
+    for (final section in sections.keys) {
+      _validateSectionName(section);
+    }
 
     final operation = _writeQueue.then((_) async {
       final profile = await _readProfile();
 
-      profile[section] = value;
+      profile.addAll(sections);
 
       await jsonStorage.write(storagePaths.profileFile, profile);
     });

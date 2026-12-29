@@ -84,7 +84,10 @@ void main() {
         'schemaVersion': 1,
         'personalData': {'firstName': 'Synthetic', 'photoPath': photo},
         'skills': [
-          {'id': 's', 'name': 'Dart', 'isActive': false},
+          {'id': 's', 'name': 'Dart', 'isActive': false, 'categoryId': 'cat'},
+        ],
+        'skillCategories': [
+          {'id': 'cat', 'name': 'Sprachen'},
         ],
         'languages': [
           {'id': 'l', 'name': 'Deutsch', 'level': 'b2'},
@@ -190,6 +193,38 @@ void main() {
       expect(await json.read(destination.profileFile), prior);
     },
   );
+
+  test('rejects invalid skill categories before creating a backup', () async {
+    await json.write(source.profileFile, {
+      'schemaVersion': 1,
+      'skillCategories': [
+        {'id': 'cat'},
+      ],
+    });
+
+    await expectLater(
+      BackupService(source).create(backup, timestamp),
+      throwsA(isA<FormatException>()),
+    );
+  });
+
+  test('restores legacy profiles without skill categories', () async {
+    final profile = {
+      'schemaVersion': 1,
+      'personalData': {'firstName': 'Legacy'},
+      'skills': [
+        {'id': 's', 'name': 'Dart', 'isActive': true},
+        {'id': 't', 'name': 'Git', 'isActive': true, 'categoryId': 'cat-gone'},
+      ],
+    };
+    await json.write(source.profileFile, profile);
+
+    await BackupService(source).create(backup, timestamp);
+    final receiving = BackupService(destination);
+    await receiving.restore(await receiving.prepare(backup));
+
+    expect(await json.read(destination.profileFile), profile);
+  });
 
   test('rejects invalid archives before any live data changes', () async {
     final original = {

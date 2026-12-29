@@ -612,6 +612,54 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Kenntnisse konnten nicht gespeichert werden.';
 
   @override
+  String get skillCategory => 'Kategorie';
+
+  @override
+  String get skillCategoryNone => 'Ohne Kategorie';
+
+  @override
+  String get skillCategoryNew => 'Neue Kategorie …';
+
+  @override
+  String get skillCategoryName => 'Kategoriename';
+
+  @override
+  String get skillCategoryNameRequired =>
+      'Bitte einen Kategorienamen eingeben.';
+
+  @override
+  String get skillCategoryExists => 'Diese Kategorie existiert bereits.';
+
+  @override
+  String get skillCategoryAdd => 'Kategorie hinzufügen';
+
+  @override
+  String get skillCategoryEdit => 'Kategorie bearbeiten';
+
+  @override
+  String get skillCategoryEditTitle => 'Kategorie bearbeiten';
+
+  @override
+  String get skillCategoryDelete => 'Kategorie löschen';
+
+  @override
+  String get skillCategoryDeleteTitle => 'Kategorie löschen?';
+
+  @override
+  String skillCategoryDeleteMessage(String name) {
+    return 'Möchten Sie die Kategorie „$name“ löschen? Die enthaltenen Kenntnisse bleiben erhalten und erscheinen danach ohne Kategorie.';
+  }
+
+  @override
+  String get skillCategoryEmpty => 'Noch keine Kenntnisse in dieser Kategorie.';
+
+  @override
+  String get skillCategoryMoveUp => 'Nach oben';
+
+  @override
+  String get skillCategoryMoveDown => 'Nach unten';
+
+  @override
   String get discardChanges => 'Verwerfen';
 
   @override

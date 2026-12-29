@@ -1238,6 +1238,96 @@ abstract class AppLocalizations {
   /// **'Die Kenntnisse konnten nicht gespeichert werden.'**
   String get skillsSaveError;
 
+  /// No description provided for @skillCategory.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie'**
+  String get skillCategory;
+
+  /// No description provided for @skillCategoryNone.
+  ///
+  /// In de, this message translates to:
+  /// **'Ohne Kategorie'**
+  String get skillCategoryNone;
+
+  /// No description provided for @skillCategoryNew.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Kategorie …'**
+  String get skillCategoryNew;
+
+  /// No description provided for @skillCategoryName.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategoriename'**
+  String get skillCategoryName;
+
+  /// No description provided for @skillCategoryNameRequired.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte einen Kategorienamen eingeben.'**
+  String get skillCategoryNameRequired;
+
+  /// No description provided for @skillCategoryExists.
+  ///
+  /// In de, this message translates to:
+  /// **'Diese Kategorie existiert bereits.'**
+  String get skillCategoryExists;
+
+  /// No description provided for @skillCategoryAdd.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie hinzufügen'**
+  String get skillCategoryAdd;
+
+  /// No description provided for @skillCategoryEdit.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie bearbeiten'**
+  String get skillCategoryEdit;
+
+  /// No description provided for @skillCategoryEditTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie bearbeiten'**
+  String get skillCategoryEditTitle;
+
+  /// No description provided for @skillCategoryDelete.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie löschen'**
+  String get skillCategoryDelete;
+
+  /// No description provided for @skillCategoryDeleteTitle.
+  ///
+  /// In de, this message translates to:
+  /// **'Kategorie löschen?'**
+  String get skillCategoryDeleteTitle;
+
+  /// No description provided for @skillCategoryDeleteMessage.
+  ///
+  /// In de, this message translates to:
+  /// **'Möchten Sie die Kategorie „{name}“ löschen? Die enthaltenen Kenntnisse bleiben erhalten und erscheinen danach ohne Kategorie.'**
+  String skillCategoryDeleteMessage(String name);
+
+  /// No description provided for @skillCategoryEmpty.
+  ///
+  /// In de, this message translates to:
+  /// **'Noch keine Kenntnisse in dieser Kategorie.'**
+  String get skillCategoryEmpty;
+
+  /// No description provided for @skillCategoryMoveUp.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach oben'**
+  String get skillCategoryMoveUp;
+
+  /// No description provided for @skillCategoryMoveDown.
+  ///
+  /// In de, this message translates to:
+  /// **'Nach unten'**
+  String get skillCategoryMoveDown;
+
   /// No description provided for @discardChanges.
   ///
   /// In de, this message translates to:

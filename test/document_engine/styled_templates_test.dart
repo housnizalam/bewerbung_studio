@@ -5,6 +5,7 @@ import 'package:bewerbung_studio/document_engine/components/cover_letter_documen
 import 'package:bewerbung_studio/document_engine/models/document_data.dart';
 import 'package:bewerbung_studio/document_engine/services/custom_cover_document.dart';
 import 'package:bewerbung_studio/document_engine/services/pdf_service.dart';
+import 'package:bewerbung_studio/document_engine/templates/document_template.dart';
 import 'package:bewerbung_studio/document_engine/templates/styled_template.dart';
 import 'package:bewerbung_studio/document_engine/templates/template_registry.dart';
 import 'package:bewerbung_studio/document_engine/theme/document_style.dart';
@@ -16,6 +17,7 @@ import 'package:bewerbung_studio/features/languages/models/language_level.dart';
 import 'package:bewerbung_studio/features/personal_data/models/personal_data.dart';
 import 'package:bewerbung_studio/features/projects/models/project_entry.dart';
 import 'package:bewerbung_studio/features/skills/models/skill.dart';
+import 'package:bewerbung_studio/features/skills/models/skill_category.dart';
 import 'package:bewerbung_studio/features/work_experience/models/work_experience.dart';
 import 'package:bewerbung_studio/shared/models/year_month.dart';
 import 'package:flutter/services.dart';
@@ -135,6 +137,162 @@ void main() {
       );
     }
   });
+
+  test('Category headings stay above their skills in every template', () async {
+    for (final template in templates) {
+      final doc = pw.Document(compress: false);
+      doc.addPage(
+        template.resume(
+          DocumentData(
+            personalData: const PersonalData(),
+            languageCode: 'en',
+            skills: const [
+              Skill(id: '1', name: 'SkillA', categoryId: 'cat-b'),
+              Skill(id: '2', name: 'SkillB', categoryId: 'cat-a'),
+              Skill(id: '3', name: 'SkillC'),
+            ],
+            skillCategories: const [
+              SkillCategory(id: 'cat-a', name: 'HeadingOne'),
+              SkillCategory(id: 'cat-b', name: 'HeadingTwo'),
+            ],
+          ),
+          pw.ThemeData.base(),
+          DocumentStyle(
+            primary: PdfColor.fromInt(template.defaultColor),
+            language: 'en',
+          ),
+        ),
+      );
+      final source = _pageStreams(await doc.save()).join();
+      final positions = [
+        'HeadingOne',
+        'SkillB',
+        'HeadingTwo',
+        'SkillA',
+        'SkillC',
+      ].map(source.indexOf).toList();
+      expect(positions, everyElement(greaterThan(-1)), reason: template.id);
+      expect(
+        positions,
+        orderedEquals([...positions]..sort()),
+        reason: template.id,
+      );
+    }
+  });
+
+  test(
+    'Every template keeps a short category whole and repeats a split heading',
+    () async {
+      Future<List<String>> render(
+        DocumentTemplate template, {
+        String language = 'de',
+      }) async {
+        final doc = pw.Document(compress: false);
+        doc.addPage(
+          template.resume(
+            DocumentData(
+              personalData: const PersonalData(
+                jobTitle: 'Engineer',
+                email: 'person@example.org',
+              ),
+              languageCode: language,
+              skills: [
+                for (final name in ['AlphaEins', 'AlphaZwei'])
+                  Skill(id: name, name: name, categoryId: 'alpha'),
+                for (var index = 1; index <= 80; index++)
+                  Skill(
+                    id: 'heavy$index',
+                    name: 'Umfang$index',
+                    categoryId: 'heavy',
+                  ),
+                for (final name in ['GammaEins', 'GammaZwei', 'GammaDrei'])
+                  Skill(id: name, name: name, categoryId: 'short'),
+              ],
+              skillCategories: const [
+                SkillCategory(id: 'alpha', name: 'ErsteKat'),
+                SkillCategory(id: 'heavy', name: 'GrosseKat'),
+                SkillCategory(id: 'short', name: 'KurzeKat'),
+              ],
+            ),
+            pw.ThemeData.base(),
+            DocumentStyle(
+              primary: PdfColor.fromInt(template.defaultColor),
+              language: language,
+            ),
+          ),
+        );
+        return _pageStreams(await doc.save());
+      }
+
+      for (final template in templates) {
+        final pages = await render(template);
+        final heavy = pages
+            .where((page) => RegExp(r'Umfang\d').hasMatch(page))
+            .toList();
+        expect(heavy.length, greaterThan(1), reason: template.id);
+        for (final page in heavy) {
+          expect(page, contains('GrosseKat'), reason: template.id);
+        }
+        expect(pages.join(), contains('Fortsetzung'), reason: template.id);
+        final short = pages.where((page) => page.contains('Gamma')).toList();
+        expect(short, hasLength(1), reason: template.id);
+        final page = short.single;
+        expect(page, contains('KurzeKat'), reason: template.id);
+        expect(
+          page.indexOf('KurzeKat'),
+          lessThan(page.indexOf('GammaEins')),
+          reason: template.id,
+        );
+        expect(
+          page.indexOf('GammaZwei'),
+          lessThan(page.indexOf('GammaDrei')),
+          reason: template.id,
+        );
+      }
+      expect(
+        (await render(templates.first, language: 'en')).join(),
+        contains('Continued'),
+      );
+    },
+  );
+
+  test(
+    'Profiles without categorized skills keep the flat skill layout',
+    () async {
+      for (final template in templates) {
+        Future<String> render(List<SkillCategory> categories) async {
+          final doc = pw.Document(compress: false);
+          doc.addPage(
+            template.resume(
+              DocumentData(
+                personalData: const PersonalData(),
+                languageCode: 'en',
+                skills: const [
+                  Skill(id: '1', name: 'SkillA'),
+                  Skill(id: '2', name: 'SkillB'),
+                ],
+                skillCategories: categories,
+              ),
+              pw.ThemeData.base(),
+              DocumentStyle(
+                primary: PdfColor.fromInt(template.defaultColor),
+                language: 'en',
+              ),
+            ),
+          );
+          return _pageStreams(await doc.save()).join();
+        }
+
+        final legacy = await render(const []);
+        final emptyCategories = await render(const [
+          SkillCategory(id: 'cat-a', name: 'HeadingOne'),
+        ]);
+
+        expect(emptyCategories, legacy, reason: template.id);
+        expect(emptyCategories, isNot(contains('HeadingOne')));
+      }
+    },
+  );
 
   for (final template in templates) {
     test(

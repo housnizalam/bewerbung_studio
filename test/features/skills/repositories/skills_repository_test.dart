@@ -6,6 +6,7 @@ import 'package:bewerbung_studio/core/storage/json_storage_service.dart';
 import 'package:bewerbung_studio/core/storage/profile_storage_service.dart';
 import 'package:bewerbung_studio/core/storage/storage_paths.dart';
 import 'package:bewerbung_studio/features/skills/models/skill.dart';
+import 'package:bewerbung_studio/features/skills/models/skill_category.dart';
 import 'package:bewerbung_studio/features/skills/repositories/skills_repository.dart';
 
 // ==================================================
@@ -189,5 +190,101 @@ void main() {
     );
 
     await expectLater(repository.load(), throwsA(isA<FormatException>()));
+  });
+
+  // ==================================================
+  // SECTION: Missing Skill Categories
+  // ==================================================
+
+  test('Reads missing skill categories as an empty list', () async {
+    final result = await repository.loadCategories();
+
+    expect(result, isEmpty);
+  });
+
+  test('Loads legacy skills without categories', () async {
+    await profileStorage.writeSection(
+      section: 'skills',
+      value: [
+        {'id': 'skill-001', 'name': 'Flutter', 'isActive': true},
+      ],
+    );
+
+    final skills = await repository.load();
+    final categories = await repository.loadCategories();
+
+    expect(skills.single.categoryId, isNull);
+    expect(categories, isEmpty);
+  });
+
+  // ==================================================
+  // SECTION: Save and Load Categories
+  // ==================================================
+
+  test('Saves and loads skill categories in order', () async {
+    const categories = [
+      SkillCategory(id: 'cat-lang', name: 'Sprachen'),
+      SkillCategory(id: 'cat-data', name: 'Daten'),
+    ];
+
+    await repository.saveCategories(categories);
+
+    final restored = await repository.loadCategories();
+
+    expect(
+      restored.map((category) => category.toJson()).toList(),
+      categories.map((category) => category.toJson()).toList(),
+    );
+  });
+
+  test('Saves skills and categories together', () async {
+    const categories = [SkillCategory(id: 'cat-lang', name: 'Sprachen')];
+
+    await repository.saveAll(
+      skills: [flutterSkill.withCategory('cat-lang'), javascriptSkill],
+      categories: categories,
+    );
+
+    final skills = await repository.load();
+    final restoredCategories = await repository.loadCategories();
+
+    expect(skills[0].categoryId, 'cat-lang');
+    expect(skills[1].categoryId, isNull);
+    expect(restoredCategories.single.name, 'Sprachen');
+  });
+
+  test('Saving skills keeps existing categories', () async {
+    const categories = [SkillCategory(id: 'cat-lang', name: 'Sprachen')];
+
+    await repository.saveCategories(categories);
+    await repository.save([flutterSkill]);
+
+    final restored = await repository.loadCategories();
+
+    expect(restored.single.id, 'cat-lang');
+  });
+
+  test('Rejects an invalid skill categories structure', () async {
+    await profileStorage.writeSection(
+      section: 'skillCategories',
+      value: 'Invalid Data',
+    );
+
+    await expectLater(
+      repository.loadCategories(),
+      throwsA(isA<FormatException>()),
+    );
+  });
+
+  test('Rejects invalid skill category entries', () async {
+    await profileStorage.writeSection(
+      section: 'skillCategories',
+      value: ['Invalid Category'],
+    );
+
+    await expectLater(
+      repository.loadCategories(),
+      throwsA(isA<FormatException>()),
+    );
   });
 }

@@ -9,6 +9,7 @@ import '../components/experience_entry.dart';
 import '../components/languages_block.dart';
 import '../components/document_pagination.dart';
 import '../components/resume_flow.dart';
+import '../components/skill_category_block.dart';
 import '../components/work_experience_block.dart';
 import '../models/document_data.dart';
 import '../theme/document_style.dart';
@@ -79,6 +80,62 @@ enum StyledTemplate implements DocumentTemplate {
     minimal => style.title(11, fallback: DocumentStyle.ink),
     executive => _display(style, 14).copyWith(font: _serifBold),
   };
+
+  // SECTION: Skill category labels sit below the section heading.
+  SkillCategoryBlock _categoryBlock(
+    DocumentStyle style, {
+    bool sidebar = false,
+  }) {
+    final surface = sidebar ? deepAccent(style) : style.paper;
+    final fallback = sidebar ? PdfColors.white : style.accent;
+    final heading = switch (this) {
+      modern => style.title(12, fallback: fallback, background: surface),
+      minimal => _display(style, 12.5, fallback: fallback, background: surface),
+      executive => _display(
+        style,
+        12.5,
+        fallback: fallback,
+        background: surface,
+      ).copyWith(font: _serifBold),
+    };
+    final rule = sidebar
+        ? mix(deepAccent(style), PdfColors.white, .38)
+        : _formal
+        ? champagne(style)
+        : DocumentStyle.rule;
+    return SkillCategoryBlock(
+      continuedLabel: style.label('Fortsetzung', 'Continued'),
+      headingGap: sidebar ? 6 : 7,
+      blockGap: _formal ? 16 : 14,
+      header: (title, {required first, required continued}) => pw.Column(
+        crossAxisAlignment: pw.CrossAxisAlignment.start,
+        children: [
+          if (!first && _formal) ...[
+            pw.Row(
+              children: [
+                pw.Container(width: 30, height: 1, color: rule),
+                pw.SizedBox(width: 6),
+                pw.Expanded(
+                  child: pw.Container(
+                    height: .5,
+                    color: mix(champagne(style), ivory, .55),
+                  ),
+                ),
+              ],
+            ),
+            pw.SizedBox(height: 7),
+          ] else if (!first) ...[
+            pw.Container(height: .5, color: rule),
+            pw.SizedBox(height: 6),
+          ],
+          SkillCategoryBlock.text(
+            title,
+            heading.copyWith(letterSpacing: _formal ? .3 : 0),
+          ),
+        ],
+      ),
+    );
+  }
 
   static const _cvMargin = pw.EdgeInsets.fromLTRB(40, 35, 40, 23);
 
@@ -313,14 +370,15 @@ enum StyledTemplate implements DocumentTemplate {
     final capabilities = [
       ..._section(
         style.label('Technische Kenntnisse', 'Technical Skills'),
-        DocumentPagination.skills(
-          data.skills.map((skill) => skill.name),
+        DocumentPagination.skillGroups(
+          data.skillGroups,
           style.bodyStyle(
             DocumentStyle.body.copyWith(
               color: hasSidebar ? PdfColors.white : DocumentStyle.ink,
             ),
             background: hasSidebar ? deepAccent(style) : null,
           ),
+          block: _categoryBlock(style, sidebar: hasSidebar),
           sidebar: hasSidebar,
           bullets: hasSidebar,
         ),

@@ -15,6 +15,7 @@ import '../../languages/models/language.dart';
 import '../../personal_data/models/personal_data.dart';
 import '../../projects/models/project_entry.dart';
 import '../../skills/models/skill.dart';
+import '../../skills/models/skill_category.dart';
 import '../../work_experience/models/work_experience.dart';
 import '../models/app_settings.dart';
 
@@ -229,6 +230,7 @@ class BackupService {
     }
     final sectionReaders = <String, Object Function(Map<String, dynamic>)>{
       'skills': Skill.fromJson,
+      'skillCategories': SkillCategory.fromJson,
       'languages': Language.fromJson,
       'workExperience': WorkExperience.fromJson,
       'education': EducationEntry.fromJson,

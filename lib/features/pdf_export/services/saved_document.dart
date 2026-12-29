@@ -46,6 +46,8 @@ Future<DocumentData> loadSavedDocument(WidgetRef ref, String language) async {
 
   final activeSkills = skillsState.activeSavedSkills;
 
+  final skillCategories = skillsState.savedCategories;
+
   // SECTION: Load Saved Languages
 
   if (!ref.context.mounted) {
@@ -142,6 +144,7 @@ Future<DocumentData> loadSavedDocument(WidgetRef ref, String language) async {
     personalData: personalData,
 
     skills: activeSkills,
+    skillCategories: skillCategories,
     languages: activeLanguages,
     experiences: activeExperiences,
     educationEntries: activeEducation,

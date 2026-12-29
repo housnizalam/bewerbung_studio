@@ -203,6 +203,28 @@
 "dialogDelete": "Löschen",
 "skillsSaved": "Kenntnisse erfolgreich gespeichert.",
 "skillsSaveError": "Die Kenntnisse konnten nicht gespeichert werden.",
+"skillCategory": "Kategorie",
+"skillCategoryNone": "Ohne Kategorie",
+"skillCategoryNew": "Neue Kategorie …",
+"skillCategoryName": "Kategoriename",
+"skillCategoryNameRequired": "Bitte einen Kategorienamen eingeben.",
+"skillCategoryExists": "Diese Kategorie existiert bereits.",
+"skillCategoryAdd": "Kategorie hinzufügen",
+"skillCategoryEdit": "Kategorie bearbeiten",
+"skillCategoryEditTitle": "Kategorie bearbeiten",
+"skillCategoryDelete": "Kategorie löschen",
+"skillCategoryDeleteTitle": "Kategorie löschen?",
+"skillCategoryDeleteMessage": "Möchten Sie die Kategorie „{name}“ löschen? Die enthaltenen Kenntnisse bleiben erhalten und erscheinen danach ohne Kategorie.",
+"@skillCategoryDeleteMessage": {
+  "placeholders": {
+    "name": {
+      "type": "String"
+    }
+  }
+},
+"skillCategoryEmpty": "Noch keine Kenntnisse in dieser Kategorie.",
+"skillCategoryMoveUp": "Nach oben",
+"skillCategoryMoveDown": "Nach unten",
 "discardChanges": "Verwerfen",
 "discardChangesTitle": "Änderungen verwerfen?",
 "discardChangesMessage": "Alle nicht gespeicherten Änderungen gehen verloren.",

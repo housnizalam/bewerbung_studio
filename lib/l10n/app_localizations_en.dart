@@ -601,6 +601,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skillsSaveError => 'The skills could not be saved.';
 
   @override
+  String get skillCategory => 'Category';
+
+  @override
+  String get skillCategoryNone => 'No category';
+
+  @override
+  String get skillCategoryNew => 'New category …';
+
+  @override
+  String get skillCategoryName => 'Category name';
+
+  @override
+  String get skillCategoryNameRequired => 'Please enter a category name.';
+
+  @override
+  String get skillCategoryExists => 'This category already exists.';
+
+  @override
+  String get skillCategoryAdd => 'Add category';
+
+  @override
+  String get skillCategoryEdit => 'Edit category';
+
+  @override
+  String get skillCategoryEditTitle => 'Edit Category';
+
+  @override
+  String get skillCategoryDelete => 'Delete category';
+
+  @override
+  String get skillCategoryDeleteTitle => 'Delete Category?';
+
+  @override
+  String skillCategoryDeleteMessage(String name) {
+    return 'Do you really want to delete the category \"$name\"? Its skills are kept and will appear without a category.';
+  }
+
+  @override
+  String get skillCategoryEmpty => 'No skills in this category yet.';
+
+  @override
+  String get skillCategoryMoveUp => 'Move up';
+
+  @override
+  String get skillCategoryMoveDown => 'Move down';
+
+  @override
   String get discardChanges => 'Discard';
 
   @override

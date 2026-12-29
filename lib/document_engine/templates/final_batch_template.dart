@@ -10,6 +10,7 @@ import '../components/education_block.dart';
 import '../components/experience_entry.dart';
 import '../components/languages_block.dart';
 import '../components/resume_flow.dart';
+import '../components/skill_category_block.dart';
 import '../components/work_experience_block.dart';
 import '../models/document_data.dart';
 import '../theme/document_style.dart';
@@ -685,9 +686,10 @@ enum FinalBatchTemplate implements DocumentTemplate {
     final capabilities = [
       ...section(
         style.label('Technische Kenntnisse', 'Technical Skills'),
-        DocumentPagination.skills(
-          data.skills.map((skill) => skill.name),
+        DocumentPagination.skillGroups(
+          data.skillGroups,
           _columns ? style.bodyStyle(DocumentStyle.sidebarBody) : body,
+          block: _categoryBlock(style),
           sidebar: _columns,
         ),
         side: _columns,
@@ -929,4 +931,75 @@ enum FinalBatchTemplate implements DocumentTemplate {
       ),
     );
   }
+
+  // SECTION: Skill category blocks for the sidebar and full-width layouts.
+  SkillCategoryBlock _categoryBlock(DocumentStyle style) {
+    final strong = _strong(style);
+    return SkillCategoryBlock(
+      continuedLabel: style.label('Fortsetzung', 'Continued'),
+      headingGap: _columns ? 6 : 7,
+      blockGap: _editorial ? 16 : 14,
+      header: (title, {required first, required continued}) {
+        if (_columns) {
+          final band = mix(strong, _tint(style), .86);
+          return pw.Container(
+            color: band,
+            padding: const pw.EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+            child: SkillCategoryBlock.text(
+              title,
+              _display(
+                11.5,
+                style.headingColor(strong, background: band),
+              ).copyWith(letterSpacing: .2),
+            ),
+          );
+        }
+        if (_editorial) return _editorialHeader(style, title, first: first);
+        return pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.start,
+          children: [
+            if (!first) ...[
+              pw.Container(height: 1.2, color: _boldSurface(style)),
+              pw.SizedBox(height: 7),
+            ],
+            pw.Container(
+              color: strong,
+              padding: const pw.EdgeInsets.symmetric(
+                horizontal: 7,
+                vertical: 3.5,
+              ),
+              child: SkillCategoryBlock.text(
+                title,
+                _display(
+                  12,
+                  style.headingColor(PdfColors.white, background: strong),
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  pw.Widget _editorialHeader(
+    DocumentStyle style,
+    String title, {
+    required bool first,
+  }) => pw.Column(
+    crossAxisAlignment: pw.CrossAxisAlignment.start,
+    children: [
+      if (!first) ...[
+        pw.Container(height: .5, color: DocumentStyle.rule),
+        pw.SizedBox(height: 7),
+      ],
+      SkillCategoryBlock.text(
+        title,
+        _display(
+          12.5,
+          style.headingColor(_strong(style)),
+        ).copyWith(letterSpacing: .2),
+      ),
+    ],
+  );
 }

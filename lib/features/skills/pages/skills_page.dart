@@ -13,6 +13,8 @@ import '../widgets/skills_list.dart';
 import '../../../shared/widgets/app_delete_dialog.dart';
 
 import '../models/skill.dart';
+import '../models/skill_category.dart';
+import '../widgets/skill_category_dialog.dart';
 import '../widgets/skill_dialog.dart';
 
 // ==================================================
@@ -97,6 +99,20 @@ class SkillsPage extends ConsumerWidget {
 
                     onReorder: notifier.reorderSkills,
 
+                    onAddCategory: () => _addCategory(context, ref),
+
+                    onRenameCategory: (category) {
+                      _renameCategory(context, ref, category);
+                    },
+
+                    onDeleteCategory: (category) {
+                      _deleteCategory(context, ref, category);
+                    },
+
+                    onMoveCategory: (category, delta) {
+                      _moveCategory(ref, category, delta);
+                    },
+
                     onEdit: (skill) {
                       _editSkill(context, ref, skill);
                     },
@@ -134,17 +150,30 @@ class SkillsPage extends ConsumerWidget {
   // ==================================================
 
   Future<void> _addSkill(BuildContext context, WidgetRef ref) async {
-    final name = await showDialog<String>(
+    final categories = _draftCategories(ref);
+
+    final result = await showDialog<SkillDialogResult>(
       context: context,
 
       builder: (context) {
-        return const SkillDialog();
+        return SkillDialog(categories: categories);
       },
     );
 
-    if (!context.mounted || name == null) return;
+    if (!context.mounted || result == null) return;
 
-    ref.read(skillsProvider.notifier).addSkill(name);
+    final notifier = ref.read(skillsProvider.notifier);
+    final newCategoryName = result.newCategoryName;
+
+    if (newCategoryName != null) {
+      final category = notifier.addCategory(newCategoryName);
+
+      notifier.addSkill(result.name, categoryId: category.id);
+
+      return;
+    }
+
+    notifier.addSkill(result.name, categoryId: result.categoryId);
   }
 
   // ==================================================
@@ -156,17 +185,141 @@ class SkillsPage extends ConsumerWidget {
     WidgetRef ref,
     Skill skill,
   ) async {
+    final categories = _draftCategories(ref);
+
+    final result = await showDialog<SkillDialogResult>(
+      context: context,
+
+      builder: (context) {
+        return SkillDialog(skill: skill, categories: categories);
+      },
+    );
+
+    if (!context.mounted || result == null) return;
+
+    final notifier = ref.read(skillsProvider.notifier);
+    final newCategoryName = result.newCategoryName;
+
+    notifier.updateSkill(id: skill.id, name: result.name);
+
+    if (newCategoryName != null) {
+      final category = notifier.addCategory(newCategoryName);
+
+      notifier.assignCategory(skillId: skill.id, categoryId: category.id);
+
+      return;
+    }
+
+    if (result.categoryId != skill.categoryId) {
+      notifier.assignCategory(skillId: skill.id, categoryId: result.categoryId);
+    }
+  }
+
+  // ==================================================
+  // SECTION: Draft Categories
+  // ==================================================
+
+  List<SkillCategory> _draftCategories(WidgetRef ref) {
+    return ref.read(skillsProvider).asData?.value.draftCategories ?? const [];
+  }
+
+  // ==================================================
+  // SECTION: Add Category
+  // ==================================================
+
+  Future<void> _addCategory(BuildContext context, WidgetRef ref) async {
+    final categories = _draftCategories(ref);
+
     final name = await showDialog<String>(
       context: context,
 
       builder: (context) {
-        return SkillDialog(skill: skill);
+        return SkillCategoryDialog(categories: categories);
       },
     );
 
     if (!context.mounted || name == null) return;
 
-    ref.read(skillsProvider.notifier).updateSkill(id: skill.id, name: name);
+    ref.read(skillsProvider.notifier).addCategory(name);
+  }
+
+  // ==================================================
+  // SECTION: Rename Category
+  // ==================================================
+
+  Future<void> _renameCategory(
+    BuildContext context,
+    WidgetRef ref,
+    SkillCategory category,
+  ) async {
+    final categories = _draftCategories(ref);
+
+    final name = await showDialog<String>(
+      context: context,
+
+      builder: (context) {
+        return SkillCategoryDialog(category: category, categories: categories);
+      },
+    );
+
+    if (!context.mounted || name == null || name == category.name) return;
+
+    ref
+        .read(skillsProvider.notifier)
+        .updateCategory(id: category.id, name: name);
+  }
+
+  // ==================================================
+  // SECTION: Delete Category
+  // ==================================================
+
+  Future<void> _deleteCategory(
+    BuildContext context,
+    WidgetRef ref,
+    SkillCategory category,
+  ) async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+
+      builder: (context) {
+        return AppDeleteDialog(
+          title: l10n.skillCategoryDeleteTitle,
+
+          message: l10n.skillCategoryDeleteMessage(category.name),
+        );
+      },
+    );
+
+    if (!context.mounted || confirmed != true) return;
+
+    ref.read(skillsProvider.notifier).deleteCategory(category.id);
+  }
+
+  // ==================================================
+  // SECTION: Move Category
+  // ==================================================
+
+  void _moveCategory(WidgetRef ref, SkillCategory category, int delta) {
+    final state = ref.read(skillsProvider).asData?.value;
+
+    if (state == null) return;
+
+    final oldIndex = state.draftCategories.indexWhere(
+      (entry) => entry.id == category.id,
+    );
+
+    if (oldIndex == -1) return;
+
+    // ReorderableListView target index: moving up inserts before the previous
+    // category, moving down inserts after the next one.
+
+    final newIndex = delta < 0 ? oldIndex - 1 : oldIndex + 2;
+
+    if (newIndex < 0 || newIndex > state.draftCategories.length) return;
+
+    ref.read(skillsProvider.notifier).reorderCategories(oldIndex, newIndex);
   }
 
   // ==================================================

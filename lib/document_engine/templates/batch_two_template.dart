@@ -11,6 +11,7 @@ import '../components/experience_entry.dart';
 import '../components/languages_block.dart';
 import '../components/document_pagination.dart';
 import '../components/resume_flow.dart';
+import '../components/skill_category_block.dart';
 import '../components/work_experience_block.dart';
 import '../models/document_data.dart';
 import '../theme/document_style.dart';
@@ -150,6 +151,64 @@ enum BatchTwoTemplate implements DocumentTemplate {
         ..closePath()
         ..fillPath();
     }
+  }
+
+  // SECTION: Skill category blocks on the paper or the tinted sidebar.
+  SkillCategoryBlock _categoryBlock(
+    DocumentStyle style, {
+    required bool sidebar,
+  }) {
+    final surface = sidebar && _oval ? _tint(style) : _paper;
+    final fallback = _oval ? _dark(style) : _coral(style);
+    final heading = _title(
+      12,
+      style.headingColor(_grid ? _dark(style) : fallback, background: surface),
+    );
+    final rule = _grid
+        ? mix(_dark(style), PdfColors.white, .78)
+        : _oval
+        ? mix(_dark(style), _tint(style), .55)
+        : mix(_coral(style), _paper, .55);
+    return SkillCategoryBlock(
+      continuedLabel: style.label('Fortsetzung', 'Continued'),
+      headingGap: sidebar ? 6 : 7,
+      blockGap: _grid ? 15 : 14,
+      header: (title, {required first, required continued}) => _grid
+          ? pw.Container(
+              decoration: pw.BoxDecoration(
+                border: pw.Border.all(color: rule, width: .55),
+              ),
+              padding: const pw.EdgeInsets.symmetric(
+                horizontal: 7,
+                vertical: 4,
+              ),
+              child: pw.Row(
+                children: [
+                  pw.Container(width: 2.4, height: 9, color: style.primary),
+                  pw.SizedBox(width: 6),
+                  pw.Expanded(
+                    child: SkillCategoryBlock.text(
+                      title,
+                      heading.copyWith(letterSpacing: .4),
+                    ),
+                  ),
+                ],
+              ),
+            )
+          : pw.Column(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                if (!first) ...[
+                  pw.Container(height: .5, color: rule),
+                  pw.SizedBox(height: 6),
+                ],
+                SkillCategoryBlock.text(
+                  title,
+                  heading.copyWith(letterSpacing: .2),
+                ),
+              ],
+            ),
+    );
   }
 
   @override
@@ -698,9 +757,10 @@ enum BatchTwoTemplate implements DocumentTemplate {
     final capabilities = [
       ...section(
         style.label('Technische Kenntnisse', 'Technical Skills'),
-        DocumentPagination.skills(
-          data.skills.map((skill) => skill.name),
+        DocumentPagination.skillGroups(
+          data.skillGroups,
           hasSidebar ? sidebarBody : body,
+          block: _categoryBlock(style, sidebar: hasSidebar),
           sidebar: hasSidebar,
         ),
         side: hasSidebar,

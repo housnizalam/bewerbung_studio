@@ -24,6 +24,31 @@ class ResumeFlow {
         : null;
   }
 
+  /// Share of a page a block may leave empty to stay complete.
+  static const blockShare = .2;
+
+  /// The block the current position belongs to when its heading was already
+  /// printed on an earlier page.
+  pw.Widget? get _blockHeader {
+    if (done) return null;
+    final block = _blockOf(groups[_group]);
+    final continuation = block?.continuation;
+    if (continuation == null) return null;
+    final started =
+        _part > 0 ||
+        _continuation != null ||
+        (_group > 0 && _blockOf(groups[_group - 1])?.id == block!.id);
+    return started ? continuation : null;
+  }
+
+  static ResumeBlock? _blockOf(ResumeGroup group) {
+    for (final part in group.parts) {
+      final block = part.block;
+      if (block != null) return block;
+    }
+    return null;
+  }
+
   List<pw.Widget> takePage(
     pw.Context context,
     double width,
@@ -34,6 +59,34 @@ class ResumeFlow {
   }) {
     final children = <pw.Widget>[...leading];
     var remaining = capacity - leadingHeight;
+
+    double measure(ResumePart part, pw.Widget child, {bool continued = false}) {
+      child.layout(
+        context,
+        pw.BoxConstraints.tightFor(
+          width: width - part.insetFor(width, continued: continued),
+        ),
+      );
+      return child.box!.height;
+    }
+
+    // SECTION: Repeat a block heading that continues on a new page.
+    var reopened = false;
+    final header = _blockHeader;
+    if (header != null) {
+      final part = groups[_group].parts[_part];
+      final child = _continuation ?? part.child;
+      header.layout(context, pw.BoxConstraints.tightFor(width: width));
+      final height = header.box!.height;
+      if (height + measure(part, child, continued: _continuation != null) <=
+          remaining) {
+        children.add(header);
+        remaining -= height;
+        reopened = true;
+      }
+    }
+    final baseline = children.length;
+
     while (!done) {
       final group = groups[_group];
       final part = group.parts[_part];
@@ -41,25 +94,12 @@ class ResumeFlow {
       final child = _continuation ?? part.child;
       final gap =
           children.isEmpty ||
-              (omitFirstGap && children.length == leading.length)
+              (omitFirstGap && children.length == leading.length) ||
+              (reopened && children.length == baseline)
           ? 0.0
           : (_part == 0 ? group.gap : part.gap);
       final available = remaining - gap;
       if (available <= 0) break;
-
-      double measure(
-        ResumePart part,
-        pw.Widget child, {
-        bool continued = false,
-      }) {
-        child.layout(
-          context,
-          pw.BoxConstraints.tightFor(
-            width: width - part.insetFor(width, continued: continued),
-          ),
-        );
-        return child.box!.height;
-      }
 
       final title = group.sectionTitle;
       if (_part == 0 &&
@@ -80,6 +120,30 @@ class ResumeFlow {
           if (total > capacity) break;
         }
         if (total <= capacity && total > available) break;
+      }
+      final block = _blockOf(group);
+      if (_part == 0 &&
+          !continuing &&
+          block != null &&
+          children.length > baseline &&
+          (_group == 0 || _blockOf(groups[_group - 1])?.id != block.id)) {
+        // Keep one category complete while the space it leaves stays small.
+        var total = 0.0;
+        for (var index = _group; index < groups.length; index++) {
+          final next = groups[index];
+          if (_blockOf(next)?.id != block.id) break;
+          if (index != _group) total += next.gap;
+          for (final (position, item) in next.parts.indexed) {
+            total += measure(item, item.child);
+            if (position != 0) total += item.gap;
+          }
+          if (total > capacity) break;
+        }
+        if (total <= capacity &&
+            total > available &&
+            available <= capacity * blockShare) {
+          break;
+        }
       }
       final height = measure(part, child, continued: continuing);
       if (children.isNotEmpty && _continuation == null) {
@@ -146,6 +210,15 @@ class ResumeGroup {
   final double gap;
 }
 
+/// One repeatable block of consecutive entries, for example a skill category.
+/// [continuation] is printed again when the block continues on a new page.
+class ResumeBlock {
+  const ResumeBlock(this.id, {this.continuation});
+
+  final String id;
+  final pw.Widget? continuation;
+}
+
 class ResumePart {
   const ResumePart(
     this.child, {
@@ -155,6 +228,7 @@ class ResumePart {
     this.indent = 0,
     this.dateIndent = false,
     this.marker = false,
+    this.block,
   });
 
   ResumePart.text(
@@ -168,6 +242,7 @@ class ResumePart {
     this.indent = 0,
     this.dateIndent = false,
     this.marker = false,
+    this.block,
   }) : child = _FlowParagraph(
          pw.TextSpan(
            text: value.replaceAll('\r\n', '\n').replaceAll('\r', '\n'),
@@ -214,6 +289,7 @@ class ResumePart {
   final bool marker;
 
   final bool dateIndent;
+  final ResumeBlock? block;
 
   double insetFor(double width, {bool continued = false}) =>
       (continued
