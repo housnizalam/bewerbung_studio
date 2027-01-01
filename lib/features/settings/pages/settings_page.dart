@@ -10,6 +10,7 @@ import '../../../core/providers/storage_providers.dart';
 import '../../../core/storage/usable_directory.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../../shared/widgets/app_brand_icon.dart';
 import '../../../shared/widgets/app_form_section.dart';
 import '../models/app_settings.dart';
 import '../providers/pending_changes.dart';
@@ -299,10 +300,19 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                l10n.appTitle,
-                style: Theme.of(context).textTheme.titleMedium,
+              Row(
+                children: [
+                  const AppBrandIcon(size: 48),
+                  const SizedBox(width: AppDimensions.spacingMd),
+                  Expanded(
+                    child: Text(
+                      l10n.appTitle,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                ],
               ),
+              const SizedBox(height: AppDimensions.spacingSm),
               FutureBuilder<PackageInfo>(
                 future: _packageInfo,
                 builder: (context, snapshot) {
@@ -313,6 +323,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
                 },
               ),
               Text(l10n.settingsDeveloper),
+              const Text('© 2027 Housni Zalam'),
               TextButton.icon(
                 onPressed: _busy
                     ? null

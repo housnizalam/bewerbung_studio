@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_dimensions.dart';
 import '../../l10n/app_localizations.dart';
+import '../../shared/widgets/app_brand_icon.dart';
 import '../navigation/app_destination.dart';
 
 // ==================================================
@@ -59,14 +60,7 @@ class AppSidebar extends StatelessWidget {
       padding: const EdgeInsets.all(AppDimensions.spacingMd),
       child: Row(
         children: [
-          Container(
-            padding: const EdgeInsets.all(AppDimensions.spacingSm),
-            decoration: BoxDecoration(
-              color: AppColors.primary,
-              borderRadius: BorderRadius.circular(AppDimensions.radiusMd),
-            ),
-            child: const Icon(Icons.description_outlined, color: Colors.white),
-          ),
+          const AppBrandIcon(size: 40),
           const SizedBox(width: AppDimensions.spacingSm),
           Expanded(
             child: Text(

@@ -16,16 +16,33 @@ class StoragePaths {
   // SECTION: Storage Initialization
   // ==================================================
 
-  static Future<StoragePaths> initialize() async {
-    final supportDirectory = await getApplicationSupportDirectory();
+  static Future<StoragePaths> initialize({
+    Map<String, String>? environment,
+  }) async {
+    final String rootPath;
+    if (Platform.isWindows) {
+      final appData = (environment ?? Platform.environment)['APPDATA'];
+      if (appData == null || appData.trim().isEmpty || !p.isAbsolute(appData)) {
+        throw StateError('Windows APPDATA must be an absolute directory.');
+      }
 
-    final rootDirectory = Directory(p.join(supportDirectory.path, 'storage'));
+      // Keep the original data location independent of executable metadata.
+      rootPath = p.join(
+        appData,
+        'com.bewerbungstudio',
+        'bewerbung_studio',
+        'storage',
+      );
+    } else {
+      final supportDirectory = await getApplicationSupportDirectory();
+      rootPath = p.join(supportDirectory.path, 'storage');
+    }
 
-    final storage = StoragePaths(rootDirectory);
+    final storage = StoragePaths(Directory(rootPath));
 
     final rollback = storage.restoreRollbackDirectory;
-    if (!await rootDirectory.exists() && await rollback.exists()) {
-      await rollback.rename(rootDirectory.path);
+    if (!await storage.rootDirectory.exists() && await rollback.exists()) {
+      await rollback.rename(storage.rootDirectory.path);
     }
     await storage.createDirectories();
 

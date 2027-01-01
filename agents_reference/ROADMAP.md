@@ -50,7 +50,10 @@
 - [x] Projects Page Design — Phase 2 (Classic, Creative, Technical, Elegant, Corporate, Academic, Bold) — **Completed — Manual Acceptance Passed**.
 - [x] Skill Categories مع جولة تحسين عرض التصنيفات في PDF — **Completed — Manual Acceptance Passed**. نجح `flutter analyze` دون ملاحظات و`flutter test` (663 اختبارًا) وبناء Windows Debug، واعتمد المستخدم التصاميم العشرة وإدارة التصنيفات والنسخ الاحتياطي واستعادة البيانات المحذوفة. الحدود غير المانعة مسجلة في `CURRENT_STATE.md`.
 
-## 8. Next phase — Final Release Preparation — V1.0
+## 8. Final Release Preparation — V1.0
+- [x] Application Identity — **Completed — Manual Acceptance Passed**. نجح القبول المرئي للهوية المعتمدة.
+- [x] Persistent Storage Stability — **Completed — Manual Acceptance Passed**. فُتحت البيانات الموجودة من المسار الدائم. يجب على المثبّت والترقيات الحفاظ على مخزن AppData لكل مستخدم.
+- [ ] **Release Privacy Audit & Windows Release Build** — المحطة التالية.
 - [ ] التحقق من استعادة نسخة ZIP أُنشئت على جهاز إلى جهاز Windows آخر.
 - [ ] اختبار مسار كامل: إدخال البيانات وحفظها، تحرير الخطاب، اختيار التصميم، معاينة PDF ودمج الشهادات والحفظ على Windows.
 - [ ] Regression وتحليل الكود، فحص اللغة والتخزين والملفات وسلامة PDF وتجهيز إصدار Windows بموافقة المستخدم.

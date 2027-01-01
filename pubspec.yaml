@@ -70,6 +70,7 @@ flutter:
   assets:
   - assets/fonts/
   - assets/images/
+  - branding/bewerbung_studio_icon.png
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
